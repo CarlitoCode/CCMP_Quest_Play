@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCMP Quest: Boss Fight v2 (exam-style) Mockup</title>
+<style>
+:root{--bg:#0e1020;--panel:#171a33;--panel2:#1f2347;--ink:#eceefb;--mute:#9aa0c7;--gold:#ffc857;--red:#ff5d73;--green:#4ade9b;--line:#2c3166;--accent:#8b7bff}
+*{box-sizing:border-box}
+html,body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#1b1f4a 0%,var(--bg) 60%);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:560px;margin:0 auto;padding:12px 16px 40px;position:relative}
+h1,h2{font-family:Georgia,serif;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+.hidden{display:none!important}
+.btn{background:linear-gradient(180deg,#9a8bff,#6c5ce0);border:0;border-radius:12px;padding:14px 20px;font-weight:700;font-size:1.05rem;color:#fff;box-shadow:0 4px 0 #4a3fb0;width:100%}
+.btn:active:not([disabled]){transform:translateY(2px);box-shadow:0 2px 0 #4a3fb0}
+.btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--ink)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;position:relative;overflow:hidden}
+.small{color:var(--mute);font-size:.85rem;line-height:1.45}
+.row{display:grid;gap:10px;margin-top:14px}
+
+/* HUD */
+.hud{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.hearts{font-size:1.35rem;letter-spacing:2px;color:var(--red);min-width:110px}
+.hearts .lost{color:#3b3f6b}
+.hearts .brk{display:inline-block}
+.streak{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.85rem;color:var(--mute);transition:all .2s}
+.streak.hot{color:#fff;border-color:var(--gold);background:#4a3a14}
+.streak.fire{color:#fff;border-color:#ff9a5d;background:#5a2a14;box-shadow:0 0 12px rgba(255,154,93,.5)}
+.gxp{font-weight:800;color:var(--gold);min-width:80px;text-align:right}
+
+/* arena */
+.arena{position:relative;text-align:center;padding-top:4px}
+.shakewrap{transition:none}
+.taunt{position:relative;display:inline-block;max-width:92%;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:6px 12px;font-style:italic;font-size:.86rem;line-height:1.35;min-height:32px}
+.taunt::after{content:"";position:absolute;left:50%;bottom:-8px;width:14px;height:14px;background:var(--panel2);border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:translateX(-50%) rotate(45deg)}
+.stagebox{position:relative;width:104px;margin:10px auto 2px}
+.sticky{position:sticky;top:0;z-index:3;background:linear-gradient(180deg,#0e1020 85%,rgba(14,16,32,0));padding-bottom:6px;margin:0 -16px;padding-left:16px;padding-right:16px}
+.aura{position:absolute;left:50%;top:50%;width:130px;height:130px;margin:-65px 0 0 -65px;border-radius:50%;background:radial-gradient(circle,rgba(255,200,87,.45),transparent 65%);opacity:var(--charge,0);transform:scale(calc(.7 + var(--charge,0)*.5));pointer-events:none}
+.enraged .aura{background:radial-gradient(circle,rgba(255,93,115,.5),transparent 65%)}
+.boss{width:100%;height:auto;display:block;position:relative}
+.boss .robe{fill:#2b2f55;transition:fill .6s}
+.boss .eye{fill:var(--gold);transition:fill .6s}
+.boss .horn{opacity:0;transition:opacity .6s}
+.enraged .boss .robe{fill:#4a1f4d}
+.enraged .boss .eye{fill:var(--red)}
+.enraged .boss .horn{opacity:1}
+.boss.flashhit{filter:brightness(2.2)}
+.boss.dead{opacity:0;transform:translateY(30px) scale(.9);transition:opacity 1.6s,transform 1.6s}
+.floaters{position:absolute;inset:0;pointer-events:none}
+.fl{position:absolute;font-weight:900;font-size:1.3rem;text-shadow:0 2px 0 #000}
+.fl.gold{color:var(--gold)}.fl.red{color:var(--red)}.fl.crit{font-size:1.7rem;color:#fff;text-shadow:0 0 10px var(--gold),0 2px 0 #000}
+.phase{color:var(--mute);font-size:.8rem;margin:2px 0 6px}
+.hpbar{position:relative;height:16px;background:#0b0d1e;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.hpfill{height:100%;width:100%;background:linear-gradient(90deg,#ff5d73,#ff9a5d);transition:width .6s}
+.hptick{position:absolute;left:50%;top:0;bottom:0;width:2px;background:rgba(255,255,255,.35)}
+
+/* timer */
+.timerrow{margin:8px 0 0}
+.tlabel{display:flex;justify-content:space-between;color:var(--mute);font-size:.78rem;margin-bottom:4px}
+.tbar{height:8px;background:#0b0d1e;border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.tfill{height:100%;width:100%;background:linear-gradient(90deg,var(--green),var(--gold),var(--red));background-size:300% 100%;background-position:0 0}
+.pu{display:flex;gap:8px;margin-bottom:10px}
+.pubtn{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px;font-size:.88rem;font-weight:700}
+.pubtn[disabled]{opacity:.4;cursor:default}
+.pubtn.on{border-color:var(--gold);color:var(--gold)}
+
+/* card */
+.qtag{color:var(--accent);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px;display:flex;justify-content:space-between}
+.qtag .kind{color:var(--gold)}
+.prompt{font-size:1.08rem;font-weight:600;margin-bottom:8px;line-height:1.4}
+.quote{margin:0 0 12px;padding:10px 12px;border-left:3px solid var(--gold);background:#12152e;border-radius:0 8px 8px 0;font-style:italic;line-height:1.45}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:10px;text-align:left;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;line-height:1.35;width:100%}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt .k{flex:none;width:24px;height:24px;border-radius:6px;background:#0f1230;color:var(--mute);display:grid;place-items:center;font-size:.8rem;font-weight:700}
+.opt.right{border-color:var(--green);background:#12372b}
+.opt.wrong{border-color:var(--red);background:#3c1823}
+.opt.gone{opacity:.25}
+.opt[disabled]{cursor:default}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tf .opt{justify-content:center;font-size:1.1rem;font-weight:800;padding:16px}
+.blank{display:inline-block;min-width:96px;border-bottom:2px dashed var(--gold);text-align:center;color:var(--gold);font-weight:800;padding:0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.chip{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:700}
+.chip.right{background:#12372b;border-color:var(--green)}
+.chip.wrong{background:#3c1823;border-color:var(--red)}
+.chip.gone{opacity:.25}
+.chain{display:grid;gap:8px;margin-bottom:10px}
+.chain .li{background:#12372b;border:1px solid var(--green);border-radius:10px;padding:10px;line-height:1.4;font-size:.93rem}
+.fb{margin-top:14px;padding:12px;border-radius:12px;background:#12152e;border:1px solid var(--line)}
+.fb .head{font-weight:800;margin-bottom:4px}
+.fb .head.good{color:var(--green)}.fb .head.bad{color:var(--red)}
+.fb .ref{color:var(--gold);font-size:.8rem;margin-top:6px}
+.fb .btn{margin-top:12px}
+
+/* overlays */
+.banner{position:fixed;left:0;right:0;top:34%;text-align:center;pointer-events:none;opacity:0;z-index:5}
+.banner span{display:inline-block;background:rgba(14,16,32,.92);border:2px solid var(--gold);border-radius:14px;padding:14px 26px;font-family:Georgia,serif;font-size:1.6rem;color:var(--gold)}
+.vig{position:fixed;inset:0;pointer-events:none;opacity:0;z-index:4}
+.vig.red{background:radial-gradient(circle,transparent 40%,rgba(255,93,115,.5))}
+.vig.gold{background:radial-gradient(circle,transparent 50%,rgba(255,200,87,.35))}
+.intro{text-align:center;padding-top:20px}
+.intro h1{font-size:1.9rem;margin:10px 0 6px}
+.toggle{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:14px;color:var(--mute);font-size:.9rem}
+.rank{font-size:3.2rem;font-family:Georgia,serif;color:var(--gold);text-align:center;margin:6px 0 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.stat{background:var(--panel2);border-radius:12px;padding:10px 4px;text-align:center}
+.stat b{display:block;font-size:1.2rem}
+.loot{background:#3a2f12;border:1px solid var(--gold);border-radius:12px;padding:12px;text-align:center;font-weight:700}
+.scroll{margin-top:12px;display:grid;gap:8px}
+.scroll .it{background:#12152e;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:.92rem;line-height:1.4}
+
+@media (prefers-reduced-motion:no-preference){
+  .boss{animation:float 3.2s ease-in-out infinite}
+  .boss .eye{animation:pulse 2.4s ease-in-out infinite}
+  .boss.lunge{animation:lunge .55s}
+  .boss.hit{animation:hitshake .45s}
+  .shakewrap.s{animation:scr .45s}
+  .fl{animation:rise 1.1s ease-out forwards}
+  .vig.on{animation:fade .55s}
+  .banner.on{animation:ban 1.6s}
+  .heartbreak{animation:hb .6s}
+  .pop{animation:pop .35s}
+  @keyframes float{50%{transform:translateY(-6px)}}
+  @keyframes pulse{50%{opacity:.5}}
+  @keyframes lunge{40%{transform:scale(1.3) translateY(14px)}}
+  @keyframes hitshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px) rotate(-4deg)}50%{transform:translateX(10px) rotate(4deg)}80%{transform:translateX(-5px)}}
+  @keyframes scr{0%,100%{transform:translate(0,0)}20%{transform:translate(-6px,3px)}40%{transform:translate(6px,-3px)}60%{transform:translate(-4px,-2px)}80%{transform:translate(3px,2px)}}
+  @keyframes rise{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-70px)}}
+  @keyframes fade{0%{opacity:1}100%{opacity:0}}
+  @keyframes ban{0%{opacity:0;transform:scale(.7)}15%{opacity:1;transform:scale(1.05)}25%{transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+  @keyframes hb{0%{transform:scale(1.8)}100%{transform:scale(1)}}
+  @keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+}
+@media (prefers-reduced-motion:reduce){.banner.on{opacity:1}}
+
+/* v2 additions */
+.qsub{color:var(--mute);font-size:.8rem;margin:-2px 0 8px}
+#card.ghost{border-color:#b48cff;box-shadow:0 0 18px rgba(180,140,255,.35)}
+#card.ghost .qtag .kind{color:#d3b8ff}
+.ghostnote{margin-top:12px;background:#241b45;border:1px solid #b48cff;border-radius:12px;padding:10px 12px;font-size:.88rem;line-height:1.45}
+.linkbtn{background:none;border:0;color:var(--mute);text-decoration:underline;font-size:.8rem;margin-top:10px;padding:4px}
+.rosterH{font-size:1.05rem;margin-top:16px}
+.fin{border-color:var(--gold)!important}
+
+/* enemy states */
+#card.scar{border-color:#d9a05b;box-shadow:0 0 14px rgba(217,160,91,.3)}
+#card.scar .qtag .kind{color:#f0c27a}
+#card.forge{border-color:#7fd3ff;box-shadow:0 0 18px rgba(127,211,255,.4)}
+#card.forge .qtag .kind{color:#9fe0ff}
+.minion{position:absolute;left:100%;top:6px;width:64px;height:76px;margin-left:-14px;pointer-events:none;z-index:2}
+.minion svg{width:100%;height:100%;overflow:visible}
+.minion .g-haunt,.minion .g-scar,.minion .g-forge{display:none}
+.minion.m-haunt .g-haunt,.minion.m-scar .g-scar,.minion.m-forge .g-forge{display:inline}
+.minion.m-haunt{filter:drop-shadow(0 0 8px rgba(180,140,255,.7))}
+.minion.m-scar{filter:drop-shadow(0 0 6px rgba(217,160,91,.6))}
+.minion.m-forge{filter:drop-shadow(0 0 10px rgba(127,211,255,.8))}
+@media (prefers-reduced-motion:no-preference){
+  .minion.m-haunt svg{animation:mfloat 2.6s ease-in-out infinite}
+  .minion.m-scar svg{animation:mfloat 3.4s ease-in-out infinite}
+  .minion.m-forge svg{animation:mfloat 3s ease-in-out infinite}
+  .minion.m-forge .glint{animation:glint 1.8s ease-in-out infinite}
+  .minion.poof{animation:poof .8s forwards}
+  .minion.hurt{animation:mlunge .5s}
+  @keyframes mfloat{50%{transform:translateY(-5px)}}
+  @keyframes glint{50%{opacity:.25}}
+  @keyframes poof{0%{opacity:1;transform:scale(1)}40%{transform:scale(1.25) rotate(8deg);opacity:1}100%{opacity:0;transform:scale(.4) translateY(-20px)}}
+  @keyframes mlunge{40%{transform:scale(1.3) translateX(-10px)}}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+
+<!-- INTRO -->
+<section id="intro" class="intro">
+  <div class="small" style="color:var(--gold);letter-spacing:.12em;text-transform:uppercase">CCMP Quest &middot; Boss Fight</div>
+  <svg viewBox="0 0 160 180" width="150" aria-hidden="true" style="margin-top:6px">
+    <ellipse cx="80" cy="168" rx="46" ry="8" fill="rgba(0,0,0,.35)"/>
+    <path d="M80 18C48 18 36 52 34 84C32 118 24 150 20 166H140C136 150 128 118 126 84C124 52 112 18 80 18Z" fill="#2b2f55"/>
+    <path d="M80 30C60 30 52 52 52 74C52 92 64 104 80 104C96 104 108 92 108 74C108 52 100 30 80 30Z" fill="#0f1126"/>
+    <circle cx="68" cy="72" r="5" fill="#ffc857"/><circle cx="92" cy="72" r="5" fill="#ffc857"/>
+    <rect x="52" y="118" width="56" height="34" rx="3" fill="#7a3b2e"/><rect x="56" y="122" width="48" height="26" fill="#f1e4c4"/>
+  </svg>
+  <h1>The Warden of Definitions</h1>
+  <div class="panel" style="text-align:left;margin-top:12px;line-height:1.55">
+    <p style="margin:0 0 8px;font-style:italic">&ldquo;You think a few definitions make you a CCMP? Prove it.&rdquo;</p>
+    <div class="small">
+      <b style="color:var(--gold)">v2: exam-style fight</b><br>
+      &#128220; <b>Every attack is a real multiple-choice question</b>: four options, one best answer. Some ask &ldquo;According to the Standard&hellip;&rdquo;, others drop you into a scenario.<br>
+      &#128123; <b>Returning enemies come back changed.</b> Miss a question and it <b>haunts</b> you. Beat it and it returns <b>scarred</b>, testing whether it truly stays down. Nail one first try and it returns <b>reforged</b>: shorter fuse, no hints, double XP.<br>
+      &#9889; Charging attacks, crits and power-ups stay, with timers closer to the real exam pace.<br>
+      &#128520; Phase 2 enrages him. The last question is a Finishing Blow worth double.
+    </div>
+  </div>
+  <div class="ghostnote" id="ghostNote"></div>
+  <div class="toggle"><label><input type="checkbox" id="relaxed"> Relaxed mode (no timers, no crits)</label></div>
+  <div class="row"><button class="btn" id="beginBtn">Face the Warden</button></div>
+  <button class="linkbtn" id="resetGhosts" type="button">Reset returning enemies (demo)</button>
+  <p class="small" style="margin-top:6px">Mockup of an exam-style boss fight. Day 1 content. No sound.</p>
+</section>
+
+<!-- GAME -->
+<section id="game" class="hidden">
+  <div class="shakewrap" id="shakewrap">
+    <div class="sticky">
+    <div class="hud">
+      <div class="hearts" id="hearts" aria-label="Hearts"></div>
+      <div class="streak" id="streak">Streak 0</div>
+      <div class="gxp" id="gxp">0 XP</div>
+    </div>
+    <div class="arena" id="arena">
+      <div class="taunt" id="taunt"></div>
+      <div class="stagebox">
+        <div class="aura" id="aura"></div>
+        <svg class="boss" id="boss" viewBox="0 0 160 180" aria-hidden="true">
+          <ellipse cx="80" cy="168" rx="46" ry="8" fill="rgba(0,0,0,.35)"/>
+          <path class="horn" d="M52 30L38 6L64 24Z M108 30L122 6L96 24Z" fill="#c0364e"/>
+          <path class="robe" d="M80 18C48 18 36 52 34 84C32 118 24 150 20 166H140C136 150 128 118 126 84C124 52 112 18 80 18Z"/>
+          <path d="M80 30C60 30 52 52 52 74C52 92 64 104 80 104C96 104 108 92 108 74C108 52 100 30 80 30Z" fill="#0f1126"/>
+          <circle class="eye" cx="68" cy="72" r="5"/><circle class="eye" cx="92" cy="72" r="5"/>
+          <rect x="52" y="118" width="56" height="34" rx="3" fill="#7a3b2e"/><rect x="56" y="122" width="48" height="26" fill="#f1e4c4"/>
+          <path d="M62 130H98M62 136H98M62 142H88" stroke="#7a3b2e" stroke-width="2"/>
+        </svg>
+        <div class="minion hidden" id="minion" aria-hidden="true">
+          <svg viewBox="0 0 60 76">
+            <ellipse cx="30" cy="70" rx="16" ry="3.5" fill="rgba(0,0,0,.35)"/>
+            <!-- haunting: translucent ghost with a wisp tail -->
+            <g class="g-haunt">
+              <path d="M30 6C16 6 10 18 10 32V58C10 62 13 62 15 59C17 56 19 56 21 59C23 62 25 62 27 59C29 56 31 56 33 59C35 62 37 62 39 59C41 56 43 56 45 59C47 62 50 62 50 58V32C50 18 44 6 30 6Z" fill="#b48cff" fill-opacity=".62" stroke="#e1ceff" stroke-width="1.5"/>
+              <circle cx="23" cy="30" r="3.6" fill="#17102e"/><circle cx="37" cy="30" r="3.6" fill="#17102e"/>
+              <path d="M24 42Q30 46 36 42" stroke="#17102e" stroke-width="2" fill="none" stroke-linecap="round"/>
+            </g>
+            <!-- scarred: same ghost, now solid and battle-worn: cracks, a bandage and a bent horn -->
+            <g class="g-scar">
+              <path d="M30 6C16 6 10 18 10 32V58C10 62 13 62 15 59C17 56 19 56 21 59C23 62 25 62 27 59C29 56 31 56 33 59C35 62 37 62 39 59C41 56 43 56 45 59C47 62 50 62 50 58V32C50 18 44 6 30 6Z" fill="#9b7a63" stroke="#f0c27a" stroke-width="1.5"/>
+              <path d="M18 10L12 2L24 8Z" fill="#6b4a38"/>
+              <path d="M24 12L28 22L23 28L29 36" stroke="#3d2618" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="31" y="14" width="14" height="6" rx="2" fill="#efe3c6" transform="rotate(-18 38 17)"/>
+              <circle cx="23" cy="31" r="3.4" fill="#ffc857"/><circle cx="38" cy="33" r="3" fill="#ffc857"/>
+              <path d="M24 44L36 43" stroke="#3d2618" stroke-width="2" stroke-linecap="round"/>
+              <g id="scars"></g>
+            </g>
+            <!-- reforged: armored steel body, horned helm, glowing eyes and a blade glint -->
+            <g class="g-forge">
+              <path d="M30 4C17 4 11 16 11 30V56C11 61 14 61 16 58C18 55 20 55 22 58C24 61 26 61 28 58C30 55 32 55 34 58C36 61 38 61 40 58C42 55 44 55 46 58C48 61 50 61 50 56V30C50 16 44 4 30 4Z" fill="#8c9bc9" stroke="#bfe9ff" stroke-width="2"/>
+              <path d="M14 18L8 2L24 12Z M46 18L52 2L36 12Z" fill="#ffc857" stroke="#7a5a10" stroke-width="1"/>
+              <path d="M14 20H46V30H14Z" fill="#4b567d"/>
+              <rect x="19" y="23" width="10" height="3" rx="1.5" fill="#7fd3ff"/><rect x="32" y="23" width="10" height="3" rx="1.5" fill="#7fd3ff"/>
+              <path d="M18 40H44M18 47H44" stroke="#bfe9ff" stroke-width="1.5" opacity=".7"/>
+              <path class="glint" d="M52 22L56 30L52 38L48 30Z" fill="#fff"/>
+            </g>
+          </svg>
+        </div>
+        <div class="floaters" id="floaters"></div>
+      </div>
+      <div class="phase" id="phaseLbl"></div>
+      <div class="hpbar"><div class="hpfill" id="hp"></div><div class="hptick"></div></div>
+    </div>
+    <div class="timerrow" id="timerrow">
+      <div class="tlabel"><span id="tlabel">The Warden is charging&hellip;</span><span id="tsec"></span></div>
+      <div class="tbar"><div class="tfill" id="tfill"></div></div>
+    </div>
+    </div>
+    <div class="pu">
+      <button class="pubtn" id="hintBtn" type="button">&#128161; Hint &times;0</button>
+      <button class="pubtn" id="aegisBtn" type="button" disabled>&#128737; Aegis &times;0</button>
+    </div>
+    <div class="panel" id="card">
+      <div class="qtag"><span id="qtag"></span><span class="kind" id="qkind"></span></div>
+      <div class="qsub hidden" id="qsub"></div>
+      <div class="prompt" id="prompt"></div>
+      <blockquote class="quote hidden" id="quote"></blockquote>
+      <div id="body"></div>
+      <div class="fb hidden" id="fb" aria-live="polite">
+        <div class="head" id="fbHead"></div><div id="fbBody"></div><div class="ref" id="fbRef"></div>
+        <button class="btn" id="nextBtn" type="button">Next</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- END -->
+<section id="end" class="hidden">
+  <div class="panel">
+    <h2 id="endH" style="text-align:center"></h2>
+    <div class="rank" id="rank"></div>
+    <div id="rankName" style="text-align:center;margin-bottom:10px"></div>
+    <div class="stats">
+      <div class="stat"><b id="sXp">0</b><span class="small">XP</span></div>
+      <div class="stat"><b id="sAcc">0%</b><span class="small">Accuracy</span></div>
+      <div class="stat"><b id="sCombo">0</b><span class="small">Streak</span></div>
+      <div class="stat"><b id="sCrit">0</b><span class="small">Crits</span></div>
+    </div>
+    <div class="loot hidden" id="loot">&#128214; Loot: the Warden's Tome &mdash; Day 1 mastered</div>
+    <div class="ghostnote" id="ghostInfo"></div>
+    <h2 class="rosterH">Review scroll</h2>
+    <div class="scroll" id="scroll"></div>
+    <div class="row"><button class="btn" id="againBtn" type="button">Fight again</button></div>
+  </div>
+</section>
+</div>
+<div class="vig red" id="vigRed"></div><div class="vig gold" id="vigGold"></div>
+<div class="banner" id="banner"><span id="bannerTxt"></span></div>
+
+<script>
+(function(){
+"use strict";
+function $(id){return document.getElementById(id);}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+var RM=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+var TS=location.hash==="#fast"?0.08:1; /* test hook: shorter timers */
+function show(id){["intro","game","end"].forEach(function(s){$(s).classList.toggle("hidden",s!==id);});window.scrollTo(0,0);}
+
+/* ---------------- content ---------------- */
+var LESSONS=["The journey from here to there","Who is who in a change","The roles on the change team","Sizing up the change","The payoff chain","Change vs project, and how big?"];
+
+var TERMS=[
+ {t:"Adoption",l:4,d:"Choosing to accept and demonstrate a new way of thinking or behaving",c:["Engagement","Readiness","Sustainability"],r:"3.1"},
+ {t:"Benefit",l:4,d:"The quantitative and qualitative, measurable and non-measurable outcomes resulting from a change",c:["Outcome","Change Impact"],r:"3.2"},
+ {t:"Change",l:0,d:"The transition from a current state to a future state",c:["Change Management","Vision"],r:"3.3"},
+ {t:"Change Impact",l:3,d:"How people, process, technology, data, and the workplace are affected during the transition from the current state to the future state",c:["Change Risk","Change Saturation"],r:"3.4"},
+ {t:"Change Management",l:0,d:"The practice of applying a structured approach to the transition of an organization from a current state to a future state to achieve expected benefits",c:["Change","Governance"],r:"3.5"},
+ {t:"Change Risk",l:3,d:"An event or condition that, if it occurs, may have an effect on the change benefits",c:["Change Impact","Resistance"],r:"3.6"},
+ {t:"Change Saturation",l:3,d:"The condition in which the amount of change occurring in an organization is more than can be effectively handled by those affected by the change",c:["Readiness","Change Impact"],r:"3.7"},
+ {t:"Competency",l:3,d:"The organizational or individual collection of knowledge, skills, and abilities",c:["Readiness","Engagement"],r:"3.8"},
+ {t:"Engagement",l:1,d:"Stakeholder involvement and influence in the change process",c:["Adoption","Stakeholder"],r:"3.9"},
+ {t:"Governance",l:1,d:"The decision-making processes, applied by authorized individuals or teams, for approving/rejecting, monitoring, and adjusting activities of a change management plan",c:["Sponsor","Change Management"],r:"3.10"},
+ {t:"Outcome",l:4,d:"A specific, measurable result or effect of an action or situation",c:["Benefit","Adoption"],r:"3.11"},
+ {t:"Readiness",l:3,d:"The preparedness of an organization or its parts to accept, effectively handle, and integrate impending change",c:["Change Saturation","Competency"],r:"3.12"},
+ {t:"Resistance",l:1,d:"A stakeholder's opposition to a change",c:["Change Risk","Engagement"],r:"3.13"},
+ {t:"Sponsor",l:1,d:"The individual or group in the organization that is accountable for the realization of the benefits of a change",c:["Stakeholder","Governance"],r:"3.14"},
+ {t:"Stakeholder",l:1,d:"An individual affected by a change",c:["Sponsor","Engagement"],r:"3.15"},
+ {t:"Sustainability",l:4,d:"The ability to maintain the future state",c:["Adoption","Vision"],r:"3.16"},
+ {t:"Vision",l:0,d:"The description of the future state",c:["Change","Sustainability"],r:"3.17"}
+];
+
+/* word-completion questions (4 options each) */
+var SPELLS=[
+ {ph:1,l:0,b:"The future state is the condition at the time when the",a:"have been realized.",ans:"benefits",ch:["benefits","training","requirements","risks"],r:"3.3",e:"Future state: the condition at the time when the benefits have been realized."},
+ {ph:1,l:1,b:"Resistance is a stakeholder's",a:"to a change.",ans:"opposition",ch:["opposition","interest","approval","delay"],r:"3.13",e:"Resistance: a stakeholder's opposition to a change."},
+ {ph:2,l:2,b:"The Change Management",a:"is accountable and responsible for the change strategy.",ans:"Lead",ch:["Lead","Practitioner","Agent","Team"],r:"4.6",e:"The Change Management Lead is accountable and responsible for the change strategy."},
+ {ph:1,l:3,b:"Change risk is an event or condition that, if it occurs, may have an effect on the change",a:".",ans:"benefits",ch:["benefits","budget","schedule","vendors"],r:"3.6",e:"Change risk: an event or condition that may have an effect on the change benefits."},
+ {ph:1,l:4,b:"Sustainability is the ability to",a:"the future state.",ans:"maintain",ch:["maintain","create","describe","fund"],r:"3.16",e:"Sustainability: the ability to maintain the future state."},
+ {ph:2,l:5,b:"Change management ensures that the delivered change is implemented and",a:"to enable the realization of the expected benefits.",ans:"adopted",ch:["adopted","designed","budgeted","tested"],r:"4.4",e:"Project management delivers the planned change; change management ensures it is implemented and adopted."},
+ {ph:1,l:0,b:"The vision is the",a:"of the future state.",ans:"description",ch:["description","measure","cost","owner"],r:"3.17",e:"Vision: the description of the future state."}
+];
+
+/* scenario and concept questions. o[0] is the correct answer. */
+var SCEN=[
+ /* phase 1: applying the terms */
+ {id:"s_sat",ph:1,l:3,r:"3.7",s:"Three other initiatives are landing on the finance team in the same quarter, and team members say they cannot absorb any more change. Which term from the Standard best describes this condition?",o:["Change saturation","Resistance","Change impact","Competency"],w:"Change saturation is the condition in which the amount of change is more than can be effectively handled by those affected. Resistance is opposition to a change; these staff are overloaded, not opposed."},
+ {id:"s_ready",ph:1,l:3,r:"3.12",s:"Two weeks before launch, a practitioner finds that many staff do not know why the change is happening and have not been trained. Which term best describes the organization's current state?",o:["Low readiness","Change saturation","Effective governance","Benefit realization"],w:"Readiness is the preparedness to accept, handle and integrate impending change. Staff who do not know why and are untrained are not prepared. Saturation would mean too much change at once."},
+ {id:"s_engage",ph:1,l:1,r:"3.9",s:"Claims clerks join user testing, and their feedback changes the design of the new app. Which term best describes their part in the change?",o:["Engagement","Adoption","Governance","Sustainability"],w:"Engagement is stakeholder involvement and influence in the change process. Adoption would be using the new app in daily work."},
+ {id:"s_adopt",ph:1,l:4,r:"3.1",s:"After launch, every claims clerk files expenses in the new app and the old spreadsheet is no longer used. Which term best describes this behavior?",o:["Adoption","Engagement","Change risk","Vision"],w:"Adoption is choosing to accept and demonstrate a new way of behaving, here by using the new app."},
+ {id:"s_gov",ph:1,l:1,r:"3.10",s:"A steering group meets to approve a change to the rollout plan and to monitor whether the plan is working. Which term best describes this activity?",o:["Governance","Engagement","Resistance management","Change impact"],w:"Governance is the decision-making processes applied by authorized individuals or teams to approve, reject, monitor and adjust activities of a change management plan."},
+ {id:"s_risk",ph:1,l:3,r:"3.6",s:"A practitioner writes: “If the regional trainers are reassigned mid-rollout, the expected benefits may be delayed.” Which term describes this statement?",o:["Change risk","Change impact","Resistance","Competency"],w:"Change risk is an event or condition that, if it occurs, may have an effect on the change benefits. Change impact describes how people, process, technology, data and the workplace are affected."},
+ {id:"s_impact",ph:1,l:3,r:"3.4",s:"A practitioner documents that the claims team's process steps, systems and workspace will all be different after go-live. Which term best describes what she has documented?",o:["Change impact","Change risk","Change saturation","Vision"],w:"Change impact is how people, process, technology, data and the workplace are affected during the transition. A risk would be an event that may affect the benefits."},
+ {id:"s_resist",ph:1,l:1,r:"3.13",s:"A group of senior underwriters formally objects to the new approval process and refuses to attend training. Which term best describes their position?",o:["Resistance","Change saturation","Change impact","Governance"],w:"Resistance is a stakeholder's opposition to a change."},
+ {id:"s_sustain",ph:1,l:4,r:"3.16",s:"The sponsor asks whether the organization will be able to keep working the new way once the project team has left. Which term is the sponsor asking about?",o:["Sustainability","Adoption","Readiness","Governance"],w:"Sustainability is the ability to maintain the future state."},
+ /* phase 2: roles and concepts */
+ {id:"s_sponsor",ph:2,l:2,r:"3.14, 4.6",s:"The promised cost savings have not appeared. The steering group asks who is accountable for the realization of the benefits. According to the Standard, who is it?",o:["The sponsor","The Change Management Lead","A change agent","The Change Management Practitioner"],w:"The sponsor is accountable for the realization of the benefits and holds ultimate decision-making and funding authority. The Lead is accountable for the change strategy."},
+ {id:"s_lead",ph:2,l:2,r:"4.6",s:"A new Change Management Practitioner asks who is accountable and responsible for the change strategy on the project. Whom should she name?",o:["The Change Management Lead","The Change Management Practitioner","The change agent","The change leader"],w:"The Lead is accountable and responsible for the change strategy. The Practitioner coordinates, applies and tracks tools or activities and is not responsible or accountable for the strategy."},
+ {id:"s_agent",ph:2,l:2,r:"4.6",s:"A respected senior analyst, trusted by her colleagues, models the new behaviors in her area and gives the change team feedback on what is working. Which role is she playing?",o:["Change agent","Change leader","Sponsor","Change Management Practitioner"],w:"Change agents are trusted functional or social leaders, middle managers or subject matter experts who model required behaviors, provide feedback and engage others."},
+ {id:"s_leader",ph:2,l:2,r:"4.6",s:"A department head visibly promotes the change, prepares her team for it and supports its integration into regular operations. She holds no funding authority. Which role best describes her?",o:["Change leader","Sponsor","Change agent","Change Management Lead"],w:"Change leaders visibly and actively promote the change, ready their teams and support integration into regular operations. The sponsor holds ultimate decision-making and funding authority."},
+ {id:"s_pmcm",ph:2,l:5,r:"4.4",s:"A project manager says the change is complete once the system is delivered on time and on budget. Which statement best reflects the Standard?",o:["Project management delivers the planned change; change management ensures it is implemented and adopted to enable the expected benefits","Project management and change management are the same discipline under different names","Change management delivers the planned change; project management drives adoption","Change management ends when the project reaches go-live"],w:"Project management delivers the planned change; change management ensures the delivered change is implemented and adopted so the expected benefits can be realized."},
+ {id:"s_after",ph:2,l:5,r:"4.4",s:"The project closes at go-live. According to the Standard, which statement about change management activities is most accurate?",o:["They frequently continue after the change is delivered and the project is closed","They end when the project is closed","They begin only after the project is closed","They are replaced by project governance after go-live"],w:"Projects have specific start and end dates, but change management activities frequently continue long after the change is delivered and the project is closed."},
+ {id:"s_order",ph:2,l:5,r:"4.3, 5",s:"A colleague insists the Standard requires practitioners to perform the activities in each process group in the order listed. What is the best response?",o:["The activity lists are not a recommended execution sequence, and the Standard does not mandate particular activities","The order is required for the CCMP but optional elsewhere","The order is required for waterfall projects and optional for agile ones","The order is required for large changes and optional for small ones"],w:"The Standard says its activity lists are merely lists, not a recommended execution sequence, and it does not mandate particular activities or process steps."},
+ {id:"s_scale",ph:2,l:5,r:"4.3",s:"A team lead asks whether change management applies to a small policy update that bypasses normal project governance. According to the Standard, which answer is best?",o:["Yes; change management can be scaled to fit any organizational change","No; it applies only to changes with approved funding and a project charter","No; it applies only to changes involving new technology","Yes, but only if the change affects more than 100 stakeholders"],w:"Change management is not one-size-fits-all and can be scaled to fit any organizational change, including small ones outside normal project governance."},
+ {id:"s_twocomp",ph:2,l:3,r:"4.3",s:"To scale the change management effort, the Standard says a change definition and risk assessment rests on two components. Which pair is correct?",o:["An analysis of change variables (size and complexity) and an assessment of the organization (culture and readiness)","The project budget and the project schedule","The sponsor's priorities and the project manager's methodology","The vision statement and the benefits register"],w:"The two components are an analysis of change variables, giving insight on size and complexity, and an assessment of the organization, giving insight on culture and readiness."},
+ {id:"s_dip",ph:2,l:0,r:"4.1",s:"Early in a transition, productivity falls as people react to the change. According to the Standard, how is this best described?",o:["A classic dip in performance caused by individuals' normal reaction to change","Proof that the change has failed and should be stopped","Evidence that the future state has been achieved","A sign that change management is no longer needed"],w:"While responding to a change there is classically a dip in performance due to an individual's normal reaction to change. Change management aims to minimize its depth."},
+ {id:"s_vision",ph:2,l:0,r:"4.2",s:"Which statement best describes how a vision statement links strategic planning and change management?",o:["It provides clarity of direction and identifies high-level results and expected benefits","It sets the communications schedule for the change management plan","It assigns accountability for individual performance reviews","It defines the training curriculum for each stakeholder group"],w:"The vision provides clarity of direction and focus, identifies high-level results and expected benefits, sets the stage for aligning stakeholders, and guides decisions, communications and engagement."},
+ {id:"s_indiv",ph:2,l:3,r:"4.5",s:"Which of the following is a focus of change management at the individual level?",o:["Willingness, ability, knowledge, skills and time capacity to transition to the future state","Prioritization of change initiatives to monitor change fatigue and saturation","Current cultural attributes that may support or impede the change","Structure and roles needed to support and reinforce the change"],w:"At the individual level the Standard lists perspectives, biases, motivations and reactions; willingness, ability, knowledge, skills and time capacity; and sponsorship and leadership needs. The other options are organizational."},
+ {id:"s_org",ph:2,l:3,r:"4.5",s:"Which of the following is a focus of change management at the organizational level?",o:["Prioritization of change initiatives to monitor change fatigue and saturation","An individual's biases, motivations and reactions","An individual's willingness and time capacity to transition","The sponsorship and leadership an individual needs to be coached through personal transition"],w:"At the organizational level the Standard lists current cultural attributes, prioritization of initiatives to monitor fatigue and saturation, shared vision, new or modified processes and systems, and structure and roles. The other options are individual."},
+ {id:"s_link",ph:2,l:4,r:"4.2",s:"According to the Standard, what does change management drive that ensures achievement of expected benefits and return on investment?",o:["Individual and collective adoption","Project scope control","Vendor selection","Budget approval"],w:"Change management drives individual and collective adoption, thus ensuring achievement of expected benefits and return on investment."},
+ {id:"s_scope",ph:2,l:5,r:"4.4",s:"How does the Standard say the scope and focus of project management and change management should be handled?",o:["Clearly defined early in planning, with overlaps and interdependencies identified and documented","Left flexible until after go-live","Defined by the vendor delivering the system","Merged into a single role to avoid duplication"],w:"The scope and focus of the two disciplines should be clearly defined early in the planning process, with overlaps and interdependencies identified and documented."},
+ {id:"s_goal",ph:2,l:3,r:"4.8",s:"According to the Standard, a goal of change management is to ensure that the organization is:",o:["Ready to implement and adopt the change","Free of all resistance before the project starts","Using a single approved methodology","Staffed with a dedicated change agent in every team"],w:"A goal of change management is to ensure that an organization is ready to implement and adopt the change."},
+ {id:"s_align",ph:2,l:0,r:"4.7",s:"According to the Standard, the likelihood of successful implementation and adoption increases when:",o:["The organization's structure, processes and people are continually aligned to a common vision","Communication about the change is limited to senior leaders","The project team works separately from business operations","Alignment is checked once, at project kickoff"],w:"The likelihood of success increases when the organization's structure, processes and people are continually aligned to a common vision."},
+ /* finishing blows */
+ {id:"f_future",ph:3,l:0,r:"3.3",s:"The sponsor announces that the new system is live and declares the change complete. According to the Standard, the future state has been reached when:",o:["The benefits have been realized","Training has been completed","The system goes live","The project team is released"],w:"Future state: the condition at the time when the benefits have been realized. Go-live or training completion alone does not mean it has been reached."},
+ {id:"f_gap",ph:3,l:5,r:"4.1, 4.4",s:"A project delivers a new system on time and on budget, but six months later most staff still use the old process and the promised savings have not appeared. Which statement best explains the gap in the Standard's terms?",o:["The planned change was delivered, but implementation and adoption, which change management ensures, did not follow","The sponsor failed to approve the project budget","The future state was reached because the system is live","Change management is needed only once the benefits are realized"],w:"Project management delivers the planned change; change management ensures it is implemented and adopted. Without adoption, benefits are not realized and old behaviors can resume."}
+];
+var QBY={};SCEN.forEach(function(q){QBY[q.id]=q;});
+var GKEY="ccmpBossV21Roster";
+
+var TAUNT={
+ intro:["You think a few definitions make you a CCMP? Prove it."],
+ hit:["A lucky guess.","Hm. Correct.","You have read the Standard...","Again, then.","Noted. Do not get comfortable."],
+ crit:["Quick. Too quick.","Impressive reflexes, practitioner.","Careful. Speed is not mastery."],
+ miss:["The Standard is precise. Are you?","Vague answers, vague outcomes.","Back to the Archive with you.","Hah! Wrong."],
+ timeout:["Too slow! Change waits for no one.","You hesitated. The transition stalled."],
+ aegis:["Your shield holds... for now."],
+ enrage:["ENOUGH. Now I fight with scenarios the Standard warns about!"],
+ low:["Impossible... I am only a glossary!"],
+ ghost:["Banished! But more of them wait for you."],
+ ghostMiss:["Ha! That one has haunted you before."],
+ fin:["One question remains. Make it count."],
+ defeat:["The future state... realized. Go, practitioner."]
+};
+
+/* ---------------- roster (returning enemies) ---------------- */
+/* states: haunt = missed, never beaten; scar = beaten once, back to be tested; forge = mastered, back reforged and stronger */
+var ST={haunt:{icon:"\uD83D\uDC7B",name:"RETURNING ENEMY"},scar:{icon:"\uD83E\uDE79",name:"SCARRED ENEMY"},forge:{icon:"\u2694",name:"REFORGED ENEMY"}};
+var DEMO_ROSTER=[{id:"s_sponsor",s:"haunt",n:0},{id:"s_twocomp",s:"scar",n:1},{id:"T|Governance|0",s:"forge",n:0}];
+function loadRoster(){
+  try{var s=localStorage.getItem(GKEY);if(s!==null){var a=JSON.parse(s);if(Array.isArray(a))return {list:a.map(function(x){return typeof x==="string"?{id:x,s:"haunt",n:0}:x;}),demo:false};}}catch(e){}
+  return {list:DEMO_ROSTER.map(function(x){return {id:x.id,s:x.s,n:x.n};}),demo:true};
+}
+function saveRoster(list){try{localStorage.setItem(GKEY,JSON.stringify(list));}catch(e){}}
+function clearRoster(){try{localStorage.removeItem(GKEY);}catch(e){}}
+function countStates(list){var c={haunt:0,scar:0,forge:0};list.forEach(function(x){c[x.s]++;});return c;}
+function rosterText(list){
+  var c=countStates(list),p=[];
+  if(c.haunt)p.push(c.haunt+" \uD83D\uDC7B haunting");
+  if(c.scar)p.push(c.scar+" \uD83E\uDE79 scarred");
+  if(c.forge)p.push(c.forge+" \u2694 reforged");
+  return p.join(", ");
+}
+function ghostNote(){
+  var g=loadRoster(),t=$("ghostNote");
+  if(!g.list.length){t.textContent="\uD83D\uDC7B No returning enemies. Anything you miss comes back, and anything you master returns stronger.";return;}
+  t.textContent="Returning enemies waiting: "+rosterText(g.list)+(g.demo?" (demo roster)":"")+". Haunting = missed. Scarred = beaten once, back to test you. Reforged = mastered, back stronger.";
+}
+
+/* ---------------- question building ---------------- */
+function byName(n){for(var i=0;i<TERMS.length;i++){if(TERMS[i].t===n)return TERMS[i];}}
+function distract(term,k){
+  var pool=term.c.slice();shuffle(TERMS).forEach(function(x){if(x.t!==term.t&&pool.indexOf(x.t)<0)pool.push(x.t);});
+  return pool.slice(0,k).map(byName);
+}
+function mkOpts(correct,wrongs){
+  var arr=[{text:correct,ok:true}].concat(wrongs.map(function(w){return {text:w,ok:false};}));
+  return shuffle(arr);
+}
+/* build a question object from an id */
+function buildQ(id,st){
+  var p=id.split("|");
+  if(p[0]==="T"){
+    var t=byName(p[1]),d=distract(t,3),q={id:id,kind:"strike",l:t.l,r:t.r,time:35,mult:1};
+    var dir=p[2];if(st==="forge")dir=(dir==="0"?"1":"0");
+    if(dir==="0"){q.stem="According to the Standard, which term is defined as follows?";q.quote=t.d+".";q.opts=mkOpts(t.t,d.map(function(x){return x.t;}));}
+    else{q.stem="According to the Standard, which definition best matches “"+t.t+"”?";q.opts=mkOpts(t.d,d.map(function(x){return x.d;}));}
+    q.why=t.t+": "+t.d+".";return q;
+  }
+  if(p[0]==="W"){
+    var s=SPELLS[+p[1]];
+    return {id:id,kind:"spell",l:s.l,r:s.r,time:35,mult:1,stem:"Which word best completes the Standard's wording?",quote:s.b+" ______ "+s.a,
+      opts:mkOpts(s.ans,s.ch.filter(function(c){return c!==s.ans;})),why:s.e};
+  }
+  var c=QBY[id];
+  var wrongs=c.o.slice(1);
+  return {id:id,kind:c.ph===3?"finisher":"scenario",l:c.l,r:c.r,time:c.ph===3?75:60,mult:c.ph===3?2:1.5,stem:c.s,opts:mkOpts(c.o[0],wrongs),why:c.w};
+}
+
+/* ---------------- state ---------------- */
+var G=null;
+window.__G=function(){return G;};
+var KIND_LABEL={strike:"⚔ STRIKE",spell:"✨ SPELL",scenario:"🎭 SCENARIO",finisher:"💥 FINISHING BLOW"};
+
+function ids(list){return list.map(function(x){return x.id;});}
+function newGame(){
+  var relaxed=$("relaxed").checked,gh=loadRoster();
+  /* priority: haunting first, then scarred, then reforged; up to 3 join the fight, the rest wait */
+  var order={haunt:0,scar:1,forge:2},sorted=gh.list.slice().sort(function(x,y){return order[x.s]-order[y.s];});
+  var fighting=sorted.slice(0,3),waiting=sorted.slice(3);
+  var exclIds={},exclTerms={};
+  sorted.forEach(function(g){exclIds[g.id]=1;var p=g.id.split("|");if(p[0]==="T")exclTerms[p[1]]=1;});
+  function scenPool(ph){return shuffle(SCEN.filter(function(q){return q.ph===ph&&!exclIds[q.id];})).map(function(q){return q.id;});}
+  var p1s=scenPool(1),p2s=scenPool(2),fin=scenPool(3);
+  var terms=shuffle(TERMS.filter(function(t){return !exclTerms[t.t];})).map(function(t){return "T|"+t.t+"|"+(Math.random()<.6?0:1);});
+  var sp1=[],sp2=[];SPELLS.forEach(function(s,i){var id="W|"+i;if(exclIds[id])return;(s.ph===1?sp1:sp2).push(id);});
+  sp1=shuffle(sp1);sp2=shuffle(sp2);
+  function e(id){return {id:id};}
+  var P1=[terms[0],p1s[0],terms[1],sp1[0],p1s[1],terms[2],sp1[1],p1s[2]].map(e);
+  var P2=[p2s[0],p2s[1],p2s[2],sp2[0],p2s[3],p2s[4],p2s[5],fin[0]].map(e);
+  function put(arr,i,g){arr.splice(Math.min(i,arr.length-1),0,{id:g.id,ghost:true,st:g.s,n:g.n||0});}
+  if(fighting[0])put(P1,3,fighting[0]);
+  if(fighting[1])put(P1,7,fighting[1]);
+  if(fighting[2])put(P2,2,fighting[2]);
+  G={hearts:5,xp:0,streak:0,best:0,crits:0,hints:0,aegis:0,done:0,phase:1,q:{1:P1,2:P2},total:P1.length+P2.length,
+     missedIds:{},missedOrder:[],mastered:[],results:[],waiting:waiting,wrong:0,banished:0,ghostsStart:fighting.length,relaxed:relaxed,cur:null,locked:false,dead:false,timer:null,hintUsed:false,start:0,dur:0};
+  show("game");$("boss").classList.remove("dead");$("arena").classList.remove("enraged");$("minion").classList.add("hidden");
+  $("timerrow").classList.toggle("hidden",relaxed);
+  taunt("intro");render();nextRound();
+}
+function taunt(k){var t=$("taunt");t.textContent=pick(TAUNT[k]);if(!RM){t.classList.remove("pop");void t.offsetWidth;t.classList.add("pop");}}
+
+function render(){
+  var h="";for(var i=0;i<5;i++){h+='<span class="'+(i<G.hearts?"":"lost")+'">♥</span>';}
+  $("hearts").innerHTML=h;
+  $("gxp").textContent=G.xp+" XP";
+  var s=$("streak");s.textContent=(G.streak>=5?"🔥 ":"")+"Streak "+G.streak;s.className="streak"+(G.streak>=5?" fire":(G.streak>=3?" hot":""));
+  $("hp").style.width=Math.max(0,100*(1-G.done/G.total))+"%";
+  $("phaseLbl").textContent=G.phase===1?"Phase 1: Gate of Terms":"Phase 2: The Enraged Warden";
+  $("hintBtn").textContent="💡 Hint ×"+G.hints;
+  $("hintBtn").disabled=!(G.hints>0&&G.cur&&!G.locked&&!G.hintUsed&&!G.cur.noHint);
+  $("aegisBtn").textContent="🛡 Aegis ×"+G.aegis;$("aegisBtn").classList.toggle("on",G.aegis>0);
+}
+
+function nextRound(){
+  if(G.dead){return endGame(false);}
+  var q=G.q[G.phase];
+  if(!q.length){
+    if(G.phase===1){return phaseBreak();}
+    return endGame(true);
+  }
+  window.scrollTo(0,0);
+  var entry=q[0],r=buildQ(entry.id,entry.st);r.entry=entry;G.cur=r;G.locked=false;G.hintUsed=false;
+  var st=entry.ghost?entry.st:null,isRet=!!entry.ret;
+  if(st==="forge"){r.time=Math.round(r.time*0.8);r.noHint=true;r.mult=(r.mult||1);}
+  $("fb").classList.add("hidden");
+  var card=$("card");card.classList.remove("ghost","scar","forge","fin");
+  if(st)card.classList.add(st==="haunt"?"ghost":st);else if(isRet)card.classList.add("ghost");
+  if(r.kind==="finisher")card.classList.add("fin");
+  setMinion(st||(isRet?"haunt":null),entry.n||0);
+  $("qtag").textContent="Round "+(G.done+1)+" of "+G.total;
+  $("qkind").textContent=st?(ST[st].icon+" "+ST[st].name):(isRet?"\uD83D\uDC7B RETURNED":KIND_LABEL[r.kind]);
+  var sub=$("qsub");
+  if(st==="haunt"){sub.textContent="You missed this before \u00B7 Lesson "+(r.l+1)+": "+LESSONS[r.l];sub.classList.remove("hidden");}
+  else if(st==="scar"){sub.textContent="You banished this once. It is back, scarred and testing you."+(entry.n?" Scars: "+entry.n:"");sub.classList.remove("hidden");}
+  else if(st==="forge"){sub.textContent="You beat this on the first try. It returns reforged: different angle, shorter fuse, no hints.";sub.classList.remove("hidden");}
+  else if(isRet){sub.textContent="You missed this a moment ago. Banish it.";sub.classList.remove("hidden");}
+  else{sub.classList.add("hidden");}
+  $("prompt").textContent=r.stem;
+  var qb=$("quote");if(r.quote){qb.textContent=r.quote;qb.classList.remove("hidden");}else{qb.classList.add("hidden");}
+  var body=$("body");body.innerHTML="";
+  var box=el("div","opts");box.id="opts";
+  r.opts.forEach(function(o,i){var b=el("button","opt");b.type="button";b.innerHTML='<span class="k">'+(i+1)+'</span><span></span>';b.lastChild.textContent=o.text;b.addEventListener("click",function(){choose(i);});box.appendChild(b);});
+  body.appendChild(box);
+  if(r.kind==="finisher"){banner("FINISHING BLOW");taunt("fin");}
+  startTimer(r.time);render();
+}
+
+function choose(i){
+  if(G.locked)return;var r=G.cur,ok=r.opts[i].ok,btns=$("opts").children;
+  for(var k=0;k<btns.length;k++){btns[k].disabled=true;if(r.opts[k].ok)btns[k].classList.add("right");}
+  if(!ok)btns[i].classList.add("wrong");
+  finish(ok,{});
+}
+
+/* ---------------- timer ---------------- */
+function startTimer(secs){
+  stopTimer();
+  if(G.relaxed){G.dur=0;return;}
+  G.dur=secs*1000*TS;G.start=Date.now();$("tlabel").textContent="The Warden is charging…";
+  G.timer=setInterval(function(){
+    var el_=Date.now()-G.start,f=Math.min(1,el_/G.dur);
+    $("tfill").style.width=(100*(1-f))+"%";$("tfill").style.backgroundPosition=(f*100)+"% 0";
+    $("tsec").textContent=Math.max(0,Math.ceil((G.dur-el_)/1000/TS))+"s";
+    $("aura").style.setProperty("--charge",(f*f).toFixed(2));
+    if(f>=1){timeout();}
+  },100);
+}
+function stopTimer(){if(G&&G.timer){clearInterval(G.timer);G.timer=null;}$("aura").style.setProperty("--charge","0");}
+function timeout(){
+  if(G.locked)return;stopTimer();var r=G.cur,b=$("opts").children;
+  for(var k=0;k<b.length;k++){b[k].disabled=true;if(r.opts[k].ok)b[k].classList.add("right");}
+  finish(false,{timeout:true});
+}
+
+/* ---------------- resolution + juice ---------------- */
+function fx(id){var f=$(id);f.classList.remove("on");void f.offsetWidth;f.classList.add("on");}
+function bossAnim(c){var b=$("boss");b.classList.remove("hit","lunge");void b.offsetWidth;b.classList.add(c);setTimeout(function(){b.classList.remove(c);},600);}
+function floater(txt,cls){
+  var f=el("div","fl "+cls,txt);f.style.left=(30+Math.random()*60)+"%";f.style.top=(20+Math.random()*30)+"%";$("floaters").appendChild(f);
+  setTimeout(function(){if(f.parentNode)f.parentNode.removeChild(f);},1150);
+}
+function banner(t){$("bannerTxt").textContent=t;var b=$("banner");b.classList.remove("on");void b.offsetWidth;b.classList.add("on");if(RM){b.style.opacity=1;setTimeout(function(){b.style.opacity=0;},1400);}}
+function shakeScreen(){var s=$("shakewrap");s.classList.remove("s");void s.offsetWidth;s.classList.add("s");}
+
+function setMinion(st,n){
+  var m=$("minion");
+  if(!st){m.classList.add("hidden");return;}
+  m.classList.remove("hidden","m-haunt","m-scar","m-forge","poof","hurt");m.classList.add("m-"+st);
+  var t=$("scars");t.innerHTML="";for(var i=0;i<n;i++){var s=document.createElementNS("http://www.w3.org/2000/svg","path");s.setAttribute("d","M"+(22+i*7)+" 64l4 -8");s.setAttribute("stroke","#e8c27a");s.setAttribute("stroke-width","2");s.setAttribute("stroke-linecap","round");t.appendChild(s);}
+}
+function minionFx(c){var m=$("minion");m.classList.remove("poof","hurt");void m.getBoundingClientRect();m.classList.add(c);}
+function finish(ok,info){
+  if(G.locked)return;G.locked=true;
+  var elapsed=G.relaxed?0:(Date.now()-G.start),crit=ok&&!G.relaxed&&G.dur>0&&elapsed<G.dur*0.3;
+  stopTimer();var r=G.cur,e=r.entry,head=$("fbHead"),msg="";
+  var st=e.ghost?e.st:null,spooky=!!(st||e.ret);
+  if(ok){
+    G.q[G.phase].shift();G.done++;G.streak++;if(G.streak>G.best)G.best=G.streak;
+    var sm=st==="forge"?2:(spooky?1.5:1);
+    var mult=G.streak>=5?2:(G.streak>=3?1.5:1),gain=Math.round(100*mult*(crit?1.5:1)*(r.mult||1)*sm);
+    G.xp+=gain;if(crit)G.crits++;
+    var tag="";
+    if(st==="haunt"){tag="\uD83D\uDC7B BANISHED! It comes back scarred next time. ";}
+    else if(st==="scar"){tag=(e.n+1>=2?"\uD83E\uDE79 LAID TO REST! ":"\uD83E\uDE79 A deeper scar. ");}
+    else if(st==="forge"){tag="\u2694 REFORGED ENEMY SLAIN! ";}
+    else if(e.ret){tag="\uD83D\uDC7B BANISHED! ";}
+    msg=(tag||(crit?"CRIT! ":"Direct hit! "))+"+"+gain+" XP";
+    if(e.ghost){G.banished++;G.results.push({id:r.id,st:st,n:e.n||0,ok:true});}
+    else if(!e.ret&&!G.missedIds[r.id]&&(r.kind==="strike"||r.kind==="scenario"))G.mastered.push(r.id);
+    if(G.streak%3===0&&G.hints<2){G.hints++;msg+=" \u00B7 +1 Hint";}
+    if(G.streak%5===0&&G.aegis<1){G.aegis++;msg+=" \u00B7 +1 Aegis";}
+    head.className="head good";bossAnim("hit");$("boss").classList.add("flashhit");setTimeout(function(){$("boss").classList.remove("flashhit");},120);
+    floater((spooky?(st==="forge"?"SLAIN ":"BANISHED "):"-")+gain+(crit?" CRIT":""),crit?"crit":"gold");fx("vigGold");
+    if(spooky)minionFx("poof");
+    taunt(e.ghost?"ghost":(crit?"crit":((1-G.done/G.total)<.25?"low":"hit")));
+  } else {
+    G.streak=0;G.wrong++;var q=G.q[G.phase];q.shift();q.push({id:r.id,ret:true});
+    if(!G.missedIds[r.id]){G.missedIds[r.id]=1;G.missedOrder.push(r.id);}
+    if(e.ghost)G.results.push({id:r.id,st:st,n:e.n||0,ok:false});
+    var timeoutHit=!!info.timeout;
+    if(G.aegis>0){G.aegis--;msg=(timeoutHit?"Too slow! ":"Wrong! ")+"Your Aegis absorbed the blow.";floater("BLOCKED","gold");taunt("aegis");}
+    else{G.hearts--;msg=(timeoutHit?"Too slow! The Warden strikes. ":"The Warden strikes back. ")+"\u22121 heart. This will return.";floater("-1 \u2665","red");shakeScreen();fx("vigRed");taunt(e.ghost?"ghostMiss":(timeoutHit?"timeout":"miss"));if(G.hearts<=0)G.dead=true;}
+    head.className="head bad";bossAnim("lunge");
+    if(spooky)minionFx("hurt");
+  }
+  head.textContent=msg;$("fbBody").textContent=r.why;$("fbRef").textContent="Standard \u00A7"+r.r;
+  $("nextBtn").textContent=G.dead?"Face your defeat":"Next";$("fb").classList.remove("hidden");
+  render();$("nextBtn").focus({preventScroll:true});
+}
+
+function phaseBreak(){
+  G.phase=2;$("arena").classList.add("enraged");render();taunt("enrage");banner("PHASE 2");shakeScreen();
+  $("card").classList.add("hidden");$("hintBtn").classList.add("hidden");
+  setTimeout(function(){$("card").classList.remove("hidden");$("hintBtn").classList.remove("hidden");nextRound();},RM?400:1700);
+}
+
+/* ---------------- power-ups ---------------- */
+$("hintBtn").addEventListener("click",function(){
+  if(G.locked||!G.cur||G.hints<1||G.hintUsed)return;
+  G.hintUsed=true;G.hints--;var r=G.cur,kids=$("opts").children,wrongs=[];
+  for(var j=0;j<kids.length;j++){if(!r.opts[j].ok)wrongs.push(kids[j]);}
+  shuffle(wrongs).slice(0,2).forEach(function(b){b.disabled=true;b.classList.add("gone");});
+  taunt("hit");render();
+});
+$("nextBtn").addEventListener("click",nextRound);
+document.addEventListener("keydown",function(e){
+  if($("game").classList.contains("hidden")||!G||G.locked||!G.cur)return;
+  if(e.key>="1"&&e.key<="4"){var n=parseInt(e.key,10)-1;var b=$("opts").children[n];if(b&&!b.disabled)choose(n);}
+});
+
+/* ---------------- end ---------------- */
+function endGame(won){
+  stopTimer();
+  if(won){bossAnim("hit");taunt("defeat");$("boss").classList.add("dead");banner("VICTORY");}
+  var delay=won&&!RM?1800:0;
+  setTimeout(function(){
+    show("end");
+    $("endH").textContent=won?"The Warden falls":"You have been defeated";
+    var wrongs=G.wrong,rk,nm;
+    if(!won){rk="—";nm="Regroup and try again.";}
+    else if(wrongs===0){rk="S";nm="Change Management Lead";}
+    else if(wrongs<=2){rk="A";nm="Change Management Practitioner";}
+    else if(wrongs<=4){rk="B";nm="Change Agent";}
+    else{rk="C";nm="Stakeholder, still adopting";}
+    $("rank").textContent=rk;$("rankName").textContent=nm;
+    $("sXp").textContent=G.xp;$("sCombo").textContent=G.best;$("sCrit").textContent=G.crits;
+    $("sAcc").textContent=Math.round(100*G.done/Math.max(1,G.done+G.wrong))+"%";
+    $("loot").classList.toggle("hidden",!won);
+    /* next roster */
+    var next=[],seen={};
+    function add(id,s,n){if(seen[id])return;seen[id]=1;next.push({id:id,s:s,n:n});}
+    /* fought roster enemies: miss -> haunting; haunting beaten -> scarred; scarred beaten -> second scar, then laid to rest; reforged beaten -> retired */
+    G.results.forEach(function(x){
+      if(!x.ok){add(x.id,"haunt",0);}
+      else if(x.st==="haunt"){add(x.id,"scar",1);}
+      else if(x.st==="scar"){if(x.n+1<2)add(x.id,"scar",x.n+1);}
+    });
+    /* fresh misses this fight haunt you next time */
+    G.missedOrder.forEach(function(id){add(id,"haunt",0);});
+    /* roster enemies that never appeared carry over */
+    [1,2].forEach(function(ph){G.q[ph].forEach(function(en){if(en.ghost)add(en.id,en.st,en.n||0);});});
+    G.waiting.forEach(function(w){add(w.id,w.s,w.n||0);});
+    /* first-try wins return later, reforged and stronger (up to 2) */
+    shuffle(G.mastered).slice(0,2).forEach(function(id){add(id,"forge",0);});
+    var order={haunt:0,scar:1,forge:2};next.sort(function(x,y){return order[x.s]-order[y.s];});
+    next=next.slice(0,8);saveRoster(next);
+    var gi=$("ghostInfo"),msg="Enemies defeated from the roster this fight: "+G.banished+" of "+G.ghostsStart+". ";
+    msg+=next.length?("Returning next time: "+rosterText(next)+"."):"No returning enemies. Clean sweep.";
+    gi.textContent=msg;
+    var sc=$("scroll");sc.innerHTML="";
+    if(!G.missedOrder.length)sc.appendChild(el("div","it","Nothing missed. Flawless."));
+    G.missedOrder.forEach(function(id){var q=buildQ(id);sc.appendChild(el("div","it",q.why+" (Standard §"+q.r+" · Lesson "+(q.l+1)+")"));});
+  },delay);
+}
+$("beginBtn").addEventListener("click",newGame);
+$("againBtn").addEventListener("click",function(){ghostNote();show("intro");});
+$("resetGhosts").addEventListener("click",function(){clearRoster();ghostNote();});
+ghostNote();
+})();
+
+</script>
+</body>
+</html>
