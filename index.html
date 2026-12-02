@@ -160,16 +160,8 @@ svg text{font-family:system-ui,sans-serif}
 <!-- TITLE -->
 <section id="title">
   <div class="sub">CCMP Quest &middot; Level 1</div>
-  <svg viewBox="0 0 160 180" width="120" role="img" aria-label="The Warden of Definitions, a hooded figure holding an open book" style="margin-top:10px">
-    <ellipse cx="80" cy="168" rx="46" ry="8" fill="rgba(0,0,0,.35)"/>
-    <path d="M80 18C48 18 36 52 34 84C32 118 24 150 20 166H140C136 150 128 118 126 84C124 52 112 18 80 18Z" fill="#2b2f55"/>
-    <path d="M80 30C60 30 52 52 52 74C52 92 64 104 80 104C96 104 108 92 108 74C108 52 100 30 80 30Z" fill="#0f1126"/>
-    <circle cx="68" cy="72" r="5" fill="#ffc857"/><circle cx="92" cy="72" r="5" fill="#ffc857"/>
-    <rect x="52" y="118" width="56" height="34" rx="3" fill="#7a3b2e"/>
-    <rect x="56" y="122" width="48" height="26" fill="#f1e4c4"/>
-    <path d="M62 130H98M62 136H98M62 142H88" stroke="#7a3b2e" stroke-width="2"/>
-  </svg>
-  <h1>The Warden of Definitions</h1>
+  <img src="ashveil.jpg" alt="Ashveil, a dark dragon with spread wings, in a ruined ember-lit landscape" style="width:100%;max-width:460px;display:block;margin:10px auto 0;border-radius:12px">
+  <h1>Ashveil, Warden of Definitions</h1>
   <p class="small">Standard for Change Management &sect;3&ndash;4: terms, roles and core concepts</p>
   <div class="lessons" id="lessonList"></div>
   <div class="row">
@@ -488,7 +480,7 @@ function reward(i){
       '<ul class="learned" id="lrn"></ul><div class="row"><button class="btn" id="nextL" type="button"></button><button class="btn ghost" id="mnu" type="button">Back to menu</button></div>';
     L.recap.forEach(function(r){var li=el("li");li.innerHTML=r;$("lrn").appendChild(li);});
     $("nextL").textContent=last?"Enter the dungeon":"Next lesson: "+LESSONS[i+1].title;
-    $("nextL").addEventListener("click",function(){if(last)newGame();else openLesson(i+1);});
+    $("nextL").addEventListener("click",function(){if(last)goBoss();else openLesson(i+1);});
     $("mnu").addEventListener("click",showTitle);
     sparkle($("nextL"));
   };
@@ -711,7 +703,8 @@ function showTitle(){
   $("learnLine").textContent=all?"Training complete: all 6 lessons passed.":"Recommended: "+n+" of "+LESSONS.length+" lessons done. Learn first, then fight.";
   var b=getBest();$("bestLine").textContent=b?("Best boss score on this device: "+b+" XP"):"";
 }
-$("startBtn").addEventListener("click",function(){newGame();});
+function goBoss(){location.href="boss.html";}
+$("startBtn").addEventListener("click",goBoss);
 $("endMenuBtn").addEventListener("click",showTitle);
 
 /* =========================================================
