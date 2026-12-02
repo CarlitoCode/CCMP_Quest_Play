@@ -162,7 +162,7 @@ svg text{font-family:system-ui,sans-serif}
   <div class="sub">CCMP Quest &middot; Level 1</div>
   <img src="ashveil.jpg" alt="Ashveil, a dark dragon with spread wings, in a ruined ember-lit landscape" style="width:100%;max-width:460px;display:block;margin:10px auto 0;border-radius:12px">
   <h1>Ashveil, Warden of Definitions</h1>
-  <p class="small">Standard for Change Management &sect;3&ndash;4: terms, roles and core concepts</p>
+  <p class="small">Standard for Change Management &sect;1&ndash;4: scope, terms, roles and core concepts</p>
   <div class="lessons" id="lessonList"></div>
   <div class="row">
     <button class="btn" id="learnBtn">Start training</button>
@@ -522,7 +522,7 @@ function journey(){
    ========================================================= */
 var LESSONS=[
  {title:"The journey from here to there",badge:"Pathfinder",
-  recap:["The future state is reached when <b>benefits are realized</b>, not at go-live.","The <b>vision</b> describes the future state.","Change management is the structured way to get people there."],
+  recap:["The future state is reached when <b>benefits are realized</b>, not at go-live.","The <b>vision</b> describes the future state.","Change management is the structured way to get people there.","It makes the dip <b>shallower</b>, recovery <b>faster</b>, and benefits and sustainability <b>more likely</b> (8 items, &sect;4.1)."],
   steps:[
    pretest("Before I teach you anything, a gut check. Your team launches a new expense app on Friday. <b>When is the change actually &ldquo;done&rdquo;?</b> Go with your instinct.",["When the app goes live","When everyone has finished training","When the promised benefits are actually happening","When the project team disbands"],2,"The Standard has a precise answer: the future state is reached when the benefits have been realized."),
    journey,
@@ -539,6 +539,19 @@ var LESSONS=[
      {t:"Yes, but let's send a thank-you email.",ok:false,fb:"Thanks are nice, but the change is not done at go-live."}],
      "That is the answer a sponsor needs to hear from you. One more step to lock it in."),
    fill("Last test. Complete the Standard's sentence from memory.","The <b>future state</b> is the condition at the time when the","have been realized.","benefits",["benefits","training","requirements","risks"],"3.3","Change = A to B. Vision = the picture of B. Change management = the structured way to get people to B.","Keep that hook in your pocket. It covers four definitions at once."),
+   sort("Back to the dip. The Standard lists <b>eight things</b> change management can do to soften it and raise the odds of success. Sort each claim: is it on the Standard's list?",["On the list","Not on the list"],[
+     {t:"Increase organizational readiness, flexibility and adaptability.",b:"On the list",e:"First on the list: readiness, flexibility and adaptability."},
+     {t:"Minimize the depth of any performance and productivity decline.",b:"On the list",e:"Change management makes the dip shallower."},
+     {t:"Guarantee go-live happens on schedule.",b:"Not on the list",e:"Schedules are a project management concern. The list is about people and benefits."},
+     {t:"Accelerate and maximize performance during and after the change.",b:"On the list",e:"It speeds recovery and lifts performance during and following the change."},
+     {t:"Increase stakeholder engagement, morale and preparedness for the new way.",b:"On the list",e:"Engagement, morale and preparedness are on the list."},
+     {t:"Eliminate all resistance before launch.",b:"Not on the list",e:"The Standard talks about addressing resistance, not eliminating it before launch."},
+     {t:"Minimize the learning curve and speed adoption of the new way.",b:"On the list",e:"A shorter learning curve and faster adoption are on the list."},
+     {t:"Increase stakeholder use of, and proficiency in, the new way.",b:"On the list",e:"Utilization and proficiency are on the list."},
+     {t:"Remove the need for a sponsor.",b:"Not on the list",e:"Sponsorship stays essential. Nothing on the list replaces it."},
+     {t:"Increase the likelihood of benefits realization.",b:"On the list",e:"Benefits realization is the point of it all."},
+     {t:"Optimize long-term sustainability once the future state is achieved.",b:"On the list",e:"The last item: making the future state stick."}],
+     "All eight found. Picture the curve: change management makes the dip <b>shallower</b>, the climb <b>faster</b>, and the ending <b>stick</b>."),
    function(){reward(0)();}
   ]},
  {title:"Who is who in a change",badge:"Stakeholder Spotter",
@@ -567,7 +580,7 @@ var LESSONS=[
    function(){reward(1)();}
   ]},
  {title:"The roles on the change team",badge:"Role Caller",
-  recap:["The <b>Change Management Lead</b> owns the strategy; the <b>Practitioner</b> does not.","The <b>Sponsor</b> holds decision and funding authority and is accountable for benefits.","<b>Change Leaders</b> lead by example; <b>Change Agents</b> are trusted peers who model the new way."],
+  recap:["The <b>Change Management Lead</b> owns the strategy; the <b>Practitioner</b> does not.","The <b>Sponsor</b> holds decision and funding authority and is accountable for benefits.","<b>Change Leaders</b> lead by example; <b>Change Agents</b> are trusted peers who model the new way.","An <b>advisory committee</b> advises on change risks; all the extra roles together form a <b>change network</b>."],
   steps:[
    pretest("On a big change, <b>who owns the change strategy?</b> Gut check first.",["The sponsor","The Change Management Lead","The project manager","Every change agent"],1,"In the Standard, the Change Management Lead is accountable and responsible for the change strategy."),
    reveal("Six roles. Tap each card to see what the Standard says each one does.",[
@@ -591,10 +604,18 @@ var LESSONS=[
      {p:"A department head tells her team why the change matters, gets them ready, and helps fold the new way into daily operations. Which role?",o:["Change Leader","Change Agent","Change Management Lead","Change Management Practitioner"],e:"Change Leaders visibly and actively promote the change, ready their teams and support integration into regular operations."}],
      "Nicely done. Last word to complete."),
    fill("Complete the Standard's wording from memory.","The Change Management","is accountable and responsible for the change strategy.","Lead",["Lead","Practitioner","Agent","Team"],"4.6","Lead = strategy. Practitioner = tools. Sponsor = money and mandate. Leaders lead by example. Agents are trusted peers.","That hook sorts all six roles."),
+   reveal("Two more groups the Standard mentions around the core roles. Tap each card.",[
+     {t:"Advisory committee",q:"Who warns the team about change risks?",d:"Individuals specifically selected to advise the project team on potential change risks. The Change Management Team may also engage people outside the change team to help assess change effects, prioritize tasks, give feedback on the strategy, plan and tactics, and support the change at the stakeholder level.",r:"4.6"},
+     {t:"Change network",q:"What do all the extra roles form together?",d:"Roles may have different names in different organizations. Additional or consolidated roles may be needed for complex changes, and together they form a change network.",r:"4.6"}],
+     "Both revealed. Quick check."),
+   quick("Two quick checks.",[
+     {p:"A change effort brings in people specifically selected to advise the project team on potential change risks. What example does the Standard give?",o:["An advisory committee","A change network","The Change Management Practitioner","The sponsor"],e:"The Standard's example is an advisory committee."},
+     {p:"Additional or consolidated change roles, added for a complex change, together form a:",o:["Change network","Change Management Team","Advisory committee","Governance board"],e:"Together, these roles form a change network."}],
+     "Both right. Your role map is complete."),
    function(){reward(2)();}
   ]},
  {title:"Sizing up the change",badge:"Change Scout",
-  recap:["<b>Impact</b> is what changes; <b>risk</b> is what could hurt the benefits.","<b>Readiness</b> is preparedness; <b>saturation</b> is too much at once.","<b>Competency</b> is the knowledge, skills and abilities people need."],
+  recap:["<b>Impact</b> is what changes; <b>risk</b> is what could hurt the benefits.","<b>Readiness</b> is preparedness; <b>saturation</b> is too much at once.","<b>Competency</b> is the knowledge, skills and abilities people need.","Size a change by its <b>variables</b> (complexity, stakeholder groups, process, structure, relocation, compensation, workforce, speed, job roles, geography) and by its <b>organization</b> (values, culture, history, leadership, competency)."],
   steps:[
    pretest("The app launches the same month as a reorganization and a new HR portal. <b>What is your biggest worry?</b>",["Change saturation: too much change at once","A weak vision statement","The sponsor is too senior","Too few Practitioners"],0,"This is change saturation: the amount of change is more than those affected can effectively handle."),
    reveal("Five questions you ask before planning. Tap each card to see the Standard's definition.",[
@@ -619,10 +640,20 @@ var LESSONS=[
      {t:"Competency",d:"The collection of knowledge, skills, and abilities"}],
      "Exact words matched. One last blank to fill."),
    fill("Complete the Standard's wording from memory.","Change","is an event or condition that, if it occurs, may have an effect on the change benefits.","risk",["risk","impact","saturation","readiness"],"3.6","Impact = what changes. Risk = what could go wrong. Readiness = are they prepared. Saturation = too much at once. Competency = can they do it.","Five terms, five hooks."),
+   sort("To size a change, the Standard looks at two things: the <b>change variables</b> (how big and complex the change is) and the <b>organization</b> (what makes this group of people unique). Sort each factor.",["Change variable","The organization"],[
+     {t:"Technological complexity",b:"Change variable",e:"Technological complexity is a change variable."},
+     {t:"Number and type of impacted stakeholder groups",b:"Change variable",e:"Who and how many are affected is a change variable."},
+     {t:"Cultural norms and value systems",b:"The organization",e:"Values and culture are what make each organization unique."},
+     {t:"Physical relocations",b:"Change variable",e:"Physical relocation is a change variable."},
+     {t:"Experiences with past changes",b:"The organization",e:"History with past changes is part of the organization assessment."},
+     {t:"Speed of implementation",b:"Change variable",e:"Speed of implementation is a change variable."},
+     {t:"Leadership styles",b:"The organization",e:"Leadership styles belong to the organization."},
+     {t:"Geographic dispersion",b:"Change variable",e:"How spread out people are is a change variable."}],
+     "Sorted. The full list of change variables: technological complexity, number and type of stakeholder groups, degree of process change, structural adjustment, physical relocations, benefit or compensation impacts, workforce adjustments, speed of implementation, degree of job role change and geographic dispersion."),
    function(){reward(3)();}
   ]},
  {title:"The payoff chain",badge:"Chain Forger",
-  recap:["<b>Adoption</b> is the first step toward benefits realization.","Adoption leads to <b>outcomes</b>, which together produce the <b>benefits</b>.","<b>Sustainability</b> is the ability to maintain the future state."],
+  recap:["<b>Adoption</b> is the first step toward benefits realization.","Adoption leads to <b>outcomes</b>, which together produce the <b>benefits</b>.","<b>Sustainability</b> is the ability to maintain the future state.","<b>Benefit realization</b> is the achievement of the expected outcomes of a change."],
   steps:[
    pretest("People start using the new expense app. <b>Has the benefit in the business case been realized?</b>",["Yes. Using it is the benefit","Not yet. Adoption is only the first step toward benefits","Yes, once training is complete","No. Benefits only come from the project team"],1,"The Standard says achieving adoption is the first step toward benefits realization."),
    reveal("Four links in a chain. Tap each card to reveal the Standard's wording.",[
@@ -639,7 +670,8 @@ var LESSONS=[
      "Chain forged. That order is the heart of the Standard's logic.","Behave, then Result, then Payoff, then Persist: Adoption, Outcome, Benefit, Sustainability."),
    quick("Two quick checks.",[
      {p:"What does the Standard call the first step toward benefits realization?",o:["Adoption by impacted stakeholders","Go-live of the new system","Completing training","Approval of the business case"],e:"Achieving adoption of planned changes by impacted stakeholders is the first step toward benefits realization."},
-     {p:"Which term is “the ability to maintain the future state”?",o:["Sustainability","Readiness","Competency","Adoption"],e:"Sustainability is the ability to maintain the future state."}],
+     {p:"Which term is “the ability to maintain the future state”?",o:["Sustainability","Readiness","Competency","Adoption"],e:"Sustainability is the ability to maintain the future state."},
+     {p:"According to the Standard, what is <b>benefit realization</b>?",o:["The achievement of the expected outcomes of a change","The approval of the business case","The go-live of the new system","The handover to operations"],e:"Benefit realization is the achievement of the expected outcomes of a change (&sect;3.2)."}],
      "Good. Final match."),
    match("Match each <b>term</b> to the Standard's <b>definition</b>.",[
      {t:"Adoption",d:"Choosing to accept and demonstrate a new way of thinking or behaving"},
@@ -650,7 +682,7 @@ var LESSONS=[
    function(){reward(4)();}
   ]},
  {title:"Change vs project, and how big?",badge:"Bridge Builder",
-  recap:["<b>Project management delivers</b> the planned change; <b>change management</b> ensures it is implemented and adopted.","Five integration dimensions: roles, methodology, tools, objectives, risks.","Scale effort by <b>change variables</b> plus the organization's <b>culture and readiness</b>. The activity lists are not a required sequence."],
+  recap:["<b>Project management delivers</b> the planned change; <b>change management</b> ensures it is implemented and adopted.","Five integration dimensions: roles, methodology, tools, objectives, risks.","Scale effort by <b>change variables</b> plus the organization's <b>culture and readiness</b>. The activity lists are not a required sequence.","<b>Scope:</b> any organization, any change. <b>Normative references:</b> ACMP Statement of Change Management and ISO 21500."],
   steps:[
    pretest("The project team delivered the app on time and on budget. <b>Whose job is it to make sure people actually use it?</b>",["Project management only","Change management","The software vendor","IT support"],1,"Project management delivers the planned change. Change management ensures the delivered change is implemented and adopted."),
    sort("Sort each description to the discipline it fits.",["Project management","Change management"],[
@@ -673,6 +705,15 @@ var LESSONS=[
      {p:"True or false: the Standard requires you to follow its activity lists in order.",o:["False. They are lists, not a recommended execution sequence","True. Follow them in order"],e:"The Standard is method-neutral and describes generally accepted practice. The activity lists are not a recommended execution sequence."}],
      "Last blank to fill."),
    fill("Complete the Standard's wording from memory.","Project management delivers the planned change; change management ensures the delivered change is","and adopted.","implemented",["implemented","designed","budgeted","tested"],"4.4","PM builds it. CM gets it used. Scale the effort by how big the change is, and how ready the organization is.","That is the whole lesson in one line."),
+   reveal("Before the definitions, the Standard opens with three short sections. Tap each card.",[
+     {t:"What the Standard is",q:"Why does it exist?",d:"A reference for professional knowledge and understanding of change management. It describes the knowledge, norms, processes, tasks and skills practitioners need, and its practices are in line with what the CCMP exam assesses.",r:"Introduction"},
+     {t:"Scope",q:"Who and what does it apply to?",d:"Any type of organization (public, private or community) and any type of change, regardless of complexity, size, duration, geography or culture. It is scalable, and it gives high-level descriptions of terms, concepts and processes.",r:"1"},
+     {t:"Normative references",q:"Which documents does it lean on?",d:"Two documents are indispensable for applying it: the ACMP Statement of Change Management (Appendix A) and ISO 21500:2012, Guidance on project management.",r:"2"}],
+     "All three revealed. Quick check."),
+   quick("Two quick checks.",[
+     {p:"A small community nonprofit asks if the Standard applies to them. According to its scope, the Standard:",o:["Can be used by any type of organization for any type of change","Applies only to large private-sector organizations","Applies only to technology changes","Applies only to changes with a funded project"],e:"Scope: any type of organization (public, private or community) and any type of change, regardless of complexity, size, duration, geography or culture."},
+     {p:"Which two documents does the Standard list as normative references?",o:["The ACMP Statement of Change Management and ISO 21500 Guidance on project management","The PMBOK Guide and ITIL","ISO 9001 and the ACMP Code of Ethics","The CCMP Candidate Handbook and ISO 31000"],e:"The ACMP Statement of Change Management (Appendix A) and ISO 21500:2012 Guidance on project management."}],
+     "Both right. Level 1 now covers the Standard from its first page through section 4."),
    function(){reward(5)();}
   ]}
 ];
