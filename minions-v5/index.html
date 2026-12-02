@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCMP Quest: Minion Redesign Mockup</title>
+<style>
+:root{--bg:#0e1020;--panel:#171a33;--panel2:#1f2347;--ink:#eceefb;--mute:#9aa0c7;--gold:#ffc857;--red:#ff5d73;--green:#4ade9b;--line:#2c3166;--accent:#8b7bff}
+*{box-sizing:border-box}
+html,body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#1b1f4a 0%,var(--bg) 60%);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:560px;margin:0 auto;padding:12px 16px 40px;position:relative}
+h1,h2{font-family:Georgia,serif;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+.hidden{display:none!important}
+.btn{background:linear-gradient(180deg,#9a8bff,#6c5ce0);border:0;border-radius:12px;padding:14px 20px;font-weight:700;font-size:1.05rem;color:#fff;box-shadow:0 4px 0 #4a3fb0;width:100%}
+.btn:active:not([disabled]){transform:translateY(2px);box-shadow:0 2px 0 #4a3fb0}
+.btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--ink)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;position:relative;overflow:hidden}
+.small{color:var(--mute);font-size:.85rem;line-height:1.45}
+.row{display:grid;gap:10px;margin-top:14px}
+
+/* HUD */
+.hud{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.hearts{font-size:1.35rem;letter-spacing:2px;color:var(--red);min-width:110px}
+.hearts .lost{color:#3b3f6b}
+.hearts .brk{display:inline-block}
+.streak{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.85rem;color:var(--mute);transition:all .2s}
+.streak.hot{color:#fff;border-color:var(--gold);background:#4a3a14}
+.streak.fire{color:#fff;border-color:#ff9a5d;background:#5a2a14;box-shadow:0 0 12px rgba(255,154,93,.5)}
+.gxp{font-weight:800;color:var(--gold);min-width:80px;text-align:right}
+
+/* arena */
+.arena{position:relative;text-align:center;padding-top:4px}
+.shakewrap{transition:none}
+.taunt{position:relative;display:inline-block;max-width:92%;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:6px 12px;font-style:italic;font-size:.86rem;line-height:1.35;min-height:32px}
+.taunt::after{content:"";position:absolute;left:50%;bottom:-8px;width:14px;height:14px;background:var(--panel2);border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:translateX(-50%) rotate(45deg)}
+.stagebox{position:relative;width:104px;margin:10px auto 2px}
+.sticky{position:sticky;top:0;z-index:3;background:linear-gradient(180deg,#0e1020 85%,rgba(14,16,32,0));padding-bottom:6px;margin:0 -16px;padding-left:16px;padding-right:16px}
+.aura{position:absolute;left:50%;top:50%;width:130px;height:130px;margin:-65px 0 0 -65px;border-radius:50%;background:radial-gradient(circle,rgba(255,200,87,.45),transparent 65%);opacity:var(--charge,0);transform:scale(calc(.7 + var(--charge,0)*.5));pointer-events:none}
+.enraged .aura{background:radial-gradient(circle,rgba(255,93,115,.5),transparent 65%)}
+.boss{width:100%;height:auto;display:block;position:relative}
+.boss .robe{fill:#2b2f55;transition:fill .6s}
+.boss .eye{fill:var(--gold);transition:fill .6s}
+.boss .horn{opacity:0;transition:opacity .6s}
+.enraged .boss .robe{fill:#4a1f4d}
+.enraged .boss .eye{fill:var(--red)}
+.enraged .boss .horn{opacity:1}
+.boss.flashhit{filter:brightness(2.2)}
+.boss.dead{opacity:0;transform:translateY(30px) scale(.9);transition:opacity 1.6s,transform 1.6s}
+.floaters{position:absolute;inset:0;pointer-events:none}
+.fl{position:absolute;font-weight:900;font-size:1.3rem;text-shadow:0 2px 0 #000}
+.fl.gold{color:var(--gold)}.fl.red{color:var(--red)}.fl.crit{font-size:1.7rem;color:#fff;text-shadow:0 0 10px var(--gold),0 2px 0 #000}
+.phase{color:var(--mute);font-size:.8rem;margin:2px 0 6px}
+.hpbar{position:relative;height:16px;background:#0b0d1e;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.hpfill{height:100%;width:100%;background:linear-gradient(90deg,#ff5d73,#ff9a5d);transition:width .6s}
+.hptick{position:absolute;left:50%;top:0;bottom:0;width:2px;background:rgba(255,255,255,.35)}
+
+/* timer */
+.timerrow{margin:8px 0 0}
+.tlabel{display:flex;justify-content:space-between;color:var(--mute);font-size:.78rem;margin-bottom:4px}
+.tbar{height:8px;background:#0b0d1e;border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.tfill{height:100%;width:100%;background:linear-gradient(90deg,var(--green),var(--gold),var(--red));background-size:300% 100%;background-position:0 0}
+.pu{display:flex;gap:8px;margin-bottom:10px}
+.pubtn{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px;font-size:.88rem;font-weight:700}
+.pubtn[disabled]{opacity:.4;cursor:default}
+.pubtn.on{border-color:var(--gold);color:var(--gold)}
+
+/* card */
+.qtag{color:var(--accent);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px;display:flex;justify-content:space-between}
+.qtag .kind{color:var(--gold)}
+.prompt{font-size:1.08rem;font-weight:600;margin-bottom:8px;line-height:1.4}
+.quote{margin:0 0 12px;padding:10px 12px;border-left:3px solid var(--gold);background:#12152e;border-radius:0 8px 8px 0;font-style:italic;line-height:1.45}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:10px;text-align:left;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;line-height:1.35;width:100%}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt .k{flex:none;width:24px;height:24px;border-radius:6px;background:#0f1230;color:var(--mute);display:grid;place-items:center;font-size:.8rem;font-weight:700}
+.opt.right{border-color:var(--green);background:#12372b}
+.opt.wrong{border-color:var(--red);background:#3c1823}
+.opt.gone{opacity:.25}
+.opt[disabled]{cursor:default}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tf .opt{justify-content:center;font-size:1.1rem;font-weight:800;padding:16px}
+.blank{display:inline-block;min-width:96px;border-bottom:2px dashed var(--gold);text-align:center;color:var(--gold);font-weight:800;padding:0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.chip{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:700}
+.chip.right{background:#12372b;border-color:var(--green)}
+.chip.wrong{background:#3c1823;border-color:var(--red)}
+.chip.gone{opacity:.25}
+.chain{display:grid;gap:8px;margin-bottom:10px}
+.chain .li{background:#12372b;border:1px solid var(--green);border-radius:10px;padding:10px;line-height:1.4;font-size:.93rem}
+.fb{margin-top:14px;padding:12px;border-radius:12px;background:#12152e;border:1px solid var(--line)}
+.fb .head{font-weight:800;margin-bottom:4px}
+.fb .head.good{color:var(--green)}.fb .head.bad{color:var(--red)}
+.fb .ref{color:var(--gold);font-size:.8rem;margin-top:6px}
+.fb .btn{margin-top:12px}
+
+/* overlays */
+.banner{position:fixed;left:0;right:0;top:34%;text-align:center;pointer-events:none;opacity:0;z-index:5}
+.banner span{display:inline-block;background:rgba(14,16,32,.92);border:2px solid var(--gold);border-radius:14px;padding:14px 26px;font-family:Georgia,serif;font-size:1.6rem;color:var(--gold)}
+.vig{position:fixed;inset:0;pointer-events:none;opacity:0;z-index:4}
+.vig.red{background:radial-gradient(circle,transparent 40%,rgba(255,93,115,.5))}
+.vig.gold{background:radial-gradient(circle,transparent 50%,rgba(255,200,87,.35))}
+.intro{text-align:center;padding-top:20px}
+.intro h1{font-size:1.9rem;margin:10px 0 6px}
+.toggle{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:14px;color:var(--mute);font-size:.9rem}
+.rank{font-size:3.2rem;font-family:Georgia,serif;color:var(--gold);text-align:center;margin:6px 0 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.stat{background:var(--panel2);border-radius:12px;padding:10px 4px;text-align:center}
+.stat b{display:block;font-size:1.2rem}
+.loot{background:#3a2f12;border:1px solid var(--gold);border-radius:12px;padding:12px;text-align:center;font-weight:700}
+.scroll{margin-top:12px;display:grid;gap:8px}
+.scroll .it{background:#12152e;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:.92rem;line-height:1.4}
+
+@media (prefers-reduced-motion:no-preference){
+  .boss{animation:float 3.2s ease-in-out infinite}
+  .boss .eye{animation:pulse 2.4s ease-in-out infinite}
+  .boss.lunge{animation:lunge .55s}
+  .boss.hit{animation:hitshake .45s}
+  .shakewrap.s{animation:scr .45s}
+  .fl{animation:rise 1.1s ease-out forwards}
+  .vig.on{animation:fade .55s}
+  .banner.on{animation:ban 1.6s}
+  .heartbreak{animation:hb .6s}
+  .pop{animation:pop .35s}
+  @keyframes float{50%{transform:translateY(-6px)}}
+  @keyframes pulse{50%{opacity:.5}}
+  @keyframes lunge{40%{transform:scale(1.3) translateY(14px)}}
+  @keyframes hitshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px) rotate(-4deg)}50%{transform:translateX(10px) rotate(4deg)}80%{transform:translateX(-5px)}}
+  @keyframes scr{0%,100%{transform:translate(0,0)}20%{transform:translate(-6px,3px)}40%{transform:translate(6px,-3px)}60%{transform:translate(-4px,-2px)}80%{transform:translate(3px,2px)}}
+  @keyframes rise{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-70px)}}
+  @keyframes fade{0%{opacity:1}100%{opacity:0}}
+  @keyframes ban{0%{opacity:0;transform:scale(.7)}15%{opacity:1;transform:scale(1.05)}25%{transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+  @keyframes hb{0%{transform:scale(1.8)}100%{transform:scale(1)}}
+  @keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+}
+@media (prefers-reduced-motion:reduce){.banner.on{opacity:1}}
+
+/* v2 additions */
+.qsub{color:var(--mute);font-size:.8rem;margin:-2px 0 8px}
+#card.ghost{border-color:#b48cff;box-shadow:0 0 18px rgba(180,140,255,.35)}
+#card.ghost .qtag .kind{color:#d3b8ff}
+.ghostnote{margin-top:12px;background:#241b45;border:1px solid #b48cff;border-radius:12px;padding:10px 12px;font-size:.88rem;line-height:1.45}
+.linkbtn{background:none;border:0;color:var(--mute);text-decoration:underline;font-size:.8rem;margin-top:10px;padding:4px}
+.rosterH{font-size:1.05rem;margin-top:16px}
+.fin{border-color:var(--gold)!important}
+
+/* summoned minions */
+#card.scar{border-color:#d9a05b;box-shadow:0 0 14px rgba(217,160,91,.3)}
+#card.scar .qtag .kind{color:#f0c27a}
+#card.forge{border-color:#ffc857;box-shadow:0 0 18px rgba(255,200,87,.4)}
+#card.forge .qtag .kind{color:#ffd97a}
+.minion{position:absolute;left:100%;top:0;width:76px;height:88px;margin-left:-18px;pointer-events:none;z-index:2}
+.minion svg{width:100%;height:100%;overflow:visible}
+.minion .sp,.minion .ov-wound,.minion .ov-emp{display:none}
+.minion.s-ink .sp-ink,.minion.s-mimic .sp-mimic,.minion.s-seal .sp-seal{display:inline}
+.minion.m-scar .ov-wound,.minion.m-forge .ov-emp{display:inline}
+.minion.m-scar .sp{filter:saturate(.45) brightness(.8)}
+.minion.m-haunt{filter:drop-shadow(0 0 7px rgba(139,123,255,.75))}
+.minion.m-scar{filter:drop-shadow(0 0 5px rgba(217,160,91,.55))}
+.minion.m-forge{filter:drop-shadow(0 0 10px rgba(255,200,87,.85))}
+.minion .rune{fill:none;stroke:#8b7bff;stroke-width:1.5;stroke-dasharray:4 3;opacity:.8}
+.minion.m-scar .rune{stroke:#d9a05b;opacity:.5}
+.minion.m-forge .rune{stroke:#ffc857}
+.mname{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);white-space:nowrap;font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+@media (prefers-reduced-motion:no-preference){
+  .minion .body{animation:mfloat 2.8s ease-in-out infinite;transform-box:fill-box}
+  .minion .rune{animation:spin 6s linear infinite;transform-origin:38px 82px}
+  .minion.m-forge .glint{animation:glint 1.6s ease-in-out infinite}
+  .minion.summon{animation:summon .9s ease-out}
+  .minion.poof{animation:poof .8s forwards}
+  .minion.hurt{animation:mlunge .5s}
+  .boss.cast{animation:cast .9s}
+  @keyframes mfloat{50%{transform:translateY(-4px)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes glint{50%{opacity:.2}}
+  @keyframes summon{0%{opacity:0;transform:scale(.2) translateY(24px)}55%{opacity:1;transform:scale(1.18)}100%{transform:scale(1)}}
+  @keyframes poof{0%{opacity:1;transform:scale(1)}40%{transform:scale(1.25) rotate(8deg);opacity:1}100%{opacity:0;transform:scale(.4) translateY(-20px)}}
+  @keyframes mlunge{40%{transform:scale(1.3) translateX(-10px)}}
+  @keyframes cast{35%{transform:translateY(-10px) scale(1.06);filter:brightness(1.6)}}
+}
+
+/* ================= v3: dark fantasy theme ================= */
+:root{--bg:#0b0b0f;--panel:#141419;--panel2:#1c1c23;--ink:#e6e0d4;--mute:#9a9384;--gold:#d4a94a;--red:#c0392b;--green:#6fbf73;--line:#2e2c33;--accent:#c27a3a}
+html,body{background:radial-gradient(900px 500px at 50% -10%,#2a1a14 0%,#0b0b0f 60%)}
+h1,h2,.prompt,.qtag,.bossname,.rank,.btn{font-family:Georgia,"Times New Roman",serif}
+.btn{background:linear-gradient(180deg,#8a6a32,#5a4218);box-shadow:0 4px 0 #2e2010;border:1px solid #c9a24a;letter-spacing:.08em;text-transform:uppercase;font-size:.98rem}
+.btn:active:not([disabled]){box-shadow:0 2px 0 #2e2010}
+.panel{background:linear-gradient(180deg,#17161c,#111015);border-color:#2e2c33}
+.opt{background:#1a191f;border-color:#2e2c33}
+.opt:hover:not([disabled]){border-color:#c27a3a}
+.opt .k{background:#0e0d12;color:#c9a24a;font-family:Georgia,serif}
+.quote{border-left-color:#c27a3a;background:#100f14}
+.qtag{letter-spacing:.12em}
+.sticky{background:linear-gradient(180deg,#0b0b0f 88%,rgba(11,11,15,0))}
+.hearts{color:#b3261e}
+.streak.hot{border-color:#c9a24a;background:#3a2a10}
+.streak.fire{border-color:#ff8a2a;background:#4a1e0c}
+.ghostnote{background:#1a120e;border-color:#7a4a28}
+.loot{background:#2a1e0c;border-color:#c9a24a}
+
+/* arena */
+.stagebox{width:100%;margin:4px auto 0;position:relative}
+.dragonwrap{position:relative}
+.dragonwrap .boss{width:100%;height:auto;display:block}
+.taunt{position:absolute;left:50%;top:2px;transform:translateX(-50%);z-index:3;background:rgba(0,0,0,.55);border:0;border-radius:6px;color:#e2d6bf;font-family:Georgia,serif;font-size:.84rem;padding:4px 10px;white-space:normal;width:max-content;max-width:94%;min-height:0;text-align:center}
+.taunt::after{display:none}
+.bossname{display:flex;justify-content:space-between;align-items:baseline;font-size:.82rem;letter-spacing:.05em;color:#e6e0d4;margin:4px 2px 3px}
+.bossname .phase{margin:0;font-family:system-ui,sans-serif;font-size:.7rem;color:var(--mute);letter-spacing:0}
+.hpbar{height:9px;border-radius:2px;background:#120d0d;border:1px solid #4a3b33}
+.hpfill,.hplag{position:absolute;left:0;top:0;bottom:0}
+.hpfill{background:linear-gradient(180deg,#b3261e,#6e1410);transition:width .45s}
+.hplag{background:#d4a94a;opacity:.65;transition:width 1.1s .45s}
+.hptick{background:rgba(212,169,74,.5)}
+
+/* dragon */
+.boss{animation:none!important}
+.boss .membrane{fill:#1c1c24;stroke:#3f3f4c;stroke-width:1.2}
+.boss .wingbone{stroke:#4a4a58;stroke-width:2.2;fill:none;stroke-linecap:round;transition:stroke .6s}
+.boss .tear{fill:#0b0b0f}
+.boss .eye{fill:#ffb347;filter:drop-shadow(0 0 3px #ff8a2a);transition:fill .6s}
+.boss .furnace{opacity:calc(.12 + var(--charge,0)*.88)}
+.boss .maw{opacity:calc(.25 + var(--charge,0)*.75)}
+.boss .cracks{opacity:var(--charge,0)}
+.boss .breath{opacity:0}
+.boss .embers circle{fill:#ff8a2a;opacity:0}
+.enraged .boss .eye{fill:#ff3b2e;filter:drop-shadow(0 0 4px #ff3b2e)}
+.enraged .boss .wingbone{stroke:#8a2f20}
+.enraged .boss .furnace{opacity:calc(.5 + var(--charge,0)*.5)}
+.enraged .boss .cracks{opacity:calc(.6 + var(--charge,0)*.4)}
+.boss.flashhit{filter:none}
+.boss.flashhit .dragon{filter:brightness(2)}
+.boss.dead{opacity:1!important;transform:none!important}
+.boss.dead .dragon{opacity:0;transform:translateY(26px);transition:opacity 1.8s,transform 1.8s}
+#introArt svg{width:100%;max-width:420px;height:auto;display:block;margin:4px auto 0}
+
+/* minions */
+.minion{left:auto;right:0;top:auto;bottom:2px;width:86px;height:98px;margin:0}
+.minion .sp,.minion .ov-wound,.minion .ov-emp,.minion .wnd{display:none}
+.minion.s-wyvern .sp-wyvern,.minion.s-minotaur .sp-minotaur,.minion.s-sentinel .sp-sentinel{display:inline}
+.minion.m-scar .wnd,.minion.m-scar .ov-wound,.minion.m-forge .ov-emp{display:inline}
+.minion.m-scar .sp{filter:saturate(.5) brightness(.78)}
+.minion.m-forge .sp{filter:brightness(1.12) saturate(1.2)}
+.minion .meye,.minion .visor{fill:#ffb347}
+.minion.m-forge .meye,.minion.m-forge .visor{fill:#fff1b8}
+.minion.m-haunt{filter:drop-shadow(0 0 6px rgba(224,121,58,.65))}
+.minion.m-scar{filter:drop-shadow(0 0 4px rgba(154,138,112,.45))}
+.minion.m-forge{filter:drop-shadow(0 0 10px rgba(255,179,71,.85))}
+.minion .rune{stroke:#c27a3a}
+.minion.m-scar .rune{stroke:#8a7d68;opacity:.5}
+.minion.m-forge .rune{stroke:#ffb347;opacity:.9}
+.mname{bottom:-13px;color:#b8ab92;font-family:Georgia,serif}
+#card.ghost{border-color:#c27a3a;box-shadow:0 0 16px rgba(194,122,58,.35)}
+#card.ghost .qtag .kind{color:#f0a060}
+#card.scar{border-color:#8a7d68;box-shadow:0 0 12px rgba(138,125,104,.3)}
+#card.scar .qtag .kind{color:#c8b896}
+#card.forge{border-color:#ffb347;box-shadow:0 0 18px rgba(255,179,71,.45)}
+#card.forge .qtag .kind{color:#ffd27a}
+
+/* bestiary preview */
+.bestiary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.bestiary .tile{background:#100f14;border:1px solid #2e2c33;border-radius:10px;padding:6px 4px 4px;text-align:center}
+.bestiary .tile .minion{position:relative;left:auto;right:auto;bottom:auto;width:72px;height:82px;margin:0 auto;display:block}
+.bestiary .tile .cap{font-size:.66rem;color:var(--mute);line-height:1.3;margin-top:2px}
+.bestiary .rowh{grid-column:1/-1;font-family:Georgia,serif;font-size:.8rem;color:#c9a24a;letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
+
+/* banners */
+.banner{top:38%}
+.banner span{display:block;border:0;border-radius:0;padding:16px 8px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.85) 18%,rgba(0,0,0,.85) 82%,transparent);font-size:1.7rem;letter-spacing:.14em;color:#d4a94a;text-transform:uppercase}
+.banner.death span{color:#a3241c;font-size:2.4rem;letter-spacing:.18em}
+
+@media (prefers-reduced-motion:no-preference){
+  .boss .wingL{animation:wingL 4.6s ease-in-out infinite;transform-origin:160px 82px}
+  .boss .wingR{animation:wingR 4.6s ease-in-out infinite;transform-origin:200px 82px}
+  .boss .dhead{animation:breathe 3.8s ease-in-out infinite;transform-origin:180px 92px}
+  .boss .dbody{animation:chest 3.8s ease-in-out infinite;transform-origin:180px 154px}
+  .boss .embers circle{animation:ember 5s linear infinite}
+  .boss .embers circle:nth-child(2){animation-delay:-1s}.boss .embers circle:nth-child(3){animation-delay:-2.2s}
+  .boss .embers circle:nth-child(4){animation-delay:-3.1s}.boss .embers circle:nth-child(5){animation-delay:-4s}.boss .embers circle:nth-child(6){animation-delay:-.5s}
+  .enraged .boss .wingL,.enraged .boss .wingR{animation-duration:2.6s}
+  .enraged .boss .embers circle{animation-duration:2.6s}
+  .boss.hit .dragon{animation:hitshake .45s;transform-origin:180px 120px}
+  .boss.lunge .dhead{animation:dlunge .8s}
+  .boss.lunge .breath{animation:breath .85s;transform-origin:94px 50px}
+  .boss.cast .dhead{animation:roar .9s}
+  .boss.cast .wingL{animation:spreadL .9s}
+  .boss.cast .wingR{animation:spreadR .9s}
+  .boss.cast .furnace{opacity:1}
+  .minion .flame{animation:flick 1.1s ease-in-out infinite alternate;transform-origin:38px 80px}
+  .minion .f2{animation-duration:.8s}
+  .minion .spark{animation:glint 1.4s ease-in-out infinite}
+  @keyframes wingL{50%{transform:rotate(-4deg)}}
+  @keyframes wingR{50%{transform:rotate(4deg)}}
+  @keyframes breathe{50%{transform:rotate(-1.5deg) translateY(1px)}}
+  @keyframes chest{50%{transform:scaleY(1.015)}}
+  @keyframes ember{0%{opacity:0;transform:translateY(0)}15%{opacity:.9}100%{opacity:0;transform:translateY(-90px)}}
+  @keyframes dlunge{35%{transform:translate(-8px,6px) rotate(-6deg)}}
+  @keyframes breath{0%{opacity:0;transform:scale(.3)}30%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.05)}}
+  @keyframes roar{40%{transform:translate(4px,-8px) rotate(6deg)}}
+  @keyframes spreadL{40%{transform:rotate(-12deg)}}
+  @keyframes spreadR{40%{transform:rotate(12deg)}}
+  @keyframes flick{to{transform:scaleY(1.12) scaleX(.95)}}
+}
+@media (prefers-reduced-motion:no-preference){
+  .taunt.pop{animation:tpop .35s}
+  @keyframes tpop{0%{transform:translateX(-50%) scale(.85)}60%{transform:translateX(-50%) scale(1.06)}100%{transform:translateX(-50%) scale(1)}}
+}
+
+.stagebox .mname{display:none}
+.boss .breath{filter:blur(1.2px)}
+@media (prefers-reduced-motion:no-preference){
+  .minion .rune{animation:runedash 1.6s linear infinite!important;transform:none!important}
+  @keyframes runedash{to{stroke-dashoffset:-14}}
+}
+
+/* ================= v4: textured dragon ================= */
+.dragonwrap{border-radius:10px;overflow:hidden;box-shadow:inset 0 0 0 1px #2e2c33}
+.boss .crag.far{fill:#241210;opacity:.9}
+.boss .crag.near{fill:#150b09}
+.boss .fg{fill:#090505}
+.boss .fgrim{fill:none;stroke:#8a3414;stroke-width:2;opacity:.55}
+.boss .gcracks{fill:none;stroke:#ff5a1a;stroke-width:1.6;opacity:.22;transition:opacity 1s}
+.boss .dragon{filter:url(#fRough)}
+.boss .fold{fill:none;stroke:#0a0605;stroke-width:16;stroke-linecap:round;opacity:.22}
+.boss .rock{mix-blend-mode:multiply}
+.boss .shade{mix-blend-mode:multiply}
+.boss .lit{mix-blend-mode:screen}
+.boss .ember{mix-blend-mode:screen;opacity:0;transition:opacity 1.2s}
+.enraged .boss .ember{opacity:.3}
+.boss .muscle{fill:none;stroke:#0e0908;stroke-width:3;stroke-linecap:round;opacity:.45}
+body:has(.enraged) .gdefs .sl1{stop-color:#ff4a18;stop-opacity:.22}
+.boss .wingL .membrane{fill:url(#gWingNear)}.boss .wingR .membrane{fill:url(#gWingFar)}
+.boss .membrane{stroke:#0e0908;stroke-width:2;stroke-linejoin:round}
+.boss .veins{fill:none;stroke:#1a100c;stroke-width:1.2;opacity:.7}
+.boss .abone.hl,.boss .fbone.hl{stroke:#7a6050;stroke-width:1.4;opacity:.7}
+.boss .ring{fill:none;stroke:#2a1e16;stroke-width:1.4;opacity:.8}
+.boss .cheek{fill:#241a15;stroke:#4a3428;stroke-width:1}
+.boss .mawbase{fill:#2a0805}
+.boss .spk{fill:url(#gSpike);stroke:#140e0c;stroke-width:1}
+.boss .spk.big{fill:url(#gSpike);stroke:#140e0c}
+.boss .abone{fill:none;stroke:#1e1612;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.boss .fbone{fill:none;stroke:#1e1612;stroke-width:3.2;stroke-linecap:round}
+.boss .holes{fill:#8a3414;opacity:.45;transition:opacity 1s}
+.boss .claw{fill:#3a2c24;stroke:#120c0a;stroke-width:.8}
+.boss .horn{fill:url(#gHorn);stroke:#0e0908;stroke-width:1.2}
+.boss .belly{fill:none;stroke:#57402f;stroke-width:3;stroke-linecap:round;opacity:.55}
+.boss .rim{fill:none;stroke:#e07a40;stroke-width:2.2;opacity:.4;transition:stroke 1s,opacity 1s}
+.boss .teeth{fill:#c9b8a0}
+.boss .brow{fill:#1a1210;stroke:#4a3428;stroke-width:1}
+.boss .nostril{fill:#050303}
+.boss .eye{fill:#ffb347;filter:url(#fGlow)}
+.boss .maw{fill:#ff5a14;opacity:calc(.12 + var(--charge,0)*.88);filter:url(#fGlow)}
+.boss .cracks{fill:none;stroke:#ff6a1a;stroke-width:1.8;stroke-linecap:round;opacity:calc(.08 + var(--charge,0)*.35);transition:opacity 1s,stroke 1s}
+.boss .furnace{opacity:calc(var(--charge,0)*.75)}
+.boss .embers circle{fill:#ff8a2a}
+.gdefs stop{transition:stop-color 1.2s,stop-opacity 1.2s}
+/* phase 2: red-hot body, molten cracks, white-hot eye, aura of fire */
+.enraged .boss .dragon{filter:url(#fRage)}
+body:has(.enraged) .gdefs .sb1{stop-color:#5a2618}body:has(.enraged) .gdefs .sb2{stop-color:#2e100c}body:has(.enraged) .gdefs .sb3{stop-color:#0e0403}
+body:has(.enraged) .gdefs .sd1{stop-color:#5a1e12}body:has(.enraged) .gdefs .sd2{stop-color:#120403}
+body:has(.enraged) .gdefs .sw1{stop-color:#160806}body:has(.enraged) .gdefs .sw2{stop-color:#2a0c08}body:has(.enraged) .gdefs .sw3{stop-color:#a8340c}
+.enraged .boss .cracks{stroke:#ffa040;stroke-width:2.2;opacity:1;filter:url(#fGlow)}
+.enraged .boss .gcracks{opacity:.85;filter:url(#fGlow)}
+.enraged .boss .rim{stroke:#ff7a30;opacity:.85}
+.enraged .boss .holes{opacity:.95}
+.enraged .boss .eye{fill:#fff0c0}
+.enraged .boss .furnace{opacity:calc(.45 + var(--charge,0)*.55)}
+.enraged .boss .maw{opacity:calc(.5 + var(--charge,0)*.5)}
+.boss.dead .dragon{opacity:0;transform:translateY(30px);transition:opacity 2s,transform 2s}
+/* minions share the gritty texture */
+.minion .sp{filter:url(#fTexS)}
+.minion.m-scar .sp{filter:url(#fTexS) saturate(.5) brightness(.78)}
+.minion.m-forge .sp{filter:url(#fTexS) brightness(1.12) saturate(1.2)}
+@media (prefers-reduced-motion:no-preference){
+  .boss .wingL{animation:wingL 4.8s ease-in-out infinite;transform-origin:332px 140px}
+  .boss .wingR{animation:wingR 4.8s ease-in-out infinite;transform-origin:420px 132px}
+  .boss .dhead{animation:breathe 4s ease-in-out infinite;transform-origin:300px 190px}
+  .boss .dbody{animation:chest 4s ease-in-out infinite;transform-origin:380px 284px}
+  .boss.hit .dragon{animation:hitshake .45s;transform-origin:360px 220px}
+  .boss.lunge .dhead{animation:dlunge .8s}
+  .boss.lunge .breath{animation:breath .9s;transform-origin:152px 168px}
+  .boss.cast .dhead{animation:roar .9s}
+  .boss.cast .wingL{animation:spreadL .9s}
+  .boss.cast .wingR{animation:spreadR .9s}
+  .boss .embers circle{animation:ember 6s linear infinite}
+  .boss .embers circle:nth-child(7){animation-delay:-1.6s}.boss .embers circle:nth-child(8){animation-delay:-2.7s}
+  .boss .embers circle:nth-child(9){animation-delay:-3.8s}.boss .embers circle:nth-child(10){animation-delay:-5s}
+  .enraged .boss .embers circle{animation-duration:3s}
+  @keyframes breathe{50%{transform:rotate(-1.2deg) translateY(2px)}}
+  @keyframes chest{50%{transform:scaleY(1.012)}}
+  @keyframes dlunge{35%{transform:translate(-14px,10px) rotate(-5deg)}}
+  @keyframes roar{40%{transform:translate(8px,-14px) rotate(7deg)}}
+  @keyframes ember{0%{opacity:0;transform:translateY(0)}15%{opacity:.95}100%{opacity:0;transform:translateY(-200px) translateX(20px)}}
+}
+
+/* ===== phase 2 rearing pose ===== */
+.boss .pose2{display:none}
+.enraged .boss .pose1{display:none}
+.enraged .boss .pose2{display:inline}
+.boss .eyeflame{fill:#ff8a2a;opacity:0;filter:url(#fGlow)}
+.enraged .boss .eye.fiery{fill:#fff6c8;filter:url(#fGlow) drop-shadow(0 0 4px #ff6a1a)}
+.enraged .boss .eyeflame{opacity:.9}
+.boss .plate{stroke:#5a3a28;stroke-width:3.4;opacity:.75}
+.enraged .boss .plate{stroke:#ffb050;opacity:.55}
+@media (prefers-reduced-motion:no-preference){
+  .enraged .boss .pose2{animation:rear 1.1s cubic-bezier(.2,.8,.2,1);transform-origin:370px 300px}
+  .boss .pose2 .wingL{animation:wingL 2.8s ease-in-out infinite;transform-origin:352px 92px}
+  .boss .pose2 .wingR{animation:wingR 2.8s ease-in-out infinite;transform-origin:402px 86px}
+  .boss .pose2 .dhead{animation:glare 3.2s ease-in-out infinite;transform-origin:374px 92px}
+  .boss .pose2 .dbody{animation:heave 1.6s ease-in-out infinite;transform-origin:370px 296px}
+  .boss .pose2 .eyeflame{animation:eflick .5s ease-in-out infinite alternate;transform-origin:288px 64px}
+  .boss.lunge .pose2 .dhead{animation:p2lunge .8s;transform-origin:374px 92px}
+  .boss.lunge .pose2 .breath{animation:breath2 1s;transform-origin:244px 114px}
+  @keyframes breath2{0%{opacity:0;transform:scale(.15)}25%{opacity:1;transform:scale(.9)}70%{opacity:.95;transform:scale(1.05)}100%{opacity:0;transform:scale(1.1)}}
+  .boss.cast .pose2 .dhead{animation:p2roar .9s;transform-origin:374px 92px}
+  .boss.cast .pose2 .wingL{animation:spreadL .9s;transform-origin:352px 92px}
+  .boss.cast .pose2 .wingR{animation:spreadR .9s;transform-origin:402px 86px}
+  @keyframes rear{0%{transform:translateY(46px) scaleY(.78);opacity:.2}60%{transform:translateY(-6px) scaleY(1.04);opacity:1}100%{transform:none}}
+  @keyframes glare{50%{transform:translate(-2px,2px) rotate(-1deg)}}
+  @keyframes heave{50%{transform:scale(1.018,1.01)}}
+  @keyframes eflick{to{transform:scale(1.25,.8) translateX(2px);opacity:.6}}
+  @keyframes p2lunge{35%{transform:translate(-10px,12px) rotate(-5deg)}}
+  @keyframes p2roar{40%{transform:translate(4px,-6px) rotate(4deg)}}
+}
+/* subtitles fade so they never hide the dragon's head for long */
+.taunt{transition:opacity .6s}
+.taunt.faded{opacity:0}
+
+.enraged .boss .muscle{stroke:#0a0302;opacity:.6}
+.enraged .boss .shade{opacity:1}
+
+.taunt{top:auto;bottom:8px;left:8px;transform:none;max-width:60%;text-align:left;font-size:.76rem;padding:3px 8px;background:rgba(0,0,0,.6)}
+@media (prefers-reduced-motion:no-preference){
+  .taunt.pop{animation:tpop2 .35s}
+  @keyframes tpop2{0%{transform:scale(.9);opacity:.4}100%{transform:none;opacity:1}}
+}
+
+.boss .claw.big{fill:url(#gHorn);stroke:#0a0605;stroke-width:1}
+
+/* ===== lighting pass: value-based separation instead of ink outlines ===== */
+.boss .cast{fill:#000;opacity:.5;filter:url(#fSoft)}
+.boss .ao ellipse,.boss ellipse.ao{fill:#000;opacity:.55;filter:url(#fSoft)}
+.boss .muscle{stroke:#000;stroke-width:5;opacity:.32;filter:url(#fSoft2)}
+.boss .belly{filter:url(#fSoft2)}
+.boss .bounce{mix-blend-mode:screen;opacity:0;transition:opacity 1.2s}
+.enraged .boss .bounce{opacity:1}
+.boss .rim{stroke-width:1.8;opacity:.38;filter:url(#fSoft2)}
+.enraged .boss .rim{opacity:.7}
+.boss .rim.soft{opacity:.25}
+.boss .membrane{stroke-width:1.2}
+body:has(.enraged) .gdefs .sn1{stop-color:#6a2c1c}body:has(.enraged) .gdefs .sn2{stop-color:#361410}body:has(.enraged) .gdefs .sn3{stop-color:#120504}
+body:has(.enraged) .gdefs .sf1{stop-color:#3e1a12}body:has(.enraged) .gdefs .sf2{stop-color:#220c09}body:has(.enraged) .gdefs .sf3{stop-color:#0a0302}
+.ghostlink{display:block;text-align:center;text-decoration:none;background:transparent!important;box-shadow:none!important;border:1px solid #4a3a28!important;color:var(--ink)!important}
+
+/* ===== minions v5: painted in Ashveil's style ===== */
+.minion{width:100px;height:116px;bottom:0}
+.minion .sp{filter:none}
+.minion .mrock{mix-blend-mode:multiply;opacity:.8}
+.minion .mspec{fill:none;stroke:#eef3f8;stroke-width:1.6;stroke-linecap:round;opacity:.55;filter:url(#fSoftS)}
+.minion .mshade{mix-blend-mode:multiply}
+.minion .mlit{mix-blend-mode:screen;opacity:.8}
+.minion .mrim{fill:none;stroke:#e88a4a;stroke-width:1.6;opacity:.5;filter:url(#fSoftS)}
+.minion .mbone{fill:none;stroke:#1a1412;stroke-width:2.2;stroke-linecap:round}
+.minion .mspk{fill:url(#gSpike)}
+.minion .mclaw,.minion .mteeth{fill:#cbb894}
+.minion .mhorn{fill:url(#gHorn)}
+.minion .mbelly{fill:none;stroke:#5a4a40;stroke-width:2;opacity:.6}
+.minion .mbrow{fill:#16100c;opacity:.85}
+.minion .mmus,.minion .mfold{fill:none;stroke:#000;stroke-width:3;opacity:.3;filter:url(#fSoftS)}
+.minion .mridge{fill:none;stroke:#c8d0d8;stroke-width:1;opacity:.45}
+.minion .medge{fill:none;stroke:#f0ece6;stroke-width:1;opacity:.7}
+.minion .mring{fill:none;stroke:#2a1e16;stroke-width:1.2;opacity:.8}
+.minion .mmaw{fill:#ff5a14;opacity:.55;filter:url(#fGlowS)}
+.minion .meye{fill:#ffb347;filter:url(#fGlowS)}
+.minion .mvisor{fill:#ffb347;filter:url(#fGlowS)}
+.minion .mcut{fill:none;stroke:#3a0a0a;stroke-width:2.2;stroke-linecap:round;opacity:.9}
+.minion .mcrack{fill:none;stroke:#050506;stroke-width:1.8;stroke-linejoin:round}
+.minion .mveins path{fill:none;stroke:#ffb050;stroke-width:1.6;stroke-linecap:round;filter:url(#fGlowS)}
+.minion .mveins,.minion .hornB,.minion .hornFB{display:none}
+.minion .mglow{fill:url(#gMGlow);opacity:.35;mix-blend-mode:screen}
+.minion .rune{stroke-width:2.4}
+/* summoned: base look, warm glow from the summoning rune */
+.minion.m-haunt{filter:drop-shadow(0 0 6px rgba(224,121,58,.55))}
+/* wounded: darker, desaturated, broken parts swapped in */
+.minion.m-scar .sp{filter:saturate(.55) brightness(.8)}
+.minion.m-scar .hornN,.minion.m-scar .hornF,.minion.m-scar .paulF{display:none}
+.minion.m-scar .hornB,.minion.m-scar .hornFB{display:inline}
+.minion.m-scar .mglow{opacity:.15}
+.minion.m-scar{filter:none}
+/* empowered: molten veins, white-hot eyes, aura of fire */
+.minion.m-forge .sp{filter:url(#fAuraS)}
+.minion.m-forge .mveins{display:inline}
+.minion.m-forge .meye,.minion.m-forge .mvisor{fill:#fff4c8}
+.minion.m-forge .mmaw{opacity:1}
+.minion.m-forge .mglow{opacity:.7}
+.minion.m-forge{filter:none}
+.bestiary .tile .minion{width:86px;height:100px}
+@media (prefers-reduced-motion:no-preference){
+  .minion .body{animation:none}
+  .minion.s-wyvern .body{animation:mhover 2.4s ease-in-out infinite}
+  .minion.s-minotaur .body,.minion.s-sentinel .body{animation:mbreath 3.2s ease-in-out infinite;transform-origin:76px 168px}
+  .minion .wwN{animation:flapN 1.4s ease-in-out infinite;transform-origin:66px 72px}
+  .minion .wwF{animation:flapF 1.4s ease-in-out infinite;transform-origin:90px 68px}
+  .minion .mglow{animation:mglowp 2s ease-in-out infinite}
+  @keyframes mhover{50%{transform:translateY(-5px)}}
+  @keyframes mbreath{50%{transform:scaleY(1.012)}}
+  @keyframes flapN{50%{transform:rotate(-8deg)}}
+  @keyframes flapF{50%{transform:rotate(8deg)}}
+  @keyframes mglowp{50%{opacity:.2}}
+}
+</style>
+</head>
+<body>
+<svg class="gdefs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c0706"/><stop offset=".5" stop-color="#26100a"/><stop offset=".82" stop-color="#5e240e"/><stop offset="1" stop-color="#22100a"/>
+    </linearGradient>
+    <radialGradient id="gSun" cx=".86" cy=".42" r=".55"><stop offset="0" stop-color="#e0702a" stop-opacity=".8"/><stop offset=".45" stop-color="#9a3a14" stop-opacity=".35"/><stop offset="1" stop-color="#2a120c" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gBody" x1=".2" y1="0" x2=".5" y2="1">
+      <stop class="sb1" offset="0" stop-color="#6a5242"/><stop class="sb2" offset=".42" stop-color="#3a2c24"/><stop class="sb3" offset="1" stop-color="#140e0c"/>
+    </linearGradient>
+    <linearGradient id="gBodyDark" x1="0" y1="0" x2="0" y2="1">
+      <stop class="sd1" offset="0" stop-color="#4a382e"/><stop class="sd2" offset="1" stop-color="#0e0a09"/>
+    </linearGradient>
+    <linearGradient id="gHorn" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#3a2c22"/><stop offset=".5" stop-color="#8a7058"/><stop offset="1" stop-color="#e6cfa6"/>
+    </linearGradient>
+    <radialGradient id="gWingNear" cx=".95" cy=".95" r="1.1">
+      <stop class="sw1" offset="0" stop-color="#151010"/><stop class="sw2" offset=".62" stop-color="#22140f"/><stop class="sw3" offset="1" stop-color="#4e2010"/>
+    </radialGradient>
+    <radialGradient id="gWingFar" cx=".05" cy=".95" r="1.1">
+      <stop class="sw1" offset="0" stop-color="#110c0b"/><stop class="sw2" offset=".62" stop-color="#1c100c"/><stop class="sw3" offset="1" stop-color="#441c0e"/>
+    </radialGradient>
+    <radialGradient id="gFurnace" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff0b0"/><stop offset=".35" stop-color="#ff7a22"/><stop offset=".75" stop-color="#b3260e" stop-opacity=".55"/><stop offset="1" stop-color="#b3260e" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gBreath" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c0"/><stop offset=".3" stop-color="#ff9a30"/><stop offset=".7" stop-color="#d8401a" stop-opacity=".8"/><stop offset="1" stop-color="#8a1a0a" stop-opacity="0"/></linearGradient>
+    <linearGradient id="gShade" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#e6d8d0"/><stop offset="1" stop-color="#2a1c16"/></linearGradient>
+    <radialGradient id="gLit" cx=".85" cy=".05" r=".75"><stop class="sl1" offset="0" stop-color="#ff9a58" stop-opacity=".42"/><stop offset=".6" stop-color="#ff7a3a" stop-opacity=".08"/><stop offset="1" stop-color="#ff7a3a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gEmber" cx=".5" cy=".7" r=".8"><stop offset="0" stop-color="#ff3a10" stop-opacity=".75"/><stop offset=".6" stop-color="#c0200a" stop-opacity=".45"/><stop offset="1" stop-color="#600a04" stop-opacity=".2"/></radialGradient>
+    <linearGradient id="gSpike" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#1a1210"/><stop offset=".7" stop-color="#4a3a2e"/><stop offset="1" stop-color="#8a7258"/></linearGradient>
+    <linearGradient id="gFog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1a10" stop-opacity="0"/><stop offset=".6" stop-color="#4a1e10" stop-opacity=".28"/><stop offset="1" stop-color="#1a0a06" stop-opacity=".7"/></linearGradient>
+    <radialGradient id="gVig" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></radialGradient>
+    <radialGradient id="gBreath2" cx=".52" cy="0" r="1.05"><stop offset="0" stop-color="#fff6c8"/><stop offset=".18" stop-color="#ffc050" stop-opacity=".95"/><stop offset=".5" stop-color="#ff5a14" stop-opacity=".85"/><stop offset=".8" stop-color="#b3200a" stop-opacity=".5"/><stop offset="1" stop-color="#6a0a04" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gBreathCore" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#fffbe6"/><stop offset=".35" stop-color="#ffe08a" stop-opacity=".95"/><stop offset=".75" stop-color="#ff9a30" stop-opacity=".6"/><stop offset="1" stop-color="#ff5a14" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gLimbNear" x1=".2" y1="0" x2=".5" y2="1"><stop class="sn1" offset="0" stop-color="#6e5444"/><stop class="sn2" offset=".5" stop-color="#3e2e25"/><stop class="sn3" offset="1" stop-color="#18100d"/></linearGradient>
+    <linearGradient id="gLimbFar" x1=".2" y1="0" x2=".5" y2="1"><stop class="sf1" offset="0" stop-color="#3e2e26"/><stop class="sf2" offset=".55" stop-color="#241a15"/><stop class="sf3" offset="1" stop-color="#0c0807"/></linearGradient>
+    <linearGradient id="gBounce" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff4a14" stop-opacity=".55"/><stop offset=".45" stop-color="#ff4a14" stop-opacity="0"/></linearGradient>
+    <clipPath id="cpTorso"><path d="M346 256C326 244 316 222 318 200C320 180 300 164 292 142C286 120 300 98 330 88L404 80C430 90 444 118 440 150C436 190 428 230 412 262C394 274 364 270 346 256Z"/></clipPath>
+    <filter id="fSoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="fSoft2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter>
+    <linearGradient id="gGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e120e"/><stop offset="1" stop-color="#080505"/></linearGradient>
+    <filter id="fRockTile" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".11" numOctaves="4" seed="11" stitchTiles="stitch" result="n"/>
+      <feDiffuseLighting in="n" surfaceScale="3.4" diffuseConstant="1.05" lighting-color="#fff"><feDistantLight azimuth="305" elevation="46"/></feDiffuseLighting>
+      <feComponentTransfer><feFuncR type="linear" slope="1" intercept=".12"/><feFuncG type="linear" slope="1" intercept=".09"/><feFuncB type="linear" slope="1" intercept=".07"/></feComponentTransfer>
+    </filter>
+    <pattern id="pRock" width="128" height="128" patternUnits="userSpaceOnUse"><rect width="128" height="128" filter="url(#fRockTile)"/></pattern>
+    <pattern id="pScales" width="7" height="5.6" patternUnits="userSpaceOnUse">
+      <path d="M0 5.6Q3.5 .8 7 5.6M-3.5 2.8Q0 -2 3.5 2.8M3.5 2.8Q7 -2 10.5 2.8" fill="none" stroke="#000" stroke-opacity=".28" stroke-width=".7"/>
+      <path d="M1.2 4.8Q3.5 1.9 5.8 4.8" fill="none" stroke="#e0a878" stroke-opacity=".12" stroke-width=".6"/>
+    </pattern>
+    <filter id="fRage" x="-14%" y="-40%" width="128%" height="160%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="3" result="r"/>
+      <feDisplacementMap in="SourceGraphic" in2="r" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+      <feMorphology in="SourceAlpha" operator="dilate" radius="5" result="fat"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".03 .075" numOctaves="3" seed="4" result="fn">
+        <animate attributeName="baseFrequency" dur="2.2s" values=".03 .075;.036 .09;.027 .068;.03 .075" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="fat" in2="fn" scale="38" xChannelSelector="R" yChannelSelector="B" result="d1"/>
+      <feOffset in="d1" dy="-10" result="d1u"/>
+      <feGaussianBlur in="d1u" stdDeviation="2.4" result="d1b"/>
+      <feFlood flood-color="#ff4a10"/><feComposite in2="d1b" operator="in" result="fire1"/>
+      <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="fat2"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".065 .14" numOctaves="2" seed="9" result="fn2">
+        <animate attributeName="baseFrequency" dur="1.3s" values=".065 .14;.075 .16;.06 .13;.065 .14" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="fat2" in2="fn2" scale="18" xChannelSelector="R" yChannelSelector="B" result="d2"/>
+      <feOffset in="d2" dy="-5" result="d2u"/>
+      <feGaussianBlur in="d2u" stdDeviation="1.2" result="d2b"/>
+      <feFlood flood-color="#ffc45a"/><feComposite in2="d2b" operator="in" result="fire2"/>
+      <feGaussianBlur in="fat" stdDeviation="16" result="hb"/>
+      <feFlood flood-color="#ff2a0a" flood-opacity=".6"/><feComposite in2="hb" operator="in" result="halo"/>
+      <feMerge><feMergeNode in="halo"/><feMergeNode in="fire1"/><feMergeNode in="fire2"/><feMergeNode in="rough"/></feMerge>
+    </filter>
+    <filter id="fRough" x="-2%" y="-2%" width="104%" height="104%">
+      <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="3" result="r"/>
+      <feDisplacementMap in="SourceGraphic" in2="r" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="fGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="fSmoke" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".007 .02" numOctaves="4" seed="2" result="s"/>
+      <feColorMatrix in="s" type="matrix" values="0 0 0 0 .24  0 0 0 0 .11  0 0 0 0 .07  0 0 0 1.5 -.6"/>
+    </filter>
+    <filter id="fFlame" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".035 .09" numOctaves="3" seed="6" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="26" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="1.6"/>
+    </filter>
+    <filter id="fFlame2" x="-20%" y="-10%" width="140%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".03 .06" numOctaves="3" seed="12" result="t">
+        <animate attributeName="baseFrequency" dur=".9s" values=".03 .06;.04 .08;.03 .06" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="64" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="1.8"/>
+    </filter>
+    <filter id="fTexS" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="3" seed="5" result="n"/>
+      <feDiffuseLighting in="n" surfaceScale="1.2" diffuseConstant="1" lighting-color="#fff" result="l"><feDistantLight azimuth="305" elevation="55"/></feDiffuseLighting>
+      <feComponentTransfer in="l" result="l2"><feFuncR type="linear" slope=".6" intercept=".5"/><feFuncG type="linear" slope=".6" intercept=".5"/><feFuncB type="linear" slope=".6" intercept=".5"/></feComponentTransfer>
+      <feComposite in="SourceGraphic" in2="l2" operator="arithmetic" k1="1.1" result="m"/>
+      <feComposite in="m" in2="SourceAlpha" operator="in"/>
+    </filter>
+
+    <filter id="fRockTileS" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" seed="21" stitchTiles="stitch" result="n"/>
+      <feDiffuseLighting in="n" surfaceScale="1.6" diffuseConstant="1.05" lighting-color="#fff"><feDistantLight azimuth="305" elevation="48"/></feDiffuseLighting>
+      <feComponentTransfer><feFuncR type="linear" slope="1" intercept=".14"/><feFuncG type="linear" slope="1" intercept=".11"/><feFuncB type="linear" slope="1" intercept=".09"/></feComponentTransfer>
+    </filter>
+    <pattern id="pRockS" width="48" height="48" patternUnits="userSpaceOnUse"><rect width="48" height="48" filter="url(#fRockTileS)"/></pattern>
+    <pattern id="pScaleS" width="5" height="4" patternUnits="userSpaceOnUse"><path d="M0 4Q2.5 .6 5 4M-2.5 2Q0 -1.4 2.5 2M2.5 2Q5 -1.4 7.5 2" fill="none" stroke="#000" stroke-opacity=".3" stroke-width=".55"/></pattern>
+    <linearGradient id="gWyv" x1=".2" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#7a7068"/><stop offset=".45" stop-color="#3e3732"/><stop offset="1" stop-color="#100d0b"/></linearGradient>
+    <linearGradient id="gWyvDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a423c"/><stop offset="1" stop-color="#0c0a09"/></linearGradient>
+    <radialGradient id="gWyvMem" cx=".9" cy=".9" r="1.1"><stop offset="0" stop-color="#201b18"/><stop offset=".6" stop-color="#2c1d16"/><stop offset="1" stop-color="#7a3414"/></radialGradient>
+    <radialGradient id="gWyvMemF" cx=".1" cy=".9" r="1.1"><stop offset="0" stop-color="#181412"/><stop offset=".6" stop-color="#221610"/><stop offset="1" stop-color="#5e2810"/></radialGradient>
+    <linearGradient id="gHide" x1=".2" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#7a5640"/><stop offset=".45" stop-color="#3e2a1e"/><stop offset="1" stop-color="#120c08"/></linearGradient>
+    <linearGradient id="gHideDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3224"/><stop offset="1" stop-color="#0e0906"/></linearGradient>
+    <linearGradient id="gLeather" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a1e"/><stop offset="1" stop-color="#140e0a"/></linearGradient>
+    <linearGradient id="gWood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a1a10"/><stop offset=".5" stop-color="#5a3a22"/><stop offset="1" stop-color="#1e120a"/></linearGradient>
+    <linearGradient id="gBlade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8b2aa"/><stop offset=".4" stop-color="#6e6862"/><stop offset=".75" stop-color="#5a3a26"/><stop offset="1" stop-color="#2a1c14"/></linearGradient>
+    <linearGradient id="gSteel" x1=".2" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#9aa2ac"/><stop offset=".4" stop-color="#4a5058"/><stop offset="1" stop-color="#121418"/></linearGradient>
+    <linearGradient id="gSteelDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a6068"/><stop offset="1" stop-color="#0e1014"/></linearGradient>
+    <linearGradient id="gCrimson" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a1a1c"/><stop offset="1" stop-color="#1e0607"/></linearGradient>
+    <linearGradient id="gBronze" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0b860"/><stop offset=".5" stop-color="#9a7030"/><stop offset="1" stop-color="#4a3210"/></linearGradient>
+    <radialGradient id="gMGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff2c0"/><stop offset=".4" stop-color="#ff8a2a"/><stop offset="1" stop-color="#ff4a10" stop-opacity="0"/></radialGradient>
+    <filter id="fAuraS" x="-30%" y="-30%" width="160%" height="150%" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="3" result="fat"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".06 .13" numOctaves="3" seed="8" result="fn">
+        <animate attributeName="baseFrequency" dur="1.8s" values=".06 .13;.072 .16;.055 .12;.06 .13" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="fat" in2="fn" scale="20" xChannelSelector="R" yChannelSelector="B" result="d1"/>
+      <feOffset in="d1" dy="-5" result="d1u"/><feGaussianBlur in="d1u" stdDeviation="1.4" result="d1b"/>
+      <feFlood flood-color="#ff5a14"/><feComposite in2="d1b" operator="in" result="f1"/>
+      <feMorphology in="SourceAlpha" operator="dilate" radius="1.2" result="fat2"/>
+      <feDisplacementMap in="fat2" in2="fn" scale="10" xChannelSelector="R" yChannelSelector="B" result="d2"/>
+      <feOffset in="d2" dy="-3" result="d2u"/><feGaussianBlur in="d2u" stdDeviation=".8" result="d2b"/>
+      <feFlood flood-color="#ffd06a"/><feComposite in2="d2b" operator="in" result="f2"/>
+      <feGaussianBlur in="fat" stdDeviation="8" result="hb"/><feFlood flood-color="#ff2a0a" flood-opacity=".55"/><feComposite in2="hb" operator="in" result="halo"/>
+      <feMerge><feMergeNode in="halo"/><feMergeNode in="f1"/><feMergeNode in="f2"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="fSoftS" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="fGlowS" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+</svg>
+<div class="wrap" id="wrap">
+
+<!-- INTRO -->
+<section id="intro" class="intro">
+  <div class="small" style="color:var(--gold);letter-spacing:.12em;text-transform:uppercase">CCMP Quest &middot; Boss Fight</div>
+  <div id="introArt" aria-hidden="true"></div>
+  <h1>Ashveil</h1>
+  <div class="small" style="font-family:Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:#c9a24a">Warden of Definitions</div>
+  <div class="panel" style="text-align:left;margin-top:12px;line-height:1.55">
+    <p style="margin:0 0 8px;font-style:italic;font-family:Georgia,serif">&ldquo;Another seeker of the Standard. Your words will burn.&rdquo;</p>
+    <div class="small">
+      <b style="color:var(--gold)">How the fight works</b><br>
+      &#128220; <b>Every attack is a real multiple-choice question</b>: four options, one best answer. Some ask &ldquo;According to the Standard&hellip;&rdquo;, others drop you into a scenario.<br>
+      &#128302; <b>Ashveil summons minions.</b> Miss a question and the dragon calls it back as an add: an <b>Ashen Wyvern</b> (definitions), a <b>Labyrinth Minotaur</b> (scenarios) or an <b>Iron Sentinel</b> (roles and concepts). Beat it and it returns <b>wounded</b> to test you again. Nail one first try and it returns <b>empowered</b> in fire: shorter fuse, no hints, double XP.<br>
+      &#9889; Charging attacks, crits and power-ups stay, with timers closer to the real exam pace.<br>
+      &#128520; Phase 2 sets him ablaze. The last question is a Finishing Blow worth double.
+    </div>
+  </div>
+  <div class="ghostnote" id="ghostNote"></div>
+  <details class="panel" style="margin-top:12px;text-align:left"><summary style="cursor:pointer;font-family:Georgia,serif;color:#c9a24a">Bestiary: Ashveil&rsquo;s minions</summary><div class="bestiary" id="bestiary"></div></details>
+  <div class="toggle"><label><input type="checkbox" id="relaxed"> Relaxed mode (no timers, no crits)</label></div>
+  <div class="row"><button class="btn" id="beginBtn">Face Ashveil</button><a class="btn ghostlink" href="index.html">&larr; Back to lessons</a></div>
+  <button class="linkbtn" id="resetGhosts" type="button">Reset minion roster</button>
+  <p class="small" style="margin-top:6px">Mockup: minions redrawn in Ashveil&rsquo;s style. Starts with one of each minion. Open the Bestiary to compare all nine forms.</p>
+</section>
+
+<!-- GAME -->
+<section id="game" class="hidden">
+  <div class="shakewrap" id="shakewrap">
+    <div class="sticky">
+    <div class="hud">
+      <div class="hearts" id="hearts" aria-label="Hearts"></div>
+      <div class="streak" id="streak">Streak 0</div>
+      <div class="gxp" id="gxp">0 XP</div>
+    </div>
+    <div class="arena" id="arena">
+      <div class="stagebox">
+        <div class="taunt" id="taunt"></div>
+        <div class="dragonwrap" id="aura">
+        <svg class="boss" id="boss" viewBox="0 0 720 320" aria-hidden="true">
+          <rect width="720" height="320" fill="url(#gSky)"/>
+          <rect width="720" height="320" fill="url(#gSun)"/>
+          <path class="crag far" d="M0 236L28 196L52 210L84 150L110 176L140 132L168 170L196 160L226 206L262 184L300 222L340 214L380 230L420 206L452 216L488 176L520 196L556 140L590 168L622 120L650 158L684 136L720 172V320H0Z"/>
+          <rect width="720" height="320" filter="url(#fSmoke)" opacity=".9"/>
+          <path class="crag near" d="M0 268L40 236L70 248L104 222L132 244L168 238L210 262L720 262L720 250L690 230L660 244L630 214L600 240L566 228L540 252V320H0Z"/>
+          <path d="M0 286Q180 276 360 288T720 284V320H0Z" fill="url(#gGround)"/>
+          <path class="gcracks" d="M20 300L70 296L96 304L150 298 M230 306L300 300L340 308 M420 302L480 298L540 306L600 300 M640 304L700 298"/>
+          <g class="embers"><circle cx="40" cy="300" r="2.2"/><circle cx="110" cy="286" r="1.6"/><circle cx="170" cy="302" r="2"/><circle cx="260" cy="294" r="1.4"/><circle cx="330" cy="304" r="1.8"/><circle cx="420" cy="292" r="1.5"/><circle cx="500" cy="300" r="2.2"/><circle cx="560" cy="288" r="1.6"/><circle cx="640" cy="298" r="2"/><circle cx="690" cy="284" r="1.4"/></g>
+          <g class="dragon pose1">
+            <g class="wingR">
+              <path class="membrane" d="M420 132L502 40L614 14L712 70L700.7 77.5L696.2 89.2L687.0 97.7L679.9 98.3L684.0 106.5L686.1 120.9L684.5 127.0L687.2 139.3L681.2 138.2L693.2 149.5L698.0 158.0L685.6 159.8L675.5 162.2L663.0 168.3L655.2 165.1L658.3 169.1L650.3 178.6L643.6 182.5L643.6 188.0L639.0 185.1L637.6 197.3L630.1 191.7L640.0 206.0L627.1 199.0L612.6 197.0L608.4 193.0L600.1 193.6L591.0 190.3L582.6 193.5L569.2 192.7L564.7 185.1L561.9 195.8L558.2 188.2L555.4 195.5L550.0 202.0L536.1 199.9L534.8 192.5L524.2 197.5L523.9 189.5L510.8 195.3L496.4 195.6L484.1 194.4L470.0 200.0Z" fill="url(#gWingFar)"/>
+              <path class="fold" d="M614 14L706 116M614 14L670 184M614 14L596 204M502 40L506 200"/>
+              <path class="veins" d="M660 40Q676 70 690 104M640 60Q656 110 680 150M600 70Q608 120 620 176M560 70Q562 120 584 180M520 100Q514 150 500 196"/>
+              <path class="holes" d="M676 118L688 124L680 134L670 126Z M652 176L664 180L658 190Z M690 82L698 86L692 92Z"/>
+              <path class="fbone" d="M614 14L712 70M614 14L698 158M614 14L640 206M502 40L550 202"/><path class="fbone hl" d="M614 14L712 70M614 14L698 158M614 14L640 206M502 40L550 202"/>
+              <path class="abone" d="M420 132L502 40L614 14"/><path class="abone hl" d="M420 132L502 40L614 14"/>
+            </g>
+            <g class="wingL">
+              <path class="membrane" d="M332 140L250 40L132 12L18 62L27.0 72.7L37.0 80.1L44.8 91.2L46.0 98.3L49.5 108.2L47.3 118.5L57.3 118.0L47.2 131.1L38.8 137.8L34.0 148.0L47.2 152.4L60.8 154.4L70.1 152.0L74.0 156.5L84.1 158.7L92.9 155.7L91.1 166.3L100.2 162.6L100.8 171.5L104.1 177.3L110.6 173.8L108.3 181.3L108.0 190.0L124.8 185.3L136.6 181.8L149.3 177.6L155.9 172.1L164.6 178.6L173.7 179.4L178.8 173.1L184.2 179.3L187.4 174.4L192.7 182.3L202.7 181.6L204.6 176.6L210.0 186.0L225.5 185.7L239.3 184.8L255.4 184.5L270.6 187.7L283.9 190.3L278.7 182.5L300.0 196.0Z" fill="url(#gWingNear)"/>
+              <path class="fold" d="M132 12L26 104M132 12L70 172M132 12L160 184M250 40L256 192"/>
+              <path class="veins" d="M80 40Q70 70 60 104M100 60Q92 100 70 150M150 70Q140 120 120 176M190 70Q190 120 168 178M232 90Q240 140 256 192"/>
+              <path class="holes" d="M60 116L72 122L64 132L54 124Z M96 152L108 156L102 166Z M44 74L54 78L48 84Z M150 150L160 154L154 162Z"/>
+              <path class="fbone" d="M132 12L18 62M132 12L34 148M132 12L108 190M250 40L210 186"/><path class="fbone hl" d="M132 12L18 62M132 12L34 148M132 12L108 190M250 40L210 186"/>
+              <path class="abone" d="M332 140L250 40L132 12"/><path class="abone hl" d="M332 140L250 40L132 12"/>
+              <path class="claw" d="M132 12L118 0L138 6Z M250 40L244 24L258 34Z M614 14L628 0L610 6Z M502 40L508 24L494 34Z"/>
+            </g>
+            <path d="M504 206C570 206 640 228 694 264C712 276 716 290 704 292C690 284 672 270 650 260C600 240 552 240 500 246Z" fill="url(#gBodyDark)" /><path class="rock" d="M504 206C570 206 640 228 694 264C712 276 716 290 704 292C690 284 672 270 650 260C600 240 552 240 500 246Z" fill="url(#pRock)"/><path d="M504 206C570 206 640 228 694 264C712 276 716 290 704 292C690 284 672 270 650 260C600 240 552 240 500 246Z" fill="url(#pScales)"/><path class="shade" d="M504 206C570 206 640 228 694 264C712 276 716 290 704 292C690 284 672 270 650 260C600 240 552 240 500 246Z" fill="url(#gShade)"/><path class="lit" d="M504 206C570 206 640 228 694 264C712 276 716 290 704 292C690 284 672 270 650 260C600 240 552 240 500 246Z" fill="url(#gLit)"/><path class="ember" d="M504 206C570 206 640 228 694 264C712 276 716 290 704 292C690 284 672 270 650 260C600 240 552 240 500 246Z" fill="url(#gEmber)"/><path class="bounce" d="M504 206C570 206 640 228 694 264C712 276 716 290 704 292C690 284 672 270 650 260C600 240 552 240 500 246Z" fill="url(#gBounce)"/>
+            <path class="spk" d="M512.8 214.0L517.6 204.2L526.2 198.6L522.4 214.4ZM536.1 215.5L542.3 205.2L552.0 199.2L545.9 216.7ZM559.8 218.8L566.7 208.9L576.8 203.6L569.5 220.6ZM583.5 223.7L590.3 215.1L599.9 211.4L592.9 226.1ZM607.0 230.2L613.4 222.8L622.5 220.5L615.9 233.1ZM630.0 238.2L636.0 232.0L644.2 230.9L638.5 241.6ZM652.2 247.5L657.7 242.3L665.1 242.5L660.3 251.3ZM673.5 258.1L678.3 253.9L684.7 255.1L681.2 262.3Z"/>
+            <path class="spk big" d="M690 262L716 240L708 270L720 286L702 290Z"/>
+            <path d="M446 204C488 178 534 198 528 246C525 266 514 280 506 290L534 300L482 303L474 286C452 272 436 240 446 204Z" fill="url(#gBodyDark)" /><path class="rock" d="M446 204C488 178 534 198 528 246C525 266 514 280 506 290L534 300L482 303L474 286C452 272 436 240 446 204Z" fill="url(#pRock)"/><path d="M446 204C488 178 534 198 528 246C525 266 514 280 506 290L534 300L482 303L474 286C452 272 436 240 446 204Z" fill="url(#pScales)"/><path class="shade" d="M446 204C488 178 534 198 528 246C525 266 514 280 506 290L534 300L482 303L474 286C452 272 436 240 446 204Z" fill="url(#gShade)"/><path class="lit" d="M446 204C488 178 534 198 528 246C525 266 514 280 506 290L534 300L482 303L474 286C452 272 436 240 446 204Z" fill="url(#gLit)"/><path class="ember" d="M446 204C488 178 534 198 528 246C525 266 514 280 506 290L534 300L482 303L474 286C452 272 436 240 446 204Z" fill="url(#gEmber)"/><path class="bounce" d="M446 204C488 178 534 198 528 246C525 266 514 280 506 290L534 300L482 303L474 286C452 272 436 240 446 204Z" fill="url(#gBounce)"/>
+            <path class="claw" d="M482 303L474 313L488 304Z M498 303L492 314L504 304Z M514 302L510 313L520 303Z M530 301L530 311L536 301Z"/>
+            <path d="M352 232C360 256 364 276 364 290L344 300H396L386 286C390 262 392 242 390 226Z" fill="url(#gBodyDark)" /><path class="rock" d="M352 232C360 256 364 276 364 290L344 300H396L386 286C390 262 392 242 390 226Z" fill="url(#pRock)"/><path d="M352 232C360 256 364 276 364 290L344 300H396L386 286C390 262 392 242 390 226Z" fill="url(#pScales)"/><path class="shade" d="M352 232C360 256 364 276 364 290L344 300H396L386 286C390 262 392 242 390 226Z" fill="url(#gShade)"/><path class="lit" d="M352 232C360 256 364 276 364 290L344 300H396L386 286C390 262 392 242 390 226Z" fill="url(#gLit)"/><path class="ember" d="M352 232C360 256 364 276 364 290L344 300H396L386 286C390 262 392 242 390 226Z" fill="url(#gEmber)"/><path class="bounce" d="M352 232C360 256 364 276 364 290L344 300H396L386 286C390 262 392 242 390 226Z" fill="url(#gBounce)"/>
+            <path class="claw" d="M344 300L336 311L352 302Z M360 300L354 312L368 301Z M376 300L372 311L384 300Z"/>
+            <g class="dbody">
+              <path class="spk big" d="M272.4 187.3L263.6 178.5L259.8 167.1L276.3 174.7ZM282.4 163.0L275.9 147.3L275.1 130.9L291.6 151.8ZM301.3 143.7L301.3 123.1L306.6 104.2L314.8 136.2ZM339.4 131.0L350.9 115.4L365.7 104.2L354.4 133.0ZM362.7 135.7L375.2 125.8L389.7 121.1L375.8 141.3ZM383.6 145.3L396.3 135.8L411.0 131.6L396.4 151.2ZM413.6 155.6L422.2 139.5L434.8 127.4L428.4 155.5ZM439.5 154.3L447.0 136.4L458.8 122.1L454.5 152.7ZM465.8 152.0L475.0 137.6L487.9 127.6L480.2 153.1ZM495.5 158.4L508.0 153.1L521.1 153.4L506.0 166.9ZM511.0 173.0L521.1 172.6L529.7 177.6L517.2 183.9ZM520.2 192.3L527.7 194.4L532.1 201.2L522.4 204.0Z"/>
+              <path d="M272 214C266 176 290 140 330 132C360 128 380 146 404 154C432 160 462 146 490 156C516 168 528 200 520 228C512 254 486 268 452 272C400 278 334 278 302 262C282 252 274 236 272 214Z" fill="url(#gBody)" /><path class="rock" d="M272 214C266 176 290 140 330 132C360 128 380 146 404 154C432 160 462 146 490 156C516 168 528 200 520 228C512 254 486 268 452 272C400 278 334 278 302 262C282 252 274 236 272 214Z" fill="url(#pRock)"/><path d="M272 214C266 176 290 140 330 132C360 128 380 146 404 154C432 160 462 146 490 156C516 168 528 200 520 228C512 254 486 268 452 272C400 278 334 278 302 262C282 252 274 236 272 214Z" fill="url(#pScales)"/><path class="shade" d="M272 214C266 176 290 140 330 132C360 128 380 146 404 154C432 160 462 146 490 156C516 168 528 200 520 228C512 254 486 268 452 272C400 278 334 278 302 262C282 252 274 236 272 214Z" fill="url(#gShade)"/><path class="lit" d="M272 214C266 176 290 140 330 132C360 128 380 146 404 154C432 160 462 146 490 156C516 168 528 200 520 228C512 254 486 268 452 272C400 278 334 278 302 262C282 252 274 236 272 214Z" fill="url(#gLit)"/><path class="ember" d="M272 214C266 176 290 140 330 132C360 128 380 146 404 154C432 160 462 146 490 156C516 168 528 200 520 228C512 254 486 268 452 272C400 278 334 278 302 262C282 252 274 236 272 214Z" fill="url(#gEmber)"/><path class="bounce" d="M272 214C266 176 290 140 330 132C360 128 380 146 404 154C432 160 462 146 490 156C516 168 528 200 520 228C512 254 486 268 452 272C400 278 334 278 302 262C282 252 274 236 272 214Z" fill="url(#gBounce)"/>
+              <path class="spk" d="M277.9 171.7L273.0 167.2L273.4 160.9L280.7 166.5ZM294.6 149.4L291.6 142.1L294.2 135.4L299.3 145.5ZM317.8 135.4L317.7 127.0L322.7 121.2L323.6 133.5ZM355.6 133.6L359.5 127.5L366.1 126.4L361.3 135.4ZM377.0 142.0L381.4 136.9L387.6 137.2L382.3 144.6ZM430.9 155.1L432.5 147.4L438.5 143.4L437.0 154.6ZM457.0 152.6L459.1 144.5L465.4 140.2L463.1 152.3ZM482.9 153.9L486.7 147.7L493.2 146.3L488.7 155.5ZM506.6 168.0L512.1 165.3L517.1 168.2L510.3 172.5ZM517.4 184.9L522.4 184.0L525.0 188.3L519.4 190.2Z"/>
+              <path class="belly" d="M294 256Q318 264 342 256M336 266Q360 274 384 266M380 270Q404 278 428 270M422 266Q446 274 470 266M462 254Q486 262 510 254"/>
+              <circle class="furnace" cx="312" cy="214" r="46" fill="url(#gFurnace)"/>
+              <path class="rim" d="M272 214C266 176 290 140 330 132C360 128 380 146 404 154C432 160 462 146 490 156C516 168 528 200 520 228"/>
+              <path class="muscle" d="M330 150C352 170 354 202 340 228M384 170C396 196 396 226 384 252M414 174C424 200 424 230 414 256M444 176C452 200 452 230 444 254M474 170C498 186 506 220 494 248"/>
+            </g>
+            <path d="M300 214C292 236 278 258 268 276L256 292L228 300H290L286 286C296 266 314 242 326 222Z" fill="url(#gBody)" /><path class="rock" d="M300 214C292 236 278 258 268 276L256 292L228 300H290L286 286C296 266 314 242 326 222Z" fill="url(#pRock)"/><path d="M300 214C292 236 278 258 268 276L256 292L228 300H290L286 286C296 266 314 242 326 222Z" fill="url(#pScales)"/><path class="shade" d="M300 214C292 236 278 258 268 276L256 292L228 300H290L286 286C296 266 314 242 326 222Z" fill="url(#gShade)"/><path class="lit" d="M300 214C292 236 278 258 268 276L256 292L228 300H290L286 286C296 266 314 242 326 222Z" fill="url(#gLit)"/><path class="ember" d="M300 214C292 236 278 258 268 276L256 292L228 300H290L286 286C296 266 314 242 326 222Z" fill="url(#gEmber)"/><path class="bounce" d="M300 214C292 236 278 258 268 276L256 292L228 300H290L286 286C296 266 314 242 326 222Z" fill="url(#gBounce)"/>
+            <path class="spk" d="M296 246L280 238L292 254Z M310 226L296 214L306 234Z"/>
+            <path class="claw" d="M228 300L218 312L236 302Z M244 300L236 313L252 302Z M260 300L254 312L268 301Z M276 300L274 311L284 300Z"/>
+            <g class="dhead">
+              <path class="spk big" d="M313.8 158.0L323.2 158.6L329.7 164.0L316.0 167.2ZM307.1 134.8L318.7 135.0L327.6 140.2L310.0 144.3ZM298.9 112.9L312.7 112.2L324.2 116.7L302.8 122.6ZM289.3 93.3L303.9 91.0L316.9 94.1L294.2 102.7ZM278.0 76.9L291.1 72.7L303.3 74.0L284.2 85.2ZM265.1 64.5L275.0 58.5L285.3 58.2L272.6 71.0ZM252.7 57.7L259.2 50.9L267.5 49.4L261.2 61.9Z"/>
+              <path d="M318 176C306 120 284 64 246 56C222 52 204 68 194 94L214 128C222 108 234 96 246 98C262 108 270 150 278 198Z" fill="url(#gBody)" /><path class="rock" d="M318 176C306 120 284 64 246 56C222 52 204 68 194 94L214 128C222 108 234 96 246 98C262 108 270 150 278 198Z" fill="url(#pRock)"/><path d="M318 176C306 120 284 64 246 56C222 52 204 68 194 94L214 128C222 108 234 96 246 98C262 108 270 150 278 198Z" fill="url(#pScales)"/><path class="shade" d="M318 176C306 120 284 64 246 56C222 52 204 68 194 94L214 128C222 108 234 96 246 98C262 108 270 150 278 198Z" fill="url(#gShade)"/><path class="lit" d="M318 176C306 120 284 64 246 56C222 52 204 68 194 94L214 128C222 108 234 96 246 98C262 108 270 150 278 198Z" fill="url(#gLit)"/><path class="ember" d="M318 176C306 120 284 64 246 56C222 52 204 68 194 94L214 128C222 108 234 96 246 98C262 108 270 150 278 198Z" fill="url(#gEmber)"/><path class="bounce" d="M318 176C306 120 284 64 246 56C222 52 204 68 194 94L214 128C222 108 234 96 246 98C262 108 270 150 278 198Z" fill="url(#gBounce)"/>
+              <path class="belly" d="M266.2 188.3Q276.8 190.6 285.9 184.9M262.8 169.3Q273.4 171.4 282.5 165.6M259.2 151.9Q269.9 153.6 278.7 147.5M255.4 136.5Q266.1 137.6 274.6 131.0M251.2 123.6Q262.0 123.8 269.9 116.5M246.8 113.9Q257.4 112.5 264.2 104.1"/>
+              <path class="rim" d="M318 176C306 120 284 64 246 56C222 52 204 68 194 94"/>
+              <g class="skull" transform="translate(212 118) scale(1.14) translate(-212 -118)">
+              <path class="horn" d="M180 102C170 86 166 70 168 54C176 68 184 82 192 98Z"/>
+              <path class="horn" d="M188 96C190 66 206 42 236 24C218 46 204 70 198 100Z"/>
+              <path class="breath" d="M150 166L-20 150Q-30 260 20 330L160 176Z" fill="url(#gBreath)" filter="url(#fFlame)"/>
+              <path class="mawbase" d="M214 129L150 157L146 170L160 166C180 158 200 146 220 138Z"/>
+              <path class="maw" d="M214 129L150 157L146 170L160 166C180 158 200 146 220 138Z"/>
+              <path d="M216 130C198 142 178 154 158 164L146 172C140 178 146 182 154 180C178 172 200 158 222 142Z" fill="url(#gBodyDark)" /><path class="rock" d="M216 130C198 142 178 154 158 164L146 172C140 178 146 182 154 180C178 172 200 158 222 142Z" fill="url(#pRock)"/><path d="M216 130C198 142 178 154 158 164L146 172C140 178 146 182 154 180C178 172 200 158 222 142Z" fill="url(#pScales)"/><path class="shade" d="M216 130C198 142 178 154 158 164L146 172C140 178 146 182 154 180C178 172 200 158 222 142Z" fill="url(#gShade)"/><path class="lit" d="M216 130C198 142 178 154 158 164L146 172C140 178 146 182 154 180C178 172 200 158 222 142Z" fill="url(#gLit)"/><path class="ember" d="M216 130C198 142 178 154 158 164L146 172C140 178 146 182 154 180C178 172 200 158 222 142Z" fill="url(#gEmber)"/><path class="bounce" d="M216 130C198 142 178 154 158 164L146 172C140 178 146 182 154 180C178 172 200 158 222 142Z" fill="url(#gBounce)"/>
+              <path d="M202 88C186 86 170 94 160 106L130 140C124 150 128 158 138 158L152 156C170 150 192 138 218 128Z" fill="url(#gBody)" /><path class="rock" d="M202 88C186 86 170 94 160 106L130 140C124 150 128 158 138 158L152 156C170 150 192 138 218 128Z" fill="url(#pRock)"/><path d="M202 88C186 86 170 94 160 106L130 140C124 150 128 158 138 158L152 156C170 150 192 138 218 128Z" fill="url(#pScales)"/><path class="shade" d="M202 88C186 86 170 94 160 106L130 140C124 150 128 158 138 158L152 156C170 150 192 138 218 128Z" fill="url(#gShade)"/><path class="lit" d="M202 88C186 86 170 94 160 106L130 140C124 150 128 158 138 158L152 156C170 150 192 138 218 128Z" fill="url(#gLit)"/><path class="ember" d="M202 88C186 86 170 94 160 106L130 140C124 150 128 158 138 158L152 156C170 150 192 138 218 128Z" fill="url(#gEmber)"/><path class="bounce" d="M202 88C186 86 170 94 160 106L130 140C124 150 128 158 138 158L152 156C170 150 192 138 218 128Z" fill="url(#gBounce)"/>
+              <path class="teeth" d="M150 156L152 165L156 154Z M162 151L164 160L168 149Z M174 146L176 154L180 144Z M186 141L188 149L192 139Z M198 136L200 143L204 134Z M160 166L162 158L166 165Z M174 160L176 152L180 158Z M188 154L190 147L194 152Z M202 148L204 141L208 146Z"/>
+              <path class="cheek" d="M212 112L192 128L208 134L224 122Z"/>
+              <path class="brow" d="M204 98L174 106L160 118L178 116L206 108Z"/>
+              <path class="horn" d="M200 98C206 72 228 48 266 34C242 54 226 76 214 106Z"/>
+              <path class="horn" d="M214 112C236 104 256 106 274 118C252 114 234 116 216 122Z"/>
+              <path class="ring" d="M204 86Q210 90 214 84M212 72Q218 76 222 70M224 58Q230 62 234 56M238 48Q242 52 246 46M192 82Q198 86 200 78M196 66Q202 70 206 62M206 50Q212 52 214 46"/>
+              <path class="spk" d="M222 132L250 128L226 142Z M218 146L246 150L220 156Z M176 100L180 82L186 100Z M190 96L198 78L200 96Z M148 176L138 192L156 178Z"/>
+              <path class="rim" d="M202 88C186 86 170 94 160 106L130 140"/>
+              <path class="nostril" d="M134 146L144 142L140 150Z"/>
+              <path class="spk" d="M166 106L156 92L170 104Z M152 120L138 112L150 126Z M214 104L232 96L220 112Z"/>
+              <ellipse class="eye" cx="184" cy="112" rx="7" ry="2.6" transform="rotate(-24 184 112)"/>
+              </g>
+            </g>
+            <path class="cracks" d="M300 150L312 172L304 196L324 214L318 242 M312 172L340 166L358 186 M358 186L392 178L404 204L396 234 M404 204L434 208L456 234 M396 234L372 252L380 270 M456 234L484 246L494 262 M296 158L284 120L276 96L262 76 M284 120L298 106 M262 76L246 70 M470 220L490 238L488 262 M300 236L292 260L276 280 M520 222L560 230L600 236"/>
+          </g>
+          <g class="dragon pose2">
+            <g class="wingR">
+              <path class="membrane" d="M402 86L492 30L612 10L712 56L697.3 67.3L688.9 75.0L681.7 87.1L682.1 97.9L673.1 98.3L681.1 109.1L675.1 109.2L681.2 119.6L672.2 119.3L688.6 131.8L692.6 140.3L683.1 139.1L706.0 150.0L690.7 154.6L685.5 153.6L677.0 157.8L663.9 163.5L654.1 166.8L646.2 164.7L651.0 171.6L643.7 169.5L646.3 179.1L641.3 177.5L642.0 188.4L646.6 195.1L637.7 191.4L650.0 206.0L630.3 199.9L613.3 196.0L605.1 192.0L594.7 190.3L582.1 191.0L574.7 186.7L569.7 187.5L561.0 191.3L549.6 191.7L544.7 194.7L540.0 196.0L518.4 187.9L500.0 174.0L479.4 168.8L460.6 159.4L441.8 157.0L441.4 147.0L424.0 150.0Z" fill="url(#gWingFar)"/>
+              <path class="fold" d="M612 10L708 104M612 10L678 180M612 10L596 200M492 30L482 194"/>
+              <path class="veins" d="M660 30Q676 70 690 110M630 50Q650 110 680 180M580 60Q590 120 606 196M530 70Q520 130 500 190"/>
+              <path class="fbone" d="M612 10L712 56M612 10L706 150M612 10L650 206M492 30L540 196"/><path class="fbone hl" d="M612 10L712 56M612 10L706 150M612 10L650 206M492 30L540 196"/>
+              <path class="abone" d="M402 86L492 30L612 10"/><path class="abone hl" d="M402 86L492 30L612 10"/>
+              <path class="claw" d="M612 10L626 -4L608 2Z M492 30L498 14L484 24Z"/>
+            </g>
+            <g class="wingL">
+              <path class="membrane" d="M352 92L250 40L120 14L14 60L29.3 69.9L39.3 79.2L44.6 80.0L45.2 92.8L48.0 99.2L47.8 111.7L45.2 120.1L52.3 120.1L38.9 132.2L32.8 140.4L39.7 139.9L20.0 150.0L37.5 154.4L50.3 157.9L65.5 164.9L74.5 169.9L82.3 175.8L83.2 183.7L86.3 190.8L86.6 194.8L80.0 206.0L99.4 200.0L106.6 197.1L116.6 195.1L136.2 192.4L145.2 188.4L150.3 188.6L162.2 189.4L170.9 185.0L170.8 186.7L178.1 189.2L185.0 185.2L184.8 189.0L190.0 192.0L213.1 182.6L234.6 173.0L256.3 165.6L276.1 162.2L299.6 152.5L318.0 150.0Z" fill="url(#gWingNear)"/>
+              <path class="fold" d="M120 14L16 104M120 14L50 178M120 14L136 198M250 40L254 172"/>
+              <path class="veins" d="M70 34Q60 80 50 120M100 50Q92 110 60 180M150 60Q150 120 130 196M210 70Q214 120 220 186"/>
+              <path class="fbone" d="M120 14L14 60M120 14L20 150M120 14L80 206M250 40L190 192"/><path class="fbone hl" d="M120 14L14 60M120 14L20 150M120 14L80 206M250 40L190 192"/>
+              <path class="abone" d="M352 92L250 40L120 14"/><path class="abone hl" d="M352 92L250 40L120 14"/>
+              <path class="claw" d="M120 14L106 0L126 6Z M250 40L244 24L258 34Z"/>
+            </g>
+            <path d="M420 262C480 270 560 284 640 290C680 292 708 284 716 294C702 304 660 304 600 302C520 300 452 292 410 284Z" fill="url(#gBodyDark)" /><path class="rock" d="M420 262C480 270 560 284 640 290C680 292 708 284 716 294C702 304 660 304 600 302C520 300 452 292 410 284Z" fill="url(#pRock)"/><path d="M420 262C480 270 560 284 640 290C680 292 708 284 716 294C702 304 660 304 600 302C520 300 452 292 410 284Z" fill="url(#pScales)"/><path class="shade" d="M420 262C480 270 560 284 640 290C680 292 708 284 716 294C702 304 660 304 600 302C520 300 452 292 410 284Z" fill="url(#gShade)"/><path class="lit" d="M420 262C480 270 560 284 640 290C680 292 708 284 716 294C702 304 660 304 600 302C520 300 452 292 410 284Z" fill="url(#gLit)"/><path class="ember" d="M420 262C480 270 560 284 640 290C680 292 708 284 716 294C702 304 660 304 600 302C520 300 452 292 410 284Z" fill="url(#gEmber)"/><path class="bounce" d="M420 262C480 270 560 284 640 290C680 292 708 284 716 294C702 304 660 304 600 302C520 300 452 292 410 284Z" fill="url(#gBounce)"/>
+            <path class="spk" d="M429.8 263.2L435.5 253.9L444.6 249.0L439.4 264.4ZM460.1 267.1L466.4 256.8L476.2 251.0L469.9 268.3ZM492.0 271.1L497.9 261.2L507.3 255.8L501.7 272.2ZM525.2 275.0L530.3 266.0L539.0 261.5L534.6 276.1ZM559.3 278.7L563.7 270.6L571.7 266.9L568.6 279.6ZM594.3 282.0L597.9 274.8L605.2 271.9L603.3 282.8ZM629.8 284.8L632.7 278.5L639.3 276.4L638.6 285.4ZM665.7 286.9L667.9 281.5L673.8 280.2L674.3 287.2Z"/>
+            <path class="cracks" d="M440 274L500 280L560 286"/>
+            <path d="M406 200C444 210 462 250 446 278L458 296L486 303H418L420 290C402 274 388 240 392 210Z" fill="url(#gLimbFar)" /><path class="rock" d="M406 200C444 210 462 250 446 278L458 296L486 303H418L420 290C402 274 388 240 392 210Z" fill="url(#pRock)"/><path d="M406 200C444 210 462 250 446 278L458 296L486 303H418L420 290C402 274 388 240 392 210Z" fill="url(#pScales)"/><path class="shade" d="M406 200C444 210 462 250 446 278L458 296L486 303H418L420 290C402 274 388 240 392 210Z" fill="url(#gShade)"/><path class="lit" d="M406 200C444 210 462 250 446 278L458 296L486 303H418L420 290C402 274 388 240 392 210Z" fill="url(#gLit)"/><path class="ember" d="M406 200C444 210 462 250 446 278L458 296L486 303H418L420 290C402 274 388 240 392 210Z" fill="url(#gEmber)"/><path class="bounce" d="M406 200C444 210 462 250 446 278L458 296L486 303H418L420 290C402 274 388 240 392 210Z" fill="url(#gBounce)"/>
+            <ellipse class="ao" cx="414" cy="212" rx="24" ry="12"/>
+            <path d="M414 106C420 102 428 102 434 104C450 112 462 140 462 172L478 150L490 162C478 182 460 206 444 204C432 200 428 170 424 146C420 130 416 116 414 106Z" fill="url(#gLimbFar)" /><path class="rock" d="M414 106C420 102 428 102 434 104C450 112 462 140 462 172L478 150L490 162C478 182 460 206 444 204C432 200 428 170 424 146C420 130 416 116 414 106Z" fill="url(#pRock)"/><path d="M414 106C420 102 428 102 434 104C450 112 462 140 462 172L478 150L490 162C478 182 460 206 444 204C432 200 428 170 424 146C420 130 416 116 414 106Z" fill="url(#pScales)"/><path class="shade" d="M414 106C420 102 428 102 434 104C450 112 462 140 462 172L478 150L490 162C478 182 460 206 444 204C432 200 428 170 424 146C420 130 416 116 414 106Z" fill="url(#gShade)"/><path class="lit" d="M414 106C420 102 428 102 434 104C450 112 462 140 462 172L478 150L490 162C478 182 460 206 444 204C432 200 428 170 424 146C420 130 416 116 414 106Z" fill="url(#gLit)"/><path class="ember" d="M414 106C420 102 428 102 434 104C450 112 462 140 462 172L478 150L490 162C478 182 460 206 444 204C432 200 428 170 424 146C420 130 416 116 414 106Z" fill="url(#gEmber)"/><path class="bounce" d="M414 106C420 102 428 102 434 104C450 112 462 140 462 172L478 150L490 162C478 182 460 206 444 204C432 200 428 170 424 146C420 130 416 116 414 106Z" fill="url(#gBounce)"/>
+            <path class="rim" d="M434 104C450 112 462 140 462 172"/>
+            <path class="muscle" d="M444 126C452 148 452 170 448 190"/>
+            <path class="spk" d="M446 202L442 220L436 200Z"/>
+            <path class="claw big" d="M480 152Q492 138 502 140Q492 146 486 158Z M486 158Q502 150 510 156Q498 158 490 166Z M484 166Q500 168 504 178Q494 172 482 170Z"/>
+            <path class="cracks" d="M430 116L446 146L452 178M452 178L470 162"/>
+            <path class="cracks" d="M420 232L432 258L436 280 M420 214L436 226L432 246M436 226L448 222"/>
+            <path class="claw" d="M414 303L408 313L422 304Z M432 303L428 314L440 304Z M450 302L448 313L458 303Z M468 302L470 312L476 302Z"/>
+            <g class="dbody">
+              <path class="spk big" d="M407.8 81.3L416.6 72.6L426.7 69.4L417.9 87.4ZM420.9 89.9L434.6 82.8L448.0 81.4L429.3 99.4ZM431.3 102.7L445.5 99.8L457.7 102.2L436.6 113.8ZM438.1 118.6L450.5 119.2L459.7 124.5L440.4 130.2ZM440.6 146.2L450.6 143.9L456.7 137.6L440.7 134.9Z"/>
+              <path d="M346 256C326 244 316 222 318 200C320 180 300 164 292 142C286 120 300 98 330 88L404 80C430 90 444 118 440 150C436 190 428 230 412 262C394 274 364 270 346 256Z" fill="url(#gBody)" /><path class="rock" d="M346 256C326 244 316 222 318 200C320 180 300 164 292 142C286 120 300 98 330 88L404 80C430 90 444 118 440 150C436 190 428 230 412 262C394 274 364 270 346 256Z" fill="url(#pRock)"/><path d="M346 256C326 244 316 222 318 200C320 180 300 164 292 142C286 120 300 98 330 88L404 80C430 90 444 118 440 150C436 190 428 230 412 262C394 274 364 270 346 256Z" fill="url(#pScales)"/><path class="shade" d="M346 256C326 244 316 222 318 200C320 180 300 164 292 142C286 120 300 98 330 88L404 80C430 90 444 118 440 150C436 190 428 230 412 262C394 274 364 270 346 256Z" fill="url(#gShade)"/><path class="lit" d="M346 256C326 244 316 222 318 200C320 180 300 164 292 142C286 120 300 98 330 88L404 80C430 90 444 118 440 150C436 190 428 230 412 262C394 274 364 270 346 256Z" fill="url(#gLit)"/><path class="ember" d="M346 256C326 244 316 222 318 200C320 180 300 164 292 142C286 120 300 98 330 88L404 80C430 90 444 118 440 150C436 190 428 230 412 262C394 274 364 270 346 256Z" fill="url(#gEmber)"/><path class="bounce" d="M346 256C326 244 316 222 318 200C320 180 300 164 292 142C286 120 300 98 330 88L404 80C430 90 444 118 440 150C436 190 428 230 412 262C394 274 364 270 346 256Z" fill="url(#gBounce)"/>
+              <path class="belly plate" d="M296 118Q321 125 346 118M292 136Q318 143 344 136M294 154Q320 161 346 154M302 172Q326 179 350 172M314 190Q335 197 356 190M320 208Q340 215 360 208M324 226Q345 233 366 226M334 244Q353 251 372 244"/>
+              <g class="ao" clip-path="url(#cpTorso)">
+                <ellipse cx="326" cy="108" rx="34" ry="14"/>
+                <ellipse cx="350" cy="214" rx="30" ry="16"/>
+                <ellipse cx="404" cy="96" rx="18" ry="10"/>
+              </g>
+              <path class="cracks" d="M330 110L320 134L334 156L322 182L338 210 M334 156L362 150L380 172 M380 172L404 168L414 196 M322 182L304 200 M338 210L352 236L344 258 M414 196L404 226L410 250 M300 130L312 140L306 160M296 150L284 146 M352 110L372 128L392 120L400 140 M392 120L410 104 M350 230L372 236L392 230L402 246 M404 120L424 140L430 160"/>
+              <circle class="furnace chest" cx="316" cy="150" r="62" fill="url(#gFurnace)"/>
+              <path class="rim" d="M404 80C430 90 444 118 440 150C436 190 428 230 412 262"/>
+              <path class="rim soft" d="M446 278L458 296"/>
+              <path class="muscle" d="M330 96C350 120 352 150 340 176M404 96C420 130 420 170 408 206M300 290C306 270 318 256 336 248M430 290C428 270 420 256 404 248"/>
+            </g>
+            <g clip-path="url(#cpTorso)"><path class="cast" d="M340 200C302 206 280 246 296 276L284 296L256 303H330L326 290C346 274 364 240 362 212Z" transform="translate(4 -6)"/></g>
+            <path d="M340 200C302 206 280 246 296 276L284 296L256 303H330L326 290C346 274 364 240 362 212Z" fill="url(#gLimbNear)" /><path class="rock" d="M340 200C302 206 280 246 296 276L284 296L256 303H330L326 290C346 274 364 240 362 212Z" fill="url(#pRock)"/><path d="M340 200C302 206 280 246 296 276L284 296L256 303H330L326 290C346 274 364 240 362 212Z" fill="url(#pScales)"/><path class="shade" d="M340 200C302 206 280 246 296 276L284 296L256 303H330L326 290C346 274 364 240 362 212Z" fill="url(#gShade)"/><path class="lit" d="M340 200C302 206 280 246 296 276L284 296L256 303H330L326 290C346 274 364 240 362 212Z" fill="url(#gLit)"/><path class="ember" d="M340 200C302 206 280 246 296 276L284 296L256 303H330L326 290C346 274 364 240 362 212Z" fill="url(#gEmber)"/><path class="bounce" d="M340 200C302 206 280 246 296 276L284 296L256 303H330L326 290C346 274 364 240 362 212Z" fill="url(#gBounce)"/>
+            <path class="cracks" d="M318 222L310 250L298 276 M300 252L316 266L312 284 M316 266L334 262"/>
+            <path class="spk" d="M316 232L298 228L312 244Z M326 212L312 204L322 222Z"/>
+            <path class="claw" d="M256 303L246 314L264 304Z M272 303L264 315L280 304Z M288 302L282 314L296 303Z M304 302L302 313L312 302Z"/>
+            <g clip-path="url(#cpTorso)"><path class="cast" d="M334 108C328 102 318 102 312 104C296 112 282 140 280 172L262 150L250 164C264 184 282 206 298 204C312 200 318 170 322 146C326 130 330 116 334 108Z" transform="translate(7 6)"/></g>
+            <path d="M334 108C328 102 318 102 312 104C296 112 282 140 280 172L262 150L250 164C264 184 282 206 298 204C312 200 318 170 322 146C326 130 330 116 334 108Z" fill="url(#gLimbNear)" /><path class="rock" d="M334 108C328 102 318 102 312 104C296 112 282 140 280 172L262 150L250 164C264 184 282 206 298 204C312 200 318 170 322 146C326 130 330 116 334 108Z" fill="url(#pRock)"/><path d="M334 108C328 102 318 102 312 104C296 112 282 140 280 172L262 150L250 164C264 184 282 206 298 204C312 200 318 170 322 146C326 130 330 116 334 108Z" fill="url(#pScales)"/><path class="shade" d="M334 108C328 102 318 102 312 104C296 112 282 140 280 172L262 150L250 164C264 184 282 206 298 204C312 200 318 170 322 146C326 130 330 116 334 108Z" fill="url(#gShade)"/><path class="lit" d="M334 108C328 102 318 102 312 104C296 112 282 140 280 172L262 150L250 164C264 184 282 206 298 204C312 200 318 170 322 146C326 130 330 116 334 108Z" fill="url(#gLit)"/><path class="ember" d="M334 108C328 102 318 102 312 104C296 112 282 140 280 172L262 150L250 164C264 184 282 206 298 204C312 200 318 170 322 146C326 130 330 116 334 108Z" fill="url(#gEmber)"/><path class="bounce" d="M334 108C328 102 318 102 312 104C296 112 282 140 280 172L262 150L250 164C264 184 282 206 298 204C312 200 318 170 322 146C326 130 330 116 334 108Z" fill="url(#gBounce)"/>
+            <path class="muscle" d="M302 128C292 150 290 170 292 190"/>
+            <path class="spk" d="M294 202L290 220L302 200Z"/>
+            <path class="claw big" d="M256 152Q244 138 234 140Q244 146 250 158Z M250 158Q234 150 226 156Q238 158 246 166Z M252 166Q236 168 232 178Q242 172 254 170Z"/>
+            <path class="cracks" d="M318 116L304 146L298 178M298 178L276 160"/>
+            <g class="dhead">
+              <path class="spk big" d="M397.4 72.3L406.7 71.4L413.6 75.6L400.8 81.1ZM390.2 59.9L401.2 56.8L411.0 59.2L395.4 68.3ZM381.0 49.4L393.2 43.4L405.1 43.0L388.1 57.0ZM370.3 41.2L381.0 33.0L392.7 30.3L378.7 47.3ZM358.3 35.6L365.7 26.8L375.1 23.4L367.4 39.6ZM345.3 32.5L349.6 24.2L357.0 20.6L354.6 34.4Z"/>
+              <path d="M402 86C394 54 368 32 336 32C316 32 300 42 290 54L300 80C314 72 330 78 348 98Z" fill="url(#gBody)" /><path class="rock" d="M402 86C394 54 368 32 336 32C316 32 300 42 290 54L300 80C314 72 330 78 348 98Z" fill="url(#pRock)"/><path d="M402 86C394 54 368 32 336 32C316 32 300 42 290 54L300 80C314 72 330 78 348 98Z" fill="url(#pScales)"/><path class="shade" d="M402 86C394 54 368 32 336 32C316 32 300 42 290 54L300 80C314 72 330 78 348 98Z" fill="url(#gShade)"/><path class="lit" d="M402 86C394 54 368 32 336 32C316 32 300 42 290 54L300 80C314 72 330 78 348 98Z" fill="url(#gLit)"/><path class="ember" d="M402 86C394 54 368 32 336 32C316 32 300 42 290 54L300 80C314 72 330 78 348 98Z" fill="url(#gEmber)"/><path class="bounce" d="M402 86C394 54 368 32 336 32C316 32 300 42 290 54L300 80C314 72 330 78 348 98Z" fill="url(#gBounce)"/>
+              <path class="belly" d="M334.0 96.6Q343.0 92.6 346.1 83.3M323.1 88.7Q330.9 82.6 331.6 72.8M314.4 85.7Q319.4 77.2 316.5 67.8M307.9 86.3Q308.9 76.5 302.4 69.2"/>
+              <path class="cracks" d="M380 60L360 52L340 50 M360 52L366 72 M346 70L330 60L316 64 M372 44L356 40"/>
+              <ellipse class="furnace throat" cx="322" cy="84" rx="20" ry="13" fill="url(#gFurnace)"/>
+              <path class="rim" d="M402 86C394 54 368 32 336 32C316 32 300 42 290 54"/>
+              <g class="skull2" transform="translate(300 76) scale(1.24) translate(-300 -76)">
+              <path class="horn" d="M288 48C290 28 302 12 324 2C310 18 300 34 298 54Z"/>
+              <path class="mawbase" d="M302 78L248 100L240 116L256 114C276 108 292 98 308 90Z"/>
+              <path class="maw" d="M302 78L248 100L240 116L256 114C276 108 292 98 308 90Z"/>
+              <path d="M304 80C286 94 266 104 250 112L238 118C232 122 236 126 244 124C266 118 288 106 308 92Z" fill="url(#gBodyDark)" /><path class="rock" d="M304 80C286 94 266 104 250 112L238 118C232 122 236 126 244 124C266 118 288 106 308 92Z" fill="url(#pRock)"/><path d="M304 80C286 94 266 104 250 112L238 118C232 122 236 126 244 124C266 118 288 106 308 92Z" fill="url(#pScales)"/><path class="shade" d="M304 80C286 94 266 104 250 112L238 118C232 122 236 126 244 124C266 118 288 106 308 92Z" fill="url(#gShade)"/><path class="lit" d="M304 80C286 94 266 104 250 112L238 118C232 122 236 126 244 124C266 118 288 106 308 92Z" fill="url(#gLit)"/><path class="ember" d="M304 80C286 94 266 104 250 112L238 118C232 122 236 126 244 124C266 118 288 106 308 92Z" fill="url(#gEmber)"/><path class="bounce" d="M304 80C286 94 266 104 250 112L238 118C232 122 236 126 244 124C266 118 288 106 308 92Z" fill="url(#gBounce)"/>
+              <path d="M298 48C282 44 264 50 254 60L230 86C224 94 228 100 236 100L250 98C268 92 288 84 306 76Z" fill="url(#gBody)" /><path class="rock" d="M298 48C282 44 264 50 254 60L230 86C224 94 228 100 236 100L250 98C268 92 288 84 306 76Z" fill="url(#pRock)"/><path d="M298 48C282 44 264 50 254 60L230 86C224 94 228 100 236 100L250 98C268 92 288 84 306 76Z" fill="url(#pScales)"/><path class="shade" d="M298 48C282 44 264 50 254 60L230 86C224 94 228 100 236 100L250 98C268 92 288 84 306 76Z" fill="url(#gShade)"/><path class="lit" d="M298 48C282 44 264 50 254 60L230 86C224 94 228 100 236 100L250 98C268 92 288 84 306 76Z" fill="url(#gLit)"/><path class="ember" d="M298 48C282 44 264 50 254 60L230 86C224 94 228 100 236 100L250 98C268 92 288 84 306 76Z" fill="url(#gEmber)"/><path class="bounce" d="M298 48C282 44 264 50 254 60L230 86C224 94 228 100 236 100L250 98C268 92 288 84 306 76Z" fill="url(#gBounce)"/>
+              <path class="teeth" d="M240 98L242 107L246 96Z M252 94L254 103L258 92Z M264 89L266 98L270 87Z M276 84L278 92L282 82Z M288 80L290 87L294 78Z M248 120L250 112L254 119Z M262 114L264 106L268 113Z M276 108L278 100L282 106Z M290 101L292 94L296 99Z"/>
+              <path class="brow" d="M300 58L272 64L260 74L276 72L302 66Z"/>
+              <path class="horn" d="M298 52C308 32 328 16 356 8C336 24 322 42 308 62Z"/>
+              <path class="ring" d="M302 46Q308 50 312 44M312 34Q318 38 322 32M324 24Q330 28 334 22M292 40Q298 42 300 36M296 26Q302 28 304 22"/>
+              <path class="spk" d="M306 84L332 88L310 96Z M264 54L258 40L270 52Z M276 50L274 36L284 48Z M240 116L228 130L246 118Z"/>
+              <path class="rim" d="M298 48C282 44 264 50 254 60L230 86"/>
+              <path class="nostril" d="M236 90L246 86L242 94Z"/>
+              <path class="eyeflame" d="M284 64Q300 48 324 46Q306 58 292 72Z"/>
+              <ellipse class="eye fiery" cx="280" cy="67" rx="8" ry="3.4" transform="rotate(-28 280 67)"/>
+              </g>
+            </g>
+            <g class="breath" transform="translate(300 76) scale(1.24) translate(-300 -76)">
+              <path d="M246 106Q170 196 70 290L430 290Q306 190 262 116Z" fill="url(#gBreath2)" filter="url(#fFlame2)"/>
+              <path d="M250 108Q214 190 168 290L338 290Q292 190 258 114Z" fill="url(#gBreathCore)" filter="url(#fFlame2)"/>
+            </g>
+          </g>
+          <rect class="fog" y="236" width="720" height="84" fill="url(#gFog)"/>
+          <path class="fg" d="M0 320V296Q18 280 44 290L66 284L92 300L120 320Z M600 320L620 300L650 296L668 284L700 292L720 286V320Z"/>
+          <path class="fgrim" d="M0 296Q18 280 44 290L66 284L92 300 M620 300L650 296L668 284L700 292L720 286"/>
+          <rect width="720" height="320" fill="url(#gVig)" pointer-events="none"/>
+        </svg>
+        </div>
+        <div class="minion hidden" id="minion" aria-hidden="true">
+          <svg viewBox="0 0 152 176">
+            <ellipse class="rune" cx="76" cy="168" rx="52" ry="8"/>
+            <ellipse class="mglow" cx="76" cy="166" rx="46" ry="10"/>
+            <g class="body"><g class="sp sp-wyvern"><g class="wwF"><path d="M90 68L114 26L140 10L150 50L144 54L148 64L140 68L144 80L136 82L138 94L128 92L122 104L112 96L102 100L94 92Z" fill="url(#gWyvMemF)" /><path class="mshade" d="M90 68L114 26L140 10L150 50L144 54L148 64L140 68L144 80L136 82L138 94L128 92L122 104L112 96L102 100L94 92Z" fill="url(#gShade)"/><path class="mlit" d="M90 68L114 26L140 10L150 50L144 54L148 64L140 68L144 80L136 82L138 94L128 92L122 104L112 96L102 100L94 92Z" fill="url(#gLit)"/><path class="mbone" d="M90 68L114 26L140 10M140 10L150 50M140 10L144 80M140 10L122 104M114 26L102 100"/><path class="mrim" d="M114 26L140 10L150 50"/></g><path d="M80 120C94 136 110 148 128 150C138 150 146 144 150 136L152 146C142 156 126 160 110 156C96 152 84 140 74 128Z" fill="url(#gWyvDark)" /><path class="mrock" d="M80 120C94 136 110 148 128 150C138 150 146 144 150 136L152 146C142 156 126 160 110 156C96 152 84 140 74 128Z" fill="url(#pRockS)"/><path class="mshade" d="M80 120C94 136 110 148 128 150C138 150 146 144 150 136L152 146C142 156 126 160 110 156C96 152 84 140 74 128Z" fill="url(#gShade)"/><path class="mlit" d="M80 120C94 136 110 148 128 150C138 150 146 144 150 136L152 146C142 156 126 160 110 156C96 152 84 140 74 128Z" fill="url(#gLit)"/><path class="mspk" d="M96 140L100 130L104 142Z M110 148L116 138L118 150Z M124 152L130 142L132 152Z"/><path class="mspk" d="M146 136L158 128L152 146Z"/><path d="M88 110C94 120 96 132 92 142L98 154H84L82 140C80 130 80 120 82 112Z" fill="url(#gWyvDark)" /><path class="mrock" d="M88 110C94 120 96 132 92 142L98 154H84L82 140C80 130 80 120 82 112Z" fill="url(#pRockS)"/><path class="mshade" d="M88 110C94 120 96 132 92 142L98 154H84L82 140C80 130 80 120 82 112Z" fill="url(#gShade)"/><path class="mlit" d="M88 110C94 120 96 132 92 142L98 154H84L82 140C80 130 80 120 82 112Z" fill="url(#gLit)"/><path class="mclaw" d="M84 154L82 160L88 155Z M90 154L90 161L94 155Z M96 154L98 160L100 154Z"/><path d="M64 78C62 62 72 54 82 56C94 58 98 70 96 86C94 104 88 118 78 122C68 124 62 110 62 98C62 90 64 84 64 78Z" fill="url(#gWyv)" /><path class="mrock" d="M64 78C62 62 72 54 82 56C94 58 98 70 96 86C94 104 88 118 78 122C68 124 62 110 62 98C62 90 64 84 64 78Z" fill="url(#pRockS)"/><path class="mshade" d="M64 78C62 62 72 54 82 56C94 58 98 70 96 86C94 104 88 118 78 122C68 124 62 110 62 98C62 90 64 84 64 78Z" fill="url(#gShade)"/><path class="mlit" d="M64 78C62 62 72 54 82 56C94 58 98 70 96 86C94 104 88 118 78 122C68 124 62 110 62 98C62 90 64 84 64 78Z" fill="url(#gLit)"/><path d="M64 78C62 62 72 54 82 56C94 58 98 70 96 86C94 104 88 118 78 122C68 124 62 110 62 98C62 90 64 84 64 78Z" fill="url(#pScaleS)"/><path class="mbelly" d="M68 80Q78 84 90 80M66 92Q78 96 92 92M66 104Q78 108 90 104M70 116Q78 118 86 116"/><path class="mrim" d="M82 56C94 58 98 70 96 86C94 104 88 118 78 122"/><path class="mspk" d="M84 54L90 44L92 56Z M94 62L102 54L100 66Z M98 74L108 70L102 80Z"/><path d="M68 112C62 122 60 134 64 144L58 156H72L76 142C80 132 80 122 78 114Z" fill="url(#gWyv)" /><path class="mrock" d="M68 112C62 122 60 134 64 144L58 156H72L76 142C80 132 80 122 78 114Z" fill="url(#pRockS)"/><path class="mshade" d="M68 112C62 122 60 134 64 144L58 156H72L76 142C80 132 80 122 78 114Z" fill="url(#gShade)"/><path class="mlit" d="M68 112C62 122 60 134 64 144L58 156H72L76 142C80 132 80 122 78 114Z" fill="url(#gLit)"/><path class="mclaw" d="M58 156L54 162L62 157Z M64 156L62 163L68 157Z M70 156L72 162L74 156Z"/><g class="wwN"><path d="M66 72L40 30L14 14L2 52L8 56L4 66L12 70L10 82L16 84L16 96L26 94L34 106L44 98L54 104L62 96Z" fill="url(#gWyvMem)" /><path class="mshade" d="M66 72L40 30L14 14L2 52L8 56L4 66L12 70L10 82L16 84L16 96L26 94L34 106L44 98L54 104L62 96Z" fill="url(#gShade)"/><path class="mlit" d="M66 72L40 30L14 14L2 52L8 56L4 66L12 70L10 82L16 84L16 96L26 94L34 106L44 98L54 104L62 96Z" fill="url(#gLit)"/><path class="mbone" d="M66 72L40 30L14 14M14 14L2 52M14 14L10 82M14 14L34 106M40 30L54 104"/><path class="mclaw" d="M14 14L6 6L16 10Z"/></g><path d="M78 60C72 46 62 38 52 38L46 50C56 50 62 58 66 68Z" fill="url(#gWyv)" /><path class="mrock" d="M78 60C72 46 62 38 52 38L46 50C56 50 62 58 66 68Z" fill="url(#pRockS)"/><path class="mshade" d="M78 60C72 46 62 38 52 38L46 50C56 50 62 58 66 68Z" fill="url(#gShade)"/><path class="mlit" d="M78 60C72 46 62 38 52 38L46 50C56 50 62 58 66 68Z" fill="url(#gLit)"/><path class="mspk" d="M72 46L78 36L80 48Z M64 40L68 30L72 42Z"/><path class="mrim" d="M78 60C72 46 62 38 52 38"/><path class="mmaw" d="M58 47L28 60L24 66L32 64C42 60 52 54 60 50Z"/><path d="M58 48C48 54 38 58 28 62L22 66C20 68 22 70 26 69C38 66 50 60 62 52Z" fill="url(#gWyvDark)" /><path class="mrock" d="M58 48C48 54 38 58 28 62L22 66C20 68 22 70 26 69C38 66 50 60 62 52Z" fill="url(#pRockS)"/><path class="mshade" d="M58 48C48 54 38 58 28 62L22 66C20 68 22 70 26 69C38 66 50 60 62 52Z" fill="url(#gShade)"/><path class="mlit" d="M58 48C48 54 38 58 28 62L22 66C20 68 22 70 26 69C38 66 50 60 62 52Z" fill="url(#gLit)"/><path d="M56 34C48 30 36 32 30 38L16 52C14 56 16 58 20 58L30 56C40 54 50 50 60 46Z" fill="url(#gWyv)" /><path class="mrock" d="M56 34C48 30 36 32 30 38L16 52C14 56 16 58 20 58L30 56C40 54 50 50 60 46Z" fill="url(#pRockS)"/><path class="mshade" d="M56 34C48 30 36 32 30 38L16 52C14 56 16 58 20 58L30 56C40 54 50 50 60 46Z" fill="url(#gShade)"/><path class="mlit" d="M56 34C48 30 36 32 30 38L16 52C14 56 16 58 20 58L30 56C40 54 50 50 60 46Z" fill="url(#gLit)"/><path class="mteeth" d="M24 58L26 63L28 57Z M32 56L34 61L36 55Z M40 53L42 58L44 52Z M30 64L32 60L34 64Z M38 61L40 57L42 61Z"/><path class="mhorn hornN" d="M54 36C58 22 66 14 80 10C70 18 64 28 60 40Z"/><path class="mhorn hornB" d="M54 36C56 30 58 26 62 22L64 28C62 32 60 36 60 40Z"/><path class="mhorn" d="M46 34C46 24 50 16 58 10C52 20 50 28 50 36Z"/><path class="mrim" d="M56 34C48 30 36 32 30 38"/><path class="mbrow" d="M52 38L38 42L34 46L42 45L54 42Z"/><ellipse class="meye" cx="40" cy="44" rx="3.4" ry="1.4" transform="rotate(-20 40 44)"/><g class="wnd"><path d="M20 60L30 64L24 72L16 68Z M120 40L128 46L122 54Z" fill="#0b0809" opacity=".9"/><path class="mcut" d="M66 84L90 100M70 96L86 108"/><path class="mcrack" d="M92 70L86 80L92 88"/></g><g class="mveins"><path d="M74 62L78 76L72 90L80 104M78 76L90 80M72 90L64 96M60 44L50 46"/></g></g><g class="sp sp-minotaur"><path d="M104 60C116 68 120 86 116 102L102 104C102 90 100 78 94 66Z" fill="url(#gHideDark)" /><path class="mrock" d="M104 60C116 68 120 86 116 102L102 104C102 90 100 78 94 66Z" fill="url(#pRockS)"/><path class="mshade" d="M104 60C116 68 120 86 116 102L102 104C102 90 100 78 94 66Z" fill="url(#gShade)"/><path class="mlit" d="M104 60C116 68 120 86 116 102L102 104C102 90 100 78 94 66Z" fill="url(#gLit)"/><path d="M116 98C118 110 114 120 108 126L98 120C102 112 104 104 102 98Z" fill="url(#gHideDark)" /><path class="mrock" d="M116 98C118 110 114 120 108 126L98 120C102 112 104 104 102 98Z" fill="url(#pRockS)"/><path class="mshade" d="M116 98C118 110 114 120 108 126L98 120C102 112 104 104 102 98Z" fill="url(#gShade)"/><path class="mlit" d="M116 98C118 110 114 120 108 126L98 120C102 112 104 104 102 98Z" fill="url(#gLit)"/><ellipse cx="104" cy="126" rx="7" ry="6" fill="url(#gHideDark)"/><path d="M84 118C92 132 94 146 90 156L98 166H76L78 156C74 144 72 130 72 118Z" fill="url(#gHideDark)" /><path class="mrock" d="M84 118C92 132 94 146 90 156L98 166H76L78 156C74 144 72 130 72 118Z" fill="url(#pRockS)"/><path class="mshade" d="M84 118C92 132 94 146 90 156L98 166H76L78 156C74 144 72 130 72 118Z" fill="url(#gShade)"/><path class="mlit" d="M84 118C92 132 94 146 90 156L98 166H76L78 156C74 144 72 130 72 118Z" fill="url(#gLit)"/><path d="M76 164H98V170H76Z" fill="#0e0a08"/><path d="M38 64C48 52 94 52 106 64C110 82 102 102 94 114H50C42 102 34 82 38 64Z" fill="url(#gHide)" /><path class="mrock" d="M38 64C48 52 94 52 106 64C110 82 102 102 94 114H50C42 102 34 82 38 64Z" fill="url(#pRockS)"/><path class="mshade" d="M38 64C48 52 94 52 106 64C110 82 102 102 94 114H50C42 102 34 82 38 64Z" fill="url(#gShade)"/><path class="mlit" d="M38 64C48 52 94 52 106 64C110 82 102 102 94 114H50C42 102 34 82 38 64Z" fill="url(#gLit)"/><path class="mmus" d="M50 70C58 78 68 80 74 76C80 80 90 78 98 70M60 86C66 90 72 90 74 88C76 90 82 90 88 86M62 98H86M74 76V108"/><path class="mrim" d="M74 54C90 54 100 58 106 64C110 82 102 102 94 114"/><path d="M48 110H96L92 140L84 132L76 142L68 132L58 142L52 132Z" fill="url(#gLeather)" /><path class="mrock" d="M48 110H96L92 140L84 132L76 142L68 132L58 142L52 132Z" fill="url(#pRockS)"/><path class="mshade" d="M48 110H96L92 140L84 132L76 142L68 132L58 142L52 132Z" fill="url(#gShade)"/><path class="mlit" d="M48 110H96L92 140L84 132L76 142L68 132L58 142L52 132Z" fill="url(#gLit)"/><path d="M48 108H96V116H48Z" fill="#1e1612"/><rect x="68" y="106" width="12" height="12" rx="2" fill="url(#gBronze)"/><path d="M54 118C46 132 46 146 52 156L44 166H66L64 156C68 144 70 130 70 118Z" fill="url(#gHide)" /><path class="mrock" d="M54 118C46 132 46 146 52 156L44 166H66L64 156C68 144 70 130 70 118Z" fill="url(#pRockS)"/><path class="mshade" d="M54 118C46 132 46 146 52 156L44 166H66L64 156C68 144 70 130 70 118Z" fill="url(#gShade)"/><path class="mlit" d="M54 118C46 132 46 146 52 156L44 166H66L64 156C68 144 70 130 70 118Z" fill="url(#gLit)"/><path d="M44 164H66V170H44Z" fill="#0e0a08"/><g class="axe"><path d="M22 30L26 30L24 166L20 166Z" fill="url(#gWood)" /><path class="mshade" d="M22 30L26 30L24 166L20 166Z" fill="url(#gShade)"/><path class="mlit" d="M22 30L26 30L24 166L20 166Z" fill="url(#gLit)"/><path d="M24 20C8 18 -2 32 0 52C8 44 16 42 24 46Z" fill="url(#gBlade)" /><path class="mrock" d="M24 20C8 18 -2 32 0 52C8 44 16 42 24 46Z" fill="url(#pRockS)"/><path class="mshade" d="M24 20C8 18 -2 32 0 52C8 44 16 42 24 46Z" fill="url(#gShade)"/><path class="mlit" d="M24 20C8 18 -2 32 0 52C8 44 16 42 24 46Z" fill="url(#gLit)"/><path d="M26 20C38 18 46 28 46 42C40 38 32 38 26 44Z" fill="url(#gBlade)" /><path class="mrock" d="M26 20C38 18 46 28 46 42C40 38 32 38 26 44Z" fill="url(#pRockS)"/><path class="mshade" d="M26 20C38 18 46 28 46 42C40 38 32 38 26 44Z" fill="url(#gShade)"/><path class="mlit" d="M26 20C38 18 46 28 46 42C40 38 32 38 26 44Z" fill="url(#gLit)"/><path class="medge" d="M24 20C8 18 -2 32 0 52M26 20C38 18 46 28 46 42"/><path d="M20 44H28V50H20Z" fill="#2a1e16"/></g><path d="M40 60C28 66 22 84 24 100L40 102C40 88 44 76 50 66Z" fill="url(#gHide)" /><path class="mrock" d="M40 60C28 66 22 84 24 100L40 102C40 88 44 76 50 66Z" fill="url(#pRockS)"/><path class="mshade" d="M40 60C28 66 22 84 24 100L40 102C40 88 44 76 50 66Z" fill="url(#gShade)"/><path class="mlit" d="M40 60C28 66 22 84 24 100L40 102C40 88 44 76 50 66Z" fill="url(#gLit)"/><path d="M24 96C22 108 24 118 30 124L42 118C38 110 38 102 40 96Z" fill="url(#gHide)" /><path class="mrock" d="M24 96C22 108 24 118 30 124L42 118C38 110 38 102 40 96Z" fill="url(#pRockS)"/><path class="mshade" d="M24 96C22 108 24 118 30 124L42 118C38 110 38 102 40 96Z" fill="url(#gShade)"/><path class="mlit" d="M24 96C22 108 24 118 30 124L42 118C38 110 38 102 40 96Z" fill="url(#gLit)"/><ellipse cx="28" cy="122" rx="8" ry="7" fill="url(#gHide)"/><path class="mmus" d="M34 70C30 80 30 90 32 98"/><path d="M56 46C58 64 90 64 94 46C92 60 84 70 74 70C64 70 56 60 56 46Z" fill="url(#gHideDark)" /><path class="mrock" d="M56 46C58 64 90 64 94 46C92 60 84 70 74 70C64 70 56 60 56 46Z" fill="url(#pRockS)"/><path class="mshade" d="M56 46C58 64 90 64 94 46C92 60 84 70 74 70C64 70 56 60 56 46Z" fill="url(#gShade)"/><path class="mlit" d="M56 46C58 64 90 64 94 46C92 60 84 70 74 70C64 70 56 60 56 46Z" fill="url(#gLit)"/><path d="M86 28C100 28 114 22 120 6C108 16 96 20 84 22Z" fill="url(#gHorn)" class="hornF"/><path class="mshade" d="M86 28C100 28 114 22 120 6C108 16 96 20 84 22Z" fill="url(#gShade)"/><path class="mlit" d="M86 28C100 28 114 22 120 6C108 16 96 20 84 22Z" fill="url(#gLit)"/><path class="hornFB" d="M86 28C94 28 100 26 104 22L102 16C96 20 90 22 84 22Z" fill="url(#gHorn)"/><path d="M62 28C48 28 34 22 28 6C40 16 52 20 64 22Z" fill="url(#gHorn)" /><path class="mshade" d="M62 28C48 28 34 22 28 6C40 16 52 20 64 22Z" fill="url(#gShade)"/><path class="mlit" d="M62 28C48 28 34 22 28 6C40 16 52 20 64 22Z" fill="url(#gLit)"/><path class="mring" d="M40 16Q44 20 48 18M34 10Q38 14 42 12M108 16Q104 20 100 18"/><path d="M60 34C60 22 66 16 74 16C84 16 90 22 90 34L88 50C86 58 80 62 74 62C68 62 62 58 60 50Z" fill="url(#gHide)" /><path class="mrock" d="M60 34C60 22 66 16 74 16C84 16 90 22 90 34L88 50C86 58 80 62 74 62C68 62 62 58 60 50Z" fill="url(#pRockS)"/><path class="mshade" d="M60 34C60 22 66 16 74 16C84 16 90 22 90 34L88 50C86 58 80 62 74 62C68 62 62 58 60 50Z" fill="url(#gShade)"/><path class="mlit" d="M60 34C60 22 66 16 74 16C84 16 90 22 90 34L88 50C86 58 80 62 74 62C68 62 62 58 60 50Z" fill="url(#gLit)"/><ellipse cx="74" cy="52" rx="11" ry="8" fill="#4a3224" opacity=".9"/><ellipse cx="74" cy="50" rx="9" ry="4" fill="#7a5a44" opacity=".35"/><path d="M68 54L71 52L71 56Z M80 54L77 52L77 56Z" fill="#0a0604"/><path d="M70 58Q74 66 78 58" fill="none" stroke="url(#gBronze)" stroke-width="2"/><path class="mbrow" d="M62 36L72 40L74 36L76 40L86 36L86 32L74 34L62 32Z"/><path class="mrim" d="M74 16C84 16 90 22 90 34"/><ellipse class="meye" cx="67" cy="40" rx="2.6" ry="1.3"/><ellipse class="meye" cx="81" cy="40" rx="2.6" ry="1.3"/><g class="wnd"><path class="mcut" d="M56 72L70 84M62 70L76 82M84 74L94 84"/><path d="M22 104L40 100L42 108L24 112Z" fill="#cbb894"/><path d="M26 104L28 110M32 103L34 109M38 102L39 108" stroke="#8a6a44" stroke-width="1"/><path d="M0 40L8 44L2 48Z M40 30L46 34L42 38Z" fill="#0b0809"/><path d="M106 16L104 22" stroke="#d8c8a8" stroke-width="2"/></g><g class="mveins"><path d="M74 78V104M74 90L62 96M74 90L86 98M52 72L46 86M96 72L102 86M66 46L60 50M82 46L88 50"/></g></g><g class="sp sp-sentinel"><path d="M44 54C38 92 36 130 40 160L50 156L58 164L68 156L78 166L88 156L98 164L108 156L114 162C118 128 116 92 108 54Z" fill="url(#gCrimson)" /><path class="mshade" d="M44 54C38 92 36 130 40 160L50 156L58 164L68 156L78 166L88 156L98 164L108 156L114 162C118 128 116 92 108 54Z" fill="url(#gShade)"/><path class="mlit" d="M44 54C38 92 36 130 40 160L50 156L58 164L68 156L78 166L88 156L98 164L108 156L114 162C118 128 116 92 108 54Z" fill="url(#gLit)"/><path class="mfold" d="M60 70C58 100 56 130 58 158M96 70C98 100 100 130 98 158"/><path d="M120 18L124 18L122 170L118 170Z" fill="url(#gWood)" /><path class="mshade" d="M120 18L124 18L122 170L118 170Z" fill="url(#gShade)"/><path class="mlit" d="M120 18L124 18L122 170L118 170Z" fill="url(#gLit)"/><path d="M122 0C128 8 128 16 122 24C116 16 116 8 122 0Z" fill="url(#gSteel)" /><path class="mshade" d="M122 0C128 8 128 16 122 24C116 16 116 8 122 0Z" fill="url(#gShade)"/><path class="mlit" d="M122 0C128 8 128 16 122 24C116 16 116 8 122 0Z" fill="url(#gLit)"/><path class="medge" d="M122 0C128 8 128 16 122 24"/><path d="M80 118L82 158H98L94 118Z" fill="url(#gSteelDark)" /><path class="mshade" d="M80 118L82 158H98L94 118Z" fill="url(#gShade)"/><path class="mlit" d="M80 118L82 158H98L94 118Z" fill="url(#gLit)"/><path d="M80 156H100L102 164H78Z" fill="#14171b"/><path d="M104 64C112 72 116 86 114 98L104 100C104 88 102 78 98 70Z" fill="url(#gSteelDark)" /><path class="mshade" d="M104 64C112 72 116 86 114 98L104 100C104 88 102 78 98 70Z" fill="url(#gShade)"/><path class="mlit" d="M104 64C112 72 116 86 114 98L104 100C104 88 102 78 98 70Z" fill="url(#gLit)"/><path d="M106 96C112 96 122 94 124 100L122 108C116 110 108 108 104 104Z" fill="url(#gSteelDark)"/><path d="M48 56C58 48 94 48 104 56L100 98C92 106 60 106 52 98Z" fill="url(#gSteel)" /><path class="mshade" d="M48 56C58 48 94 48 104 56L100 98C92 106 60 106 52 98Z" fill="url(#gShade)"/><path class="mlit" d="M48 56C58 48 94 48 104 56L100 98C92 106 60 106 52 98Z" fill="url(#gLit)"/><path class="mridge" d="M76 52V102"/><path class="mmus" d="M54 74C64 80 88 80 98 74M56 88C66 94 86 94 96 88"/><path class="mrim" d="M76 50C90 50 100 52 104 56L100 98"/><path class="mspec" d="M86 56C94 62 96 74 94 88M62 58C58 66 58 74 60 82"/><path d="M58 76H94L92 148L84 142L76 150L68 142L60 148Z" fill="url(#gCrimson)" /><path class="mshade" d="M58 76H94L92 148L84 142L76 150L68 142L60 148Z" fill="url(#gShade)"/><path class="mlit" d="M58 76H94L92 148L84 142L76 150L68 142L60 148Z" fill="url(#gLit)"/><path d="M60 78H92M76 80V146" stroke="url(#gBronze)" stroke-width="1.6" fill="none" opacity=".8"/><circle cx="76" cy="98" r="6" fill="none" stroke="url(#gBronze)" stroke-width="1.6"/><path d="M56 118L52 158H68L70 118Z" fill="url(#gSteel)" /><path class="mshade" d="M56 118L52 158H68L70 118Z" fill="url(#gShade)"/><path class="mlit" d="M56 118L52 158H68L70 118Z" fill="url(#gLit)"/><path d="M50 156H70L72 164H46Z" fill="#14171b"/><path class="mridge" d="M60 120V156"/><path class="mspec" d="M64 122L62 154"/><path d="M92 54C98 46 112 48 116 58C114 64 106 70 94 68Z" fill="url(#gSteelDark)" class="paulF"/><path class="mshade" d="M92 54C98 46 112 48 116 58C114 64 106 70 94 68Z" fill="url(#gShade)"/><path class="mlit" d="M92 54C98 46 112 48 116 58C114 64 106 70 94 68Z" fill="url(#gLit)"/><path d="M36 58C40 48 54 46 60 54L58 68C50 70 42 68 36 64Z" fill="url(#gSteel)" /><path class="mshade" d="M36 58C40 48 54 46 60 54L58 68C50 70 42 68 36 64Z" fill="url(#gShade)"/><path class="mlit" d="M36 58C40 48 54 46 60 54L58 68C50 70 42 68 36 64Z" fill="url(#gLit)"/><path class="mridge" d="M38 60C44 56 52 56 58 60M38 64C44 60 52 60 58 64"/><path class="mspec" d="M42 54C46 50 52 50 56 52"/><path d="M62 22C62 10 70 4 77 4C84 4 92 10 92 22V40C92 46 85 50 77 50C69 50 62 46 62 40Z" fill="url(#gSteel)" /><path class="mshade" d="M62 22C62 10 70 4 77 4C84 4 92 10 92 22V40C92 46 85 50 77 50C69 50 62 46 62 40Z" fill="url(#gShade)"/><path class="mlit" d="M62 22C62 10 70 4 77 4C84 4 92 10 92 22V40C92 46 85 50 77 50C69 50 62 46 62 40Z" fill="url(#gLit)"/><path class="mridge" d="M77 4V50"/><path d="M62 24H92V30H62Z" fill="#0a0b0d"/><rect class="mvisor" x="64" y="25" width="26" height="3" rx="1.5"/><path d="M66 36H72M66 40H72M82 36H88M82 40H88" stroke="#0a0b0d" stroke-width="1.4"/><path class="mrim" d="M77 4C84 4 92 10 92 22V40"/><path class="mspec" d="M84 10C88 14 89 20 89 26M68 34C68 40 70 44 74 46"/><path d="M77 4C86 -4 102 -2 112 10C104 6 94 6 86 10C94 12 100 18 104 26C94 18 84 14 78 12Z" fill="url(#gCrimson)"/><path d="M12 58H52V118C52 134 42 146 32 152C22 146 12 134 12 118Z" fill="url(#gSteelDark)" /><path class="mshade" d="M12 58H52V118C52 134 42 146 32 152C22 146 12 134 12 118Z" fill="url(#gShade)"/><path class="mlit" d="M12 58H52V118C52 134 42 146 32 152C22 146 12 134 12 118Z" fill="url(#gLit)"/><path d="M16 62H48V117C48 131 40 141 32 146C24 141 16 131 16 117Z" fill="none" stroke="url(#gBronze)" stroke-width="2"/><circle cx="32" cy="94" r="10" fill="none" stroke="url(#gBronze)" stroke-width="2"/><path d="M32 78V110M16 94H48M21 83L43 105M43 83L21 105" stroke="url(#gBronze)" stroke-width="1.4" opacity=".8"/><path class="mrim" d="M52 58V118C52 134 42 146 32 152"/><g class="wnd"><path class="mcrack" d="M30 60L26 80L34 92L28 112L34 130"/><path d="M84 8L90 14L84 18Z" fill="#0a0b0d"/><path class="mcrack" d="M90 60L84 72L90 82"/><path d="M60 148L66 140L72 150Z M88 150L94 140L98 152Z" fill="#0b0809"/></g><g class="mveins"><path d="M66 60L72 72L66 86M86 60L80 72L86 86M32 70V118M24 94H40M60 124V150M88 124V150"/></g></g></g>
+            <g class="ov-wound"><g class="scars"></g></g>
+            <g class="ov-emp">
+              <circle class="spark" cx="16" cy="40" r="2.4" fill="#ffd27a"/><circle class="spark" cx="140" cy="110" r="2" fill="#ffd27a"/><circle class="spark" cx="10" cy="120" r="1.6" fill="#ff8a2a"/><circle class="spark" cx="146" cy="56" r="1.6" fill="#ff8a2a"/>
+            </g>
+          </svg>
+          <div class="mname" id="mname"></div>
+        </div>
+        <div class="floaters" id="floaters"></div>
+      </div>
+      <div class="bossname"><span>Ashveil, Warden of Definitions</span><span class="phase" id="phaseLbl"></span></div>
+      <div class="hpbar"><div class="hplag" id="hplag"></div><div class="hpfill" id="hp"></div><div class="hptick"></div></div>
+    </div>
+    <div class="timerrow" id="timerrow">
+      <div class="tlabel"><span id="tlabel">Ashveil draws breath&hellip;</span><span id="tsec"></span></div>
+      <div class="tbar"><div class="tfill" id="tfill"></div></div>
+    </div>
+    </div>
+    <div class="pu">
+      <button class="pubtn" id="hintBtn" type="button">&#128161; Hint &times;0</button>
+      <button class="pubtn" id="aegisBtn" type="button" disabled>&#128737; Aegis &times;0</button>
+    </div>
+    <div class="panel" id="card">
+      <div class="qtag"><span id="qtag"></span><span class="kind" id="qkind"></span></div>
+      <div class="qsub hidden" id="qsub"></div>
+      <div class="prompt" id="prompt"></div>
+      <blockquote class="quote hidden" id="quote"></blockquote>
+      <div id="body"></div>
+      <div class="fb hidden" id="fb" aria-live="polite">
+        <div class="head" id="fbHead"></div><div id="fbBody"></div><div class="ref" id="fbRef"></div>
+        <button class="btn" id="nextBtn" type="button">Next</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- END -->
+<section id="end" class="hidden">
+  <div class="panel">
+    <h2 id="endH" style="text-align:center"></h2>
+    <div class="rank" id="rank"></div>
+    <div id="rankName" style="text-align:center;margin-bottom:10px"></div>
+    <div class="stats">
+      <div class="stat"><b id="sXp">0</b><span class="small">XP</span></div>
+      <div class="stat"><b id="sAcc">0%</b><span class="small">Accuracy</span></div>
+      <div class="stat"><b id="sCombo">0</b><span class="small">Streak</span></div>
+      <div class="stat"><b id="sCrit">0</b><span class="small">Crits</span></div>
+    </div>
+    <div class="loot hidden" id="loot">&#128214; Loot: the Warden's Tome &mdash; Day 1 mastered</div>
+    <div class="ghostnote" id="ghostInfo"></div>
+    <h2 class="rosterH">Review scroll</h2>
+    <div class="scroll" id="scroll"></div>
+    <div class="row"><button class="btn" id="againBtn" type="button">Fight again</button><a class="btn ghostlink" href="index.html">Back to lessons</a></div>
+  </div>
+</section>
+</div>
+<div class="vig red" id="vigRed"></div><div class="vig gold" id="vigGold"></div>
+<div class="banner" id="banner"><span id="bannerTxt"></span></div>
+
+<script>
+(function(){
+"use strict";
+function $(id){return document.getElementById(id);}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+var RM=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+var TS=location.hash==="#fast"?0.08:1; /* test hook: shorter timers */
+function show(id){["intro","game","end"].forEach(function(s){$(s).classList.toggle("hidden",s!==id);});window.scrollTo(0,0);}
+
+/* ---------------- content ---------------- */
+var LESSONS=["The journey from here to there","Who is who in a change","The roles on the change team","Sizing up the change","The payoff chain","Change vs project, and how big?"];
+
+var TERMS=[
+ {t:"Adoption",l:4,d:"Choosing to accept and demonstrate a new way of thinking or behaving",c:["Engagement","Readiness","Sustainability"],r:"3.1"},
+ {t:"Benefit",l:4,d:"The quantitative and qualitative, measurable and non-measurable outcomes resulting from a change",c:["Outcome","Change Impact"],r:"3.2"},
+ {t:"Change",l:0,d:"The transition from a current state to a future state",c:["Change Management","Vision"],r:"3.3"},
+ {t:"Change Impact",l:3,d:"How people, process, technology, data, and the workplace are affected during the transition from the current state to the future state",c:["Change Risk","Change Saturation"],r:"3.4"},
+ {t:"Change Management",l:0,d:"The practice of applying a structured approach to the transition of an organization from a current state to a future state to achieve expected benefits",c:["Change","Governance"],r:"3.5"},
+ {t:"Change Risk",l:3,d:"An event or condition that, if it occurs, may have an effect on the change benefits",c:["Change Impact","Resistance"],r:"3.6"},
+ {t:"Change Saturation",l:3,d:"The condition in which the amount of change occurring in an organization is more than can be effectively handled by those affected by the change",c:["Readiness","Change Impact"],r:"3.7"},
+ {t:"Competency",l:3,d:"The organizational or individual collection of knowledge, skills, and abilities",c:["Readiness","Engagement"],r:"3.8"},
+ {t:"Engagement",l:1,d:"Stakeholder involvement and influence in the change process",c:["Adoption","Stakeholder"],r:"3.9"},
+ {t:"Governance",l:1,d:"The decision-making processes, applied by authorized individuals or teams, for approving/rejecting, monitoring, and adjusting activities of a change management plan",c:["Sponsor","Change Management"],r:"3.10"},
+ {t:"Outcome",l:4,d:"A specific, measurable result or effect of an action or situation",c:["Benefit","Adoption"],r:"3.11"},
+ {t:"Readiness",l:3,d:"The preparedness of an organization or its parts to accept, effectively handle, and integrate impending change",c:["Change Saturation","Competency"],r:"3.12"},
+ {t:"Resistance",l:1,d:"A stakeholder's opposition to a change",c:["Change Risk","Engagement"],r:"3.13"},
+ {t:"Sponsor",l:1,d:"The individual or group in the organization that is accountable for the realization of the benefits of a change",c:["Stakeholder","Governance"],r:"3.14"},
+ {t:"Stakeholder",l:1,d:"An individual affected by a change",c:["Sponsor","Engagement"],r:"3.15"},
+ {t:"Sustainability",l:4,d:"The ability to maintain the future state",c:["Adoption","Vision"],r:"3.16"},
+ {t:"Vision",l:0,d:"The description of the future state",c:["Change","Sustainability"],r:"3.17"}
+];
+
+/* word-completion questions (4 options each) */
+var SPELLS=[
+ {ph:1,l:0,b:"The future state is the condition at the time when the",a:"have been realized.",ans:"benefits",ch:["benefits","training","requirements","risks"],r:"3.3",e:"Future state: the condition at the time when the benefits have been realized."},
+ {ph:1,l:1,b:"Resistance is a stakeholder's",a:"to a change.",ans:"opposition",ch:["opposition","interest","approval","delay"],r:"3.13",e:"Resistance: a stakeholder's opposition to a change."},
+ {ph:2,l:2,b:"The Change Management",a:"is accountable and responsible for the change strategy.",ans:"Lead",ch:["Lead","Practitioner","Agent","Team"],r:"4.6",e:"The Change Management Lead is accountable and responsible for the change strategy."},
+ {ph:1,l:3,b:"Change risk is an event or condition that, if it occurs, may have an effect on the change",a:".",ans:"benefits",ch:["benefits","budget","schedule","vendors"],r:"3.6",e:"Change risk: an event or condition that may have an effect on the change benefits."},
+ {ph:1,l:4,b:"Sustainability is the ability to",a:"the future state.",ans:"maintain",ch:["maintain","create","describe","fund"],r:"3.16",e:"Sustainability: the ability to maintain the future state."},
+ {ph:2,l:5,b:"Change management ensures that the delivered change is implemented and",a:"to enable the realization of the expected benefits.",ans:"adopted",ch:["adopted","designed","budgeted","tested"],r:"4.4",e:"Project management delivers the planned change; change management ensures it is implemented and adopted."},
+ {ph:1,l:0,b:"The vision is the",a:"of the future state.",ans:"description",ch:["description","measure","cost","owner"],r:"3.17",e:"Vision: the description of the future state."}
+];
+
+/* scenario and concept questions. o[0] is the correct answer. */
+var SCEN=[
+ /* phase 1: applying the terms */
+ {id:"s_sat",ph:1,l:3,r:"3.7",s:"Three other initiatives are landing on the finance team in the same quarter, and team members say they cannot absorb any more change. Which term from the Standard best describes this condition?",o:["Change saturation","Resistance","Change impact","Competency"],w:"Change saturation is the condition in which the amount of change is more than can be effectively handled by those affected. Resistance is opposition to a change; these staff are overloaded, not opposed."},
+ {id:"s_ready",ph:1,l:3,r:"3.12",s:"Two weeks before launch, a practitioner finds that many staff do not know why the change is happening and have not been trained. Which term best describes the organization's current state?",o:["Low readiness","Change saturation","Effective governance","Benefit realization"],w:"Readiness is the preparedness to accept, handle and integrate impending change. Staff who do not know why and are untrained are not prepared. Saturation would mean too much change at once."},
+ {id:"s_engage",ph:1,l:1,r:"3.9",s:"Claims clerks join user testing, and their feedback changes the design of the new app. Which term best describes their part in the change?",o:["Engagement","Adoption","Governance","Sustainability"],w:"Engagement is stakeholder involvement and influence in the change process. Adoption would be using the new app in daily work."},
+ {id:"s_adopt",ph:1,l:4,r:"3.1",s:"After launch, every claims clerk files expenses in the new app and the old spreadsheet is no longer used. Which term best describes this behavior?",o:["Adoption","Engagement","Change risk","Vision"],w:"Adoption is choosing to accept and demonstrate a new way of behaving, here by using the new app."},
+ {id:"s_gov",ph:1,l:1,r:"3.10",s:"A steering group meets to approve a change to the rollout plan and to monitor whether the plan is working. Which term best describes this activity?",o:["Governance","Engagement","Resistance management","Change impact"],w:"Governance is the decision-making processes applied by authorized individuals or teams to approve, reject, monitor and adjust activities of a change management plan."},
+ {id:"s_risk",ph:1,l:3,r:"3.6",s:"A practitioner writes: “If the regional trainers are reassigned mid-rollout, the expected benefits may be delayed.” Which term describes this statement?",o:["Change risk","Change impact","Resistance","Competency"],w:"Change risk is an event or condition that, if it occurs, may have an effect on the change benefits. Change impact describes how people, process, technology, data and the workplace are affected."},
+ {id:"s_impact",ph:1,l:3,r:"3.4",s:"A practitioner documents that the claims team's process steps, systems and workspace will all be different after go-live. Which term best describes what she has documented?",o:["Change impact","Change risk","Change saturation","Vision"],w:"Change impact is how people, process, technology, data and the workplace are affected during the transition. A risk would be an event that may affect the benefits."},
+ {id:"s_resist",ph:1,l:1,r:"3.13",s:"A group of senior underwriters formally objects to the new approval process and refuses to attend training. Which term best describes their position?",o:["Resistance","Change saturation","Change impact","Governance"],w:"Resistance is a stakeholder's opposition to a change."},
+ {id:"s_sustain",ph:1,l:4,r:"3.16",s:"The sponsor asks whether the organization will be able to keep working the new way once the project team has left. Which term is the sponsor asking about?",o:["Sustainability","Adoption","Readiness","Governance"],w:"Sustainability is the ability to maintain the future state."},
+ /* phase 2: roles and concepts */
+ {id:"s_sponsor",ph:2,l:2,r:"3.14, 4.6",s:"The promised cost savings have not appeared. The steering group asks who is accountable for the realization of the benefits. According to the Standard, who is it?",o:["The sponsor","The Change Management Lead","A change agent","The Change Management Practitioner"],w:"The sponsor is accountable for the realization of the benefits and holds ultimate decision-making and funding authority. The Lead is accountable for the change strategy."},
+ {id:"s_lead",ph:2,l:2,r:"4.6",s:"A new Change Management Practitioner asks who is accountable and responsible for the change strategy on the project. Whom should she name?",o:["The Change Management Lead","The Change Management Practitioner","The change agent","The change leader"],w:"The Lead is accountable and responsible for the change strategy. The Practitioner coordinates, applies and tracks tools or activities and is not responsible or accountable for the strategy."},
+ {id:"s_agent",ph:2,l:2,r:"4.6",s:"A respected senior analyst, trusted by her colleagues, models the new behaviors in her area and gives the change team feedback on what is working. Which role is she playing?",o:["Change agent","Change leader","Sponsor","Change Management Practitioner"],w:"Change agents are trusted functional or social leaders, middle managers or subject matter experts who model required behaviors, provide feedback and engage others."},
+ {id:"s_leader",ph:2,l:2,r:"4.6",s:"A department head visibly promotes the change, prepares her team for it and supports its integration into regular operations. She holds no funding authority. Which role best describes her?",o:["Change leader","Sponsor","Change agent","Change Management Lead"],w:"Change leaders visibly and actively promote the change, ready their teams and support integration into regular operations. The sponsor holds ultimate decision-making and funding authority."},
+ {id:"s_pmcm",ph:2,l:5,r:"4.4",s:"A project manager says the change is complete once the system is delivered on time and on budget. Which statement best reflects the Standard?",o:["Project management delivers the planned change; change management ensures it is implemented and adopted to enable the expected benefits","Project management and change management are the same discipline under different names","Change management delivers the planned change; project management drives adoption","Change management ends when the project reaches go-live"],w:"Project management delivers the planned change; change management ensures the delivered change is implemented and adopted so the expected benefits can be realized."},
+ {id:"s_after",ph:2,l:5,r:"4.4",s:"The project closes at go-live. According to the Standard, which statement about change management activities is most accurate?",o:["They frequently continue after the change is delivered and the project is closed","They end when the project is closed","They begin only after the project is closed","They are replaced by project governance after go-live"],w:"Projects have specific start and end dates, but change management activities frequently continue long after the change is delivered and the project is closed."},
+ {id:"s_order",ph:2,l:5,r:"4.3, 5",s:"A colleague insists the Standard requires practitioners to perform the activities in each process group in the order listed. What is the best response?",o:["The activity lists are not a recommended execution sequence, and the Standard does not mandate particular activities","The order is required for the CCMP but optional elsewhere","The order is required for waterfall projects and optional for agile ones","The order is required for large changes and optional for small ones"],w:"The Standard says its activity lists are merely lists, not a recommended execution sequence, and it does not mandate particular activities or process steps."},
+ {id:"s_scale",ph:2,l:5,r:"4.3",s:"A team lead asks whether change management applies to a small policy update that bypasses normal project governance. According to the Standard, which answer is best?",o:["Yes; change management can be scaled to fit any organizational change","No; it applies only to changes with approved funding and a project charter","No; it applies only to changes involving new technology","Yes, but only if the change affects more than 100 stakeholders"],w:"Change management is not one-size-fits-all and can be scaled to fit any organizational change, including small ones outside normal project governance."},
+ {id:"s_twocomp",ph:2,l:3,r:"4.3",s:"To scale the change management effort, the Standard says a change definition and risk assessment rests on two components. Which pair is correct?",o:["An analysis of change variables (size and complexity) and an assessment of the organization (culture and readiness)","The project budget and the project schedule","The sponsor's priorities and the project manager's methodology","The vision statement and the benefits register"],w:"The two components are an analysis of change variables, giving insight on size and complexity, and an assessment of the organization, giving insight on culture and readiness."},
+ {id:"s_dip",ph:2,l:0,r:"4.1",s:"Early in a transition, productivity falls as people react to the change. According to the Standard, how is this best described?",o:["A classic dip in performance caused by individuals' normal reaction to change","Proof that the change has failed and should be stopped","Evidence that the future state has been achieved","A sign that change management is no longer needed"],w:"While responding to a change there is classically a dip in performance due to an individual's normal reaction to change. Change management aims to minimize its depth."},
+ {id:"s_vision",ph:2,l:0,r:"4.2",s:"Which statement best describes how a vision statement links strategic planning and change management?",o:["It provides clarity of direction and identifies high-level results and expected benefits","It sets the communications schedule for the change management plan","It assigns accountability for individual performance reviews","It defines the training curriculum for each stakeholder group"],w:"The vision provides clarity of direction and focus, identifies high-level results and expected benefits, sets the stage for aligning stakeholders, and guides decisions, communications and engagement."},
+ {id:"s_indiv",ph:2,l:3,r:"4.5",s:"Which of the following is a focus of change management at the individual level?",o:["Willingness, ability, knowledge, skills and time capacity to transition to the future state","Prioritization of change initiatives to monitor change fatigue and saturation","Current cultural attributes that may support or impede the change","Structure and roles needed to support and reinforce the change"],w:"At the individual level the Standard lists perspectives, biases, motivations and reactions; willingness, ability, knowledge, skills and time capacity; and sponsorship and leadership needs. The other options are organizational."},
+ {id:"s_org",ph:2,l:3,r:"4.5",s:"Which of the following is a focus of change management at the organizational level?",o:["Prioritization of change initiatives to monitor change fatigue and saturation","An individual's biases, motivations and reactions","An individual's willingness and time capacity to transition","The sponsorship and leadership an individual needs to be coached through personal transition"],w:"At the organizational level the Standard lists current cultural attributes, prioritization of initiatives to monitor fatigue and saturation, shared vision, new or modified processes and systems, and structure and roles. The other options are individual."},
+ {id:"s_link",ph:2,l:4,r:"4.2",s:"According to the Standard, what does change management drive that ensures achievement of expected benefits and return on investment?",o:["Individual and collective adoption","Project scope control","Vendor selection","Budget approval"],w:"Change management drives individual and collective adoption, thus ensuring achievement of expected benefits and return on investment."},
+ {id:"s_scope",ph:2,l:5,r:"4.4",s:"How does the Standard say the scope and focus of project management and change management should be handled?",o:["Clearly defined early in planning, with overlaps and interdependencies identified and documented","Left flexible until after go-live","Defined by the vendor delivering the system","Merged into a single role to avoid duplication"],w:"The scope and focus of the two disciplines should be clearly defined early in the planning process, with overlaps and interdependencies identified and documented."},
+ {id:"s_goal",ph:2,l:3,r:"4.8",s:"According to the Standard, a goal of change management is to ensure that the organization is:",o:["Ready to implement and adopt the change","Free of all resistance before the project starts","Using a single approved methodology","Staffed with a dedicated change agent in every team"],w:"A goal of change management is to ensure that an organization is ready to implement and adopt the change."},
+ {id:"s_align",ph:2,l:0,r:"4.7",s:"According to the Standard, the likelihood of successful implementation and adoption increases when:",o:["The organization's structure, processes and people are continually aligned to a common vision","Communication about the change is limited to senior leaders","The project team works separately from business operations","Alignment is checked once, at project kickoff"],w:"The likelihood of success increases when the organization's structure, processes and people are continually aligned to a common vision."},
+ {id:"s_eight",ph:2,l:0,r:"4.1",s:"According to the Standard, which of the following is one way change management can reduce the disruptive effects of change?",o:["Minimize the depth of any performance and productivity decline during change","Guarantee the system is delivered on budget","Remove the need for sponsorship","Eliminate all stakeholder resistance before launch"],w:"The Standard lists eight things change management can do, including minimizing the depth of the performance decline, shortening the learning curve, and increasing the likelihood of benefits realization."},
+ {id:"s_vars",ph:2,l:3,r:"4.3",s:"A practitioner is sizing a new change to scale the change management effort. Which of these is a change variable named in the Standard?",o:["Geographic dispersion","The sponsor's job title","The project manager's preferred methodology","The vendor's contract terms"],w:"Change variables include technological complexity, stakeholder groups, process change, structural adjustment, relocations, compensation impacts, workforce adjustments, speed of implementation, job role change and geographic dispersion."},
+ {id:"s_advisory",ph:2,l:2,r:"4.6",s:"A change effort brings in people specifically selected to advise the project team on potential change risks. What example does the Standard give of such a group?",o:["An advisory committee","A change network","The Change Management Practitioner","The sponsor"],w:"The Standard says a change effort may involve individuals selected to advise the project team on potential change risks, such as an advisory committee."},
+ {id:"s_network",ph:2,l:2,r:"4.6",s:"For a complex change, an organization adds and consolidates several change roles. According to the Standard, together these roles form a:",o:["Change network","Change Management Team","Advisory committee","Governance board"],w:"Additional or consolidated roles may be required based on the complexity of the change's goals, and together they form a change network."},
+ {id:"s_benreal",ph:2,l:4,r:"3.2",s:"A sponsor asks what “benefit realization” means. According to the Standard, it is:",o:["The achievement of the expected outcomes of a change","The approval of the business case","The go-live of the new system","The handover of the system to operations"],w:"Benefit realization is the achievement of the expected outcomes of a change."},
+ {id:"s_scope",ph:2,l:5,r:"1",s:"A small community nonprofit asks whether the Standard applies to its office move. According to the Standard's scope, which statement is correct?",o:["It can be used by any type of organization, for any type of change","It applies only to large private-sector organizations","It applies only to technology changes","It applies only to changes managed as funded projects"],w:"The Standard can be used by any type of organization, public, private or community, and for any type of change regardless of complexity, size, duration, geography or culture."},
+ {id:"s_normref",ph:2,l:5,r:"2",s:"Which documents does the Standard list as its normative references?",o:["The ACMP Statement of Change Management and ISO 21500 Guidance on project management","The PMBOK Guide and ITIL","ISO 9001 and the ACMP Code of Ethics","The CCMP Candidate Handbook and ISO 31000"],w:"The normative references are the ACMP Statement of Change Management (Appendix A) and ISO 21500:2012, Guidance on project management."},
+ /* finishing blows */
+ {id:"f_future",ph:3,l:0,r:"3.3",s:"The sponsor announces that the new system is live and declares the change complete. According to the Standard, the future state has been reached when:",o:["The benefits have been realized","Training has been completed","The system goes live","The project team is released"],w:"Future state: the condition at the time when the benefits have been realized. Go-live or training completion alone does not mean it has been reached."},
+ {id:"f_gap",ph:3,l:5,r:"4.1, 4.4",s:"A project delivers a new system on time and on budget, but six months later most staff still use the old process and the promised savings have not appeared. Which statement best explains the gap in the Standard's terms?",o:["The planned change was delivered, but implementation and adoption, which change management ensures, did not follow","The sponsor failed to approve the project budget","The future state was reached because the system is live","Change management is needed only once the benefits are realized"],w:"Project management delivers the planned change; change management ensures it is implemented and adopted. Without adoption, benefits are not realized and old behaviors can resume."}
+];
+var QBY={};SCEN.forEach(function(q){QBY[q.id]=q;});
+var GKEY="ccmpMinionMockV5";
+
+var TAUNT={
+ intro:["Another seeker of the Standard. Your words will burn."],
+ hit:["A lucky guess.","Hm. Correct.","You have read the Standard...","Again, then.","Noted. Do not get comfortable."],
+ crit:["Quick. Too quick.","Impressive reflexes, practitioner.","Careful. Speed is not mastery."],
+ miss:["The Standard is precise. Are you?","Vague answers, vague outcomes.","Back to the Archive with you.","Hah! Wrong."],
+ timeout:["Too slow! The fire waits for no one.","You hesitated. Now burn."],
+ aegis:["Your shield holds... for now."],
+ enrage:["ENOUGH. Now you burn."],
+ low:["Impossible... my scales are made of definitions..."],
+ ghost:["My minion! You will pay for that.","Fall back! ...I have more where that came from.","Defeated? It will return."],
+ ghostMiss:["Ha! My minion remembers your weakness."],
+ sum_haunt:["Rise, minion! You missed this one before.","I call upon a {s}! Remember this, practitioner?"],
+ sum_scar:["Back on your feet, {s}. Finish what you started.","My wounded {s} still has fight in it."],
+ sum_forge:["You beat this too easily. I have empowered my {s}.","Behold: an empowered {s}!"],
+ fin:["One question remains. Make it count."],
+ defeat:["The future state... realized. The flame passes to you."]
+};
+
+/* ---------------- roster (returning enemies) ---------------- */
+/* states: haunt = missed, never beaten; scar = beaten once, back to be tested; forge = mastered, back reforged and stronger */
+var ST={haunt:{icon:"\uD83D\uDD2E",name:"SUMMONED"},scar:{icon:"\uD83E\uDE79",name:"WOUNDED"},forge:{icon:"\uD83D\uDC51",name:"EMPOWERED"}};
+/* minion species by question type: definitions -> Inkling, applied scenarios -> Folio Mimic, roles and concepts -> Seal Sentinel */
+var SPECIES={wyvern:"Ashen Wyvern",minotaur:"Labyrinth Minotaur",sentinel:"Iron Sentinel"};
+var SHORT={wyvern:"Wyvern",minotaur:"Minotaur",sentinel:"Sentinel"};
+function art(n){return /^[AEIOU]/.test(n)?"an ":"a ";}
+function speciesOf(id){var p=id.split("|");if(p[0]==="T"||p[0]==="W")return "wyvern";var q=QBY[id];return q&&q.ph===1?"minotaur":"sentinel";}
+var DEMO_ROSTER=[{id:"T|Governance|0",s:"haunt",n:0},{id:"s_ready",s:"scar",n:1},{id:"s_sponsor",s:"forge",n:0}];
+function loadRoster(){
+  try{var s=localStorage.getItem(GKEY);if(s!==null){var a=JSON.parse(s);if(Array.isArray(a))return {list:a.map(function(x){return typeof x==="string"?{id:x,s:"haunt",n:0}:x;}),demo:false};}}catch(e){}
+  return {list:[{id:"T|Governance|0",s:"haunt",n:0},{id:"s_ready",s:"scar",n:1},{id:"s_sponsor",s:"forge",n:0}],demo:true};
+}
+function saveRoster(list){try{localStorage.setItem(GKEY,JSON.stringify(list));}catch(e){}}
+function clearRoster(){try{localStorage.removeItem(GKEY);}catch(e){}}
+function countStates(list){var c={haunt:0,scar:0,forge:0};list.forEach(function(x){c[x.s]++;});return c;}
+function rosterText(list){
+  var c=countStates(list),p=[];
+  if(c.haunt)p.push(c.haunt+" \uD83D\uDD2E summoned");
+  if(c.scar)p.push(c.scar+" \uD83E\uDE79 wounded");
+  if(c.forge)p.push(c.forge+" \uD83D\uDC51 empowered");
+  return p.join(", ");
+}
+function ghostNote(){
+  var g=loadRoster(),t=$("ghostNote");
+  if(!g.list.length){t.textContent="\uD83D\uDD2E No minions waiting. Anything you miss, Ashveil will summon back; anything you master returns empowered.";return;}
+  t.textContent="\uD83D\uDD2E Ashveil's minions waiting: "+rosterText(g.list)+(g.demo?" (demo roster)":"")+". Summoned = you missed it. Wounded = beaten once, back to test you. Empowered = mastered, back stronger.";
+}
+
+/* ---------------- question building ---------------- */
+function byName(n){for(var i=0;i<TERMS.length;i++){if(TERMS[i].t===n)return TERMS[i];}}
+function distract(term,k){
+  var pool=term.c.slice();shuffle(TERMS).forEach(function(x){if(x.t!==term.t&&pool.indexOf(x.t)<0)pool.push(x.t);});
+  return pool.slice(0,k).map(byName);
+}
+function mkOpts(correct,wrongs){
+  var arr=[{text:correct,ok:true}].concat(wrongs.map(function(w){return {text:w,ok:false};}));
+  return shuffle(arr);
+}
+/* build a question object from an id */
+function buildQ(id,st){
+  var p=id.split("|");
+  if(p[0]==="T"){
+    var t=byName(p[1]),d=distract(t,3),q={id:id,kind:"strike",l:t.l,r:t.r,time:35,mult:1};
+    var dir=p[2];if(st==="forge")dir=(dir==="0"?"1":"0");
+    if(dir==="0"){q.stem="According to the Standard, which term is defined as follows?";q.quote=t.d+".";q.opts=mkOpts(t.t,d.map(function(x){return x.t;}));}
+    else{q.stem="According to the Standard, which definition best matches “"+t.t+"”?";q.opts=mkOpts(t.d,d.map(function(x){return x.d;}));}
+    q.why=t.t+": "+t.d+".";return q;
+  }
+  if(p[0]==="W"){
+    var s=SPELLS[+p[1]];
+    return {id:id,kind:"spell",l:s.l,r:s.r,time:35,mult:1,stem:"Which word best completes the Standard's wording?",quote:s.b+" ______ "+s.a,
+      opts:mkOpts(s.ans,s.ch.filter(function(c){return c!==s.ans;})),why:s.e};
+  }
+  var c=QBY[id];
+  var wrongs=c.o.slice(1);
+  return {id:id,kind:c.ph===3?"finisher":"scenario",l:c.l,r:c.r,time:c.ph===3?75:60,mult:c.ph===3?2:1.5,stem:c.s,opts:mkOpts(c.o[0],wrongs),why:c.w};
+}
+
+/* ---------------- state ---------------- */
+var G=null;
+window.__G=function(){return G;};
+var KIND_LABEL={strike:"⚔ STRIKE",spell:"✨ SPELL",scenario:"🎭 SCENARIO",finisher:"💥 FINISHING BLOW"};
+
+function ids(list){return list.map(function(x){return x.id;});}
+function newGame(){
+  var relaxed=$("relaxed").checked,gh=loadRoster();
+  /* priority: haunting first, then scarred, then reforged; up to 3 join the fight, the rest wait */
+  var order={haunt:0,scar:1,forge:2},sorted=gh.list.slice().sort(function(x,y){return order[x.s]-order[y.s];});
+  var fighting=sorted.slice(0,3),waiting=sorted.slice(3);
+  var exclIds={},exclTerms={};
+  sorted.forEach(function(g){exclIds[g.id]=1;var p=g.id.split("|");if(p[0]==="T")exclTerms[p[1]]=1;});
+  function scenPool(ph){return shuffle(SCEN.filter(function(q){return q.ph===ph&&!exclIds[q.id];})).map(function(q){return q.id;});}
+  var p1s=scenPool(1),p2s=scenPool(2),fin=scenPool(3);
+  var terms=shuffle(TERMS.filter(function(t){return !exclTerms[t.t];})).map(function(t){return "T|"+t.t+"|"+(Math.random()<.6?0:1);});
+  var sp1=[],sp2=[];SPELLS.forEach(function(s,i){var id="W|"+i;if(exclIds[id])return;(s.ph===1?sp1:sp2).push(id);});
+  sp1=shuffle(sp1);sp2=shuffle(sp2);
+  function e(id){return {id:id};}
+  var P1=[terms[0],p1s[0],terms[1],sp1[0],p1s[1],terms[2],sp1[1],p1s[2]].map(e);
+  var P2=[p2s[0],p2s[1],p2s[2],sp2[0],p2s[3],p2s[4],p2s[5],fin[0]].map(e);
+  function put(arr,i,g){arr.splice(Math.min(i,arr.length-1),0,{id:g.id,ghost:true,st:g.s,n:g.n||0});}
+  if(fighting[0])put(P1,3,fighting[0]);
+  if(fighting[1])put(P1,7,fighting[1]);
+  if(fighting[2])put(P2,2,fighting[2]);
+  G={hearts:5,xp:0,streak:0,best:0,crits:0,hints:0,aegis:0,done:0,phase:1,q:{1:P1,2:P2},total:P1.length+P2.length,
+     missedIds:{},missedOrder:[],mastered:[],results:[],waiting:waiting,wrong:0,banished:0,ghostsStart:fighting.length,relaxed:relaxed,cur:null,locked:false,dead:false,timer:null,hintUsed:false,start:0,dur:0};
+  show("game");$("boss").classList.remove("dead");$("arena").classList.remove("enraged");$("minion").classList.add("hidden");
+  $("timerrow").classList.toggle("hidden",relaxed);
+  taunt("intro");render();nextRound();
+}
+var tauntT=null;
+function taunt(k,sp){var t=$("taunt");t.textContent=pick(TAUNT[k]).replace("{s}",sp||"minion");t.classList.remove("faded");clearTimeout(tauntT);tauntT=setTimeout(function(){t.classList.add("faded");},3800);if(!RM){t.classList.remove("pop");void t.offsetWidth;t.classList.add("pop");}}
+
+function render(){
+  var h="";for(var i=0;i<5;i++){h+='<span class="'+(i<G.hearts?"":"lost")+'">♥</span>';}
+  $("hearts").innerHTML=h;
+  $("gxp").textContent=G.xp+" XP";
+  var s=$("streak");s.textContent=(G.streak>=5?"🔥 ":"")+"Streak "+G.streak;s.className="streak"+(G.streak>=5?" fire":(G.streak>=3?" hot":""));
+  var hpw=Math.max(0,100*(1-G.done/G.total))+"%";$("hp").style.width=hpw;$("hplag").style.width=hpw;
+  $("phaseLbl").textContent=G.phase===1?"Phase 1 \u00B7 Gate of Terms":"Phase 2 \u00B7 Wreathed in fire";
+  $("hintBtn").textContent="💡 Hint ×"+G.hints;
+  $("hintBtn").disabled=!(G.hints>0&&G.cur&&!G.locked&&!G.hintUsed&&!G.cur.noHint);
+  $("aegisBtn").textContent="🛡 Aegis ×"+G.aegis;$("aegisBtn").classList.toggle("on",G.aegis>0);
+}
+
+function nextRound(){
+  if(G.dead){return endGame(false);}
+  var q=G.q[G.phase];
+  if(!q.length){
+    if(G.phase===1){return phaseBreak();}
+    return endGame(true);
+  }
+  window.scrollTo(0,0);
+  var entry=q[0],r=buildQ(entry.id,entry.st);r.entry=entry;G.cur=r;G.locked=false;G.hintUsed=false;
+  var st=entry.ghost?entry.st:null,isRet=!!entry.ret;
+  if(st==="forge"){r.time=Math.round(r.time*0.8);r.noHint=true;r.mult=(r.mult||1);}
+  $("fb").classList.add("hidden");
+  var card=$("card");card.classList.remove("ghost","scar","forge","fin");
+  if(st)card.classList.add(st==="haunt"?"ghost":st);else if(isRet)card.classList.add("ghost");
+  if(r.kind==="finisher")card.classList.add("fin");
+  $("qtag").textContent="Round "+(G.done+1)+" of "+G.total;
+  var spc=(st||isRet)?speciesOf(r.id):null,spn=spc?SPECIES[spc]:"";
+  setMinion(st||(isRet?"haunt":null),entry.n||0,spc);
+  var sh=spc?SHORT[spc].toUpperCase():"";
+  $("qkind").textContent=st?(ST[st].icon+" "+ST[st].name+" "+sh):(isRet?"\uD83D\uDD2E "+sh+" RETURNS":KIND_LABEL[r.kind]);
+  var sub=$("qsub");
+  if(st==="haunt"){sub.textContent="Ashveil summons "+art(spn)+spn+": a question you missed before \u00B7 Lesson "+(r.l+1)+": "+LESSONS[r.l];sub.classList.remove("hidden");}
+  else if(st==="scar"){sub.textContent="You beat this "+spn+" once. It is back, wounded and testing whether you really know it."+(entry.n?" Scars: "+entry.n:"");sub.classList.remove("hidden");}
+  else if(st==="forge"){sub.textContent="You beat this on the first try, so Ashveil empowered it: different angle, shorter fuse, no hints, double XP.";sub.classList.remove("hidden");}
+  else if(isRet){sub.textContent="You missed this a moment ago. Ashveil sends "+art(spn)+spn+" to press the attack.";sub.classList.remove("hidden");}
+  else{sub.classList.add("hidden");}
+  $("prompt").textContent=r.stem;
+  var qb=$("quote");if(r.quote){qb.textContent=r.quote;qb.classList.remove("hidden");}else{qb.classList.add("hidden");}
+  var body=$("body");body.innerHTML="";
+  var box=el("div","opts");box.id="opts";
+  r.opts.forEach(function(o,i){var b=el("button","opt");b.type="button";b.innerHTML='<span class="k">'+(i+1)+'</span><span></span>';b.lastChild.textContent=o.text;b.addEventListener("click",function(){choose(i);});box.appendChild(b);});
+  body.appendChild(box);
+  if(r.kind==="finisher"){banner("FINISHING BLOW");taunt("fin");}
+  else if(spc){taunt("sum_"+(st||"haunt"),spn);bossAnim("cast");}
+  startTimer(r.time);render();
+}
+
+function choose(i){
+  if(G.locked)return;var r=G.cur,ok=r.opts[i].ok,btns=$("opts").children;
+  for(var k=0;k<btns.length;k++){btns[k].disabled=true;if(r.opts[k].ok)btns[k].classList.add("right");}
+  if(!ok)btns[i].classList.add("wrong");
+  finish(ok,{});
+}
+
+/* ---------------- timer ---------------- */
+function startTimer(secs){
+  stopTimer();
+  if(G.relaxed){G.dur=0;return;}
+  G.dur=secs*1000*TS;G.start=Date.now();$("tlabel").textContent="Ashveil draws breath…";
+  G.timer=setInterval(function(){
+    var el_=Date.now()-G.start,f=Math.min(1,el_/G.dur);
+    $("tfill").style.width=(100*(1-f))+"%";$("tfill").style.backgroundPosition=(f*100)+"% 0";
+    $("tsec").textContent=Math.max(0,Math.ceil((G.dur-el_)/1000/TS))+"s";
+    $("aura").style.setProperty("--charge",(f*f).toFixed(2));
+    if(f>=1){timeout();}
+  },100);
+}
+function stopTimer(){if(G&&G.timer){clearInterval(G.timer);G.timer=null;}$("aura").style.setProperty("--charge","0");}
+function timeout(){
+  if(G.locked)return;stopTimer();var r=G.cur,b=$("opts").children;
+  for(var k=0;k<b.length;k++){b[k].disabled=true;if(r.opts[k].ok)b[k].classList.add("right");}
+  finish(false,{timeout:true});
+}
+
+/* ---------------- resolution + juice ---------------- */
+function fx(id){var f=$(id);f.classList.remove("on");void f.offsetWidth;f.classList.add("on");}
+function bossAnim(c){var b=$("boss");b.classList.remove("hit","lunge","cast");void b.offsetWidth;b.classList.add(c);setTimeout(function(){b.classList.remove(c);},900);}
+function floater(txt,cls){
+  var f=el("div","fl "+cls,txt);f.style.left=(30+Math.random()*60)+"%";f.style.top=(20+Math.random()*30)+"%";$("floaters").appendChild(f);
+  setTimeout(function(){if(f.parentNode)f.parentNode.removeChild(f);},1150);
+}
+function banner(t,cls){$("bannerTxt").textContent=t;var b=$("banner");b.classList.remove("on","death");if(cls)b.classList.add(cls);void b.offsetWidth;b.classList.add("on");if(RM){b.style.opacity=1;setTimeout(function(){b.style.opacity=0;},1400);}}
+function shakeScreen(){var s=$("shakewrap");s.classList.remove("s");void s.offsetWidth;s.classList.add("s");}
+
+function setMinion(st,n,sp){
+  var m=$("minion");
+  if(!st){m.classList.add("hidden");return;}
+  m.className="minion m-"+st+" s-"+sp;void m.getBoundingClientRect();if(!RM)m.classList.add("summon");
+  $("mname").textContent=SPECIES[sp];
+  var t=m.querySelector(".scars");t.innerHTML="";for(var i=0;i<n;i++){var s=document.createElementNS("http://www.w3.org/2000/svg","path");s.setAttribute("d","M"+(8+i*12)+" 172l8 -16");s.setAttribute("stroke","#c9a24a");s.setAttribute("stroke-width","2");s.setAttribute("stroke-linecap","round");t.appendChild(s);}
+}
+function minionFx(c){var m=$("minion");m.classList.remove("poof","hurt","summon");void m.getBoundingClientRect();m.classList.add(c);}
+function finish(ok,info){
+  if(G.locked)return;G.locked=true;
+  var elapsed=G.relaxed?0:(Date.now()-G.start),crit=ok&&!G.relaxed&&G.dur>0&&elapsed<G.dur*0.3;
+  stopTimer();var r=G.cur,e=r.entry,head=$("fbHead"),msg="";
+  var st=e.ghost?e.st:null,spooky=!!(st||e.ret);
+  if(ok){
+    G.q[G.phase].shift();G.done++;G.streak++;if(G.streak>G.best)G.best=G.streak;
+    var sm=st==="forge"?2:(spooky?1.5:1);
+    var mult=G.streak>=5?2:(G.streak>=3?1.5:1),gain=Math.round(100*mult*(crit?1.5:1)*(r.mult||1)*sm);
+    G.xp+=gain;if(crit)G.crits++;
+    var tag="";
+    var mn=spooky?SPECIES[speciesOf(r.id)]:"";
+    if(st==="haunt"){tag="\uD83D\uDD2E "+mn.toUpperCase()+" DEFEATED! It will return wounded. ";}
+    else if(st==="scar"){tag=(e.n+1>=2?"\uD83E\uDE79 "+mn.toUpperCase()+" DESTROYED for good! ":"\uD83E\uDE79 Another wound. It will be back once more. ");}
+    else if(st==="forge"){tag="\uD83D\uDC51 EMPOWERED "+mn.toUpperCase()+" SLAIN! ";}
+    else if(e.ret){tag="\uD83D\uDD2E "+mn.toUpperCase()+" DEFEATED! ";}
+    msg=(tag||(crit?"CRIT! ":"Direct hit! "))+"+"+gain+" XP";
+    if(e.ghost){G.banished++;G.results.push({id:r.id,st:st,n:e.n||0,ok:true});}
+    else if(!e.ret&&!G.missedIds[r.id]&&(r.kind==="strike"||r.kind==="scenario"))G.mastered.push(r.id);
+    if(G.streak%3===0&&G.hints<2){G.hints++;msg+=" \u00B7 +1 Hint";}
+    if(G.streak%5===0&&G.aegis<1){G.aegis++;msg+=" \u00B7 +1 Aegis";}
+    head.className="head good";bossAnim("hit");$("boss").classList.add("flashhit");setTimeout(function(){$("boss").classList.remove("flashhit");},120);
+    floater((spooky?(st==="forge"?"SLAIN ":"DEFEATED "):"-")+gain+(crit?" CRIT":""),crit?"crit":"gold");fx("vigGold");
+    if(spooky)minionFx("poof");
+    taunt(e.ghost?"ghost":(crit?"crit":((1-G.done/G.total)<.25?"low":"hit")));
+  } else {
+    G.streak=0;G.wrong++;var q=G.q[G.phase];q.shift();
+    /* a missed question returns before the Finishing Blow, never after it */
+    var fi=-1;for(var qi=0;qi<q.length;qi++){if(q[qi].id.indexOf("f_")===0){fi=qi;break;}}
+    if(fi>=0)q.splice(fi,0,{id:r.id,ret:true});else q.push({id:r.id,ret:true});
+    if(!G.missedIds[r.id]){G.missedIds[r.id]=1;G.missedOrder.push(r.id);}
+    if(e.ghost)G.results.push({id:r.id,st:st,n:e.n||0,ok:false});
+    var timeoutHit=!!info.timeout;
+    if(G.aegis>0){G.aegis--;msg=(timeoutHit?"Too slow! ":"Wrong! ")+"Your Aegis absorbed the blow.";floater("BLOCKED","gold");taunt("aegis");}
+    else{G.hearts--;msg=(timeoutHit?"Too slow! Ashveil breathes fire. ":"Ashveil breathes fire. ")+"\u22121 heart. This will return.";floater("-1 \u2665","red");shakeScreen();fx("vigRed");taunt(e.ghost?"ghostMiss":(timeoutHit?"timeout":"miss"));if(G.hearts<=0)G.dead=true;}
+    head.className="head bad";bossAnim("lunge");
+    if(spooky)minionFx("hurt");
+  }
+  head.textContent=msg;$("fbBody").textContent=r.why;$("fbRef").textContent="Standard \u00A7"+r.r;
+  $("nextBtn").textContent=G.dead?"Face your defeat":"Next";$("fb").classList.remove("hidden");
+  render();$("nextBtn").focus({preventScroll:true});
+}
+
+function phaseBreak(){
+  G.phase=2;$("arena").classList.add("enraged");render();taunt("enrage");banner("PHASE 2");shakeScreen();
+  $("card").classList.add("hidden");$("hintBtn").classList.add("hidden");
+  setTimeout(function(){$("card").classList.remove("hidden");$("hintBtn").classList.remove("hidden");nextRound();},RM?400:1700);
+}
+
+/* ---------------- power-ups ---------------- */
+$("hintBtn").addEventListener("click",function(){
+  if(G.locked||!G.cur||G.hints<1||G.hintUsed)return;
+  G.hintUsed=true;G.hints--;var r=G.cur,kids=$("opts").children,wrongs=[];
+  for(var j=0;j<kids.length;j++){if(!r.opts[j].ok)wrongs.push(kids[j]);}
+  shuffle(wrongs).slice(0,2).forEach(function(b){b.disabled=true;b.classList.add("gone");});
+  taunt("hit");render();
+});
+$("nextBtn").addEventListener("click",nextRound);
+document.addEventListener("keydown",function(e){
+  if($("game").classList.contains("hidden")||!G||G.locked||!G.cur)return;
+  if(e.key>="1"&&e.key<="4"){var n=parseInt(e.key,10)-1;var b=$("opts").children[n];if(b&&!b.disabled)choose(n);}
+});
+
+/* ---------------- end ---------------- */
+function endGame(won){
+  stopTimer();
+  if(won){bossAnim("hit");taunt("defeat");$("boss").classList.add("dead");banner("Foe vanquished");}
+  else{banner("Defeated","death");}
+  var delay=RM?600:1900;
+  setTimeout(function(){
+    show("end");
+    $("endH").textContent=won?"Ashveil falls":"Ashveil prevails";
+    var wrongs=G.wrong,rk,nm;
+    if(!won){rk="—";nm="Regroup and try again.";}
+    else if(wrongs===0){rk="S";nm="Change Management Lead";}
+    else if(wrongs<=2){rk="A";nm="Change Management Practitioner";}
+    else if(wrongs<=4){rk="B";nm="Change Agent";}
+    else{rk="C";nm="Stakeholder, still adopting";}
+    $("rank").textContent=rk;$("rankName").textContent=nm;
+    $("sXp").textContent=G.xp;$("sCombo").textContent=G.best;$("sCrit").textContent=G.crits;
+    $("sAcc").textContent=Math.round(100*G.done/Math.max(1,G.done+G.wrong))+"%";
+    $("loot").classList.toggle("hidden",!won);
+    if(won){try{var bk="ccmpQuestBestL1",prev=parseInt(localStorage.getItem(bk)||"0",10)||0;if(G.xp>prev)localStorage.setItem(bk,String(G.xp));}catch(e){}}
+    /* next roster */
+    var next=[],seen={};
+    function add(id,s,n){if(seen[id])return;seen[id]=1;next.push({id:id,s:s,n:n});}
+    /* fought roster enemies: miss -> haunting; haunting beaten -> scarred; scarred beaten -> second scar, then laid to rest; reforged beaten -> retired */
+    G.results.forEach(function(x){
+      if(!x.ok){add(x.id,"haunt",0);}
+      else if(x.st==="haunt"){add(x.id,"scar",1);}
+      else if(x.st==="scar"){if(x.n+1<2)add(x.id,"scar",x.n+1);}
+    });
+    /* fresh misses this fight haunt you next time */
+    G.missedOrder.forEach(function(id){add(id,"haunt",0);});
+    /* roster enemies that never appeared carry over */
+    [1,2].forEach(function(ph){G.q[ph].forEach(function(en){if(en.ghost)add(en.id,en.st,en.n||0);});});
+    G.waiting.forEach(function(w){add(w.id,w.s,w.n||0);});
+    /* first-try wins return later, reforged and stronger (up to 2) */
+    shuffle(G.mastered).slice(0,2).forEach(function(id){add(id,"forge",0);});
+    var order={haunt:0,scar:1,forge:2};next.sort(function(x,y){return order[x.s]-order[y.s];});
+    next=next.slice(0,8);saveRoster(next);
+    var gi=$("ghostInfo"),msg="\uD83D\uDD2E Minions from the roster defeated: "+G.banished+" of "+G.ghostsStart+". ";
+    msg+=next.length?("Ashveil will summon next time: "+rosterText(next)+"."):"No minions left to summon. Clean sweep.";
+    gi.textContent=msg;
+    var sc=$("scroll");sc.innerHTML="";
+    if(!G.missedOrder.length)sc.appendChild(el("div","it","Nothing missed. Flawless."));
+    G.missedOrder.forEach(function(id){var q=buildQ(id);sc.appendChild(el("div","it",q.why+" (Standard §"+q.r+" · Lesson "+(q.l+1)+")"));});
+  },delay);
+}
+$("beginBtn").addEventListener("click",newGame);
+$("againBtn").addEventListener("click",function(){ghostNote();show("intro");});
+$("resetGhosts").addEventListener("click",function(){clearRoster();ghostNote();});
+/* intro art and bestiary preview (mockup only) */
+(function(){
+  var art_=$("boss").cloneNode(true);art_.removeAttribute("id");
+  $("introArt").appendChild(art_);
+  var src=$("minion"),host=$("bestiary"),names={haunt:"Summoned",scar:"Wounded",forge:"Empowered"};
+  ["wyvern","minotaur","sentinel"].forEach(function(sp){
+    host.appendChild(el("div","rowh",SPECIES[sp]+" \u00B7 "+(sp==="wyvern"?"definitions":sp==="minotaur"?"scenarios":"roles and concepts")));
+    ["haunt","scar","forge"].forEach(function(st){
+      var t=el("div","tile"),m=src.cloneNode(true);m.removeAttribute("id");m.className="minion m-"+st+" s-"+sp;
+      var nm=m.querySelector(".mname");if(nm)nm.parentNode.removeChild(nm);
+      if(st==="scar"){var g=m.querySelector(".scars");var s=document.createElementNS("http://www.w3.org/2000/svg","path");s.setAttribute("d","M8 172l8 -16");s.setAttribute("stroke","#c9a24a");s.setAttribute("stroke-width","2");g.appendChild(s);}
+      t.appendChild(m);t.appendChild(el("div","cap",names[st]));host.appendChild(t);
+    });
+  });
+})();
+ghostNote();
+})();
+
+</script>
+</body>
+</html>
