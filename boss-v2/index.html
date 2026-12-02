@@ -144,29 +144,39 @@ button{font:inherit;color:inherit;cursor:pointer}
 .rosterH{font-size:1.05rem;margin-top:16px}
 .fin{border-color:var(--gold)!important}
 
-/* enemy states */
+/* summoned minions */
 #card.scar{border-color:#d9a05b;box-shadow:0 0 14px rgba(217,160,91,.3)}
 #card.scar .qtag .kind{color:#f0c27a}
-#card.forge{border-color:#7fd3ff;box-shadow:0 0 18px rgba(127,211,255,.4)}
-#card.forge .qtag .kind{color:#9fe0ff}
-.minion{position:absolute;left:100%;top:6px;width:64px;height:76px;margin-left:-14px;pointer-events:none;z-index:2}
+#card.forge{border-color:#ffc857;box-shadow:0 0 18px rgba(255,200,87,.4)}
+#card.forge .qtag .kind{color:#ffd97a}
+.minion{position:absolute;left:100%;top:0;width:76px;height:88px;margin-left:-18px;pointer-events:none;z-index:2}
 .minion svg{width:100%;height:100%;overflow:visible}
-.minion .g-haunt,.minion .g-scar,.minion .g-forge{display:none}
-.minion.m-haunt .g-haunt,.minion.m-scar .g-scar,.minion.m-forge .g-forge{display:inline}
-.minion.m-haunt{filter:drop-shadow(0 0 8px rgba(180,140,255,.7))}
-.minion.m-scar{filter:drop-shadow(0 0 6px rgba(217,160,91,.6))}
-.minion.m-forge{filter:drop-shadow(0 0 10px rgba(127,211,255,.8))}
+.minion .sp,.minion .ov-wound,.minion .ov-emp{display:none}
+.minion.s-ink .sp-ink,.minion.s-mimic .sp-mimic,.minion.s-seal .sp-seal{display:inline}
+.minion.m-scar .ov-wound,.minion.m-forge .ov-emp{display:inline}
+.minion.m-scar .sp{filter:saturate(.45) brightness(.8)}
+.minion.m-haunt{filter:drop-shadow(0 0 7px rgba(139,123,255,.75))}
+.minion.m-scar{filter:drop-shadow(0 0 5px rgba(217,160,91,.55))}
+.minion.m-forge{filter:drop-shadow(0 0 10px rgba(255,200,87,.85))}
+.minion .rune{fill:none;stroke:#8b7bff;stroke-width:1.5;stroke-dasharray:4 3;opacity:.8}
+.minion.m-scar .rune{stroke:#d9a05b;opacity:.5}
+.minion.m-forge .rune{stroke:#ffc857}
+.mname{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);white-space:nowrap;font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 @media (prefers-reduced-motion:no-preference){
-  .minion.m-haunt svg{animation:mfloat 2.6s ease-in-out infinite}
-  .minion.m-scar svg{animation:mfloat 3.4s ease-in-out infinite}
-  .minion.m-forge svg{animation:mfloat 3s ease-in-out infinite}
-  .minion.m-forge .glint{animation:glint 1.8s ease-in-out infinite}
+  .minion .body{animation:mfloat 2.8s ease-in-out infinite;transform-box:fill-box}
+  .minion .rune{animation:spin 6s linear infinite;transform-origin:38px 82px}
+  .minion.m-forge .glint{animation:glint 1.6s ease-in-out infinite}
+  .minion.summon{animation:summon .9s ease-out}
   .minion.poof{animation:poof .8s forwards}
   .minion.hurt{animation:mlunge .5s}
-  @keyframes mfloat{50%{transform:translateY(-5px)}}
-  @keyframes glint{50%{opacity:.25}}
+  .boss.cast{animation:cast .9s}
+  @keyframes mfloat{50%{transform:translateY(-4px)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes glint{50%{opacity:.2}}
+  @keyframes summon{0%{opacity:0;transform:scale(.2) translateY(24px)}55%{opacity:1;transform:scale(1.18)}100%{transform:scale(1)}}
   @keyframes poof{0%{opacity:1;transform:scale(1)}40%{transform:scale(1.25) rotate(8deg);opacity:1}100%{opacity:0;transform:scale(.4) translateY(-20px)}}
   @keyframes mlunge{40%{transform:scale(1.3) translateX(-10px)}}
+  @keyframes cast{35%{transform:translateY(-10px) scale(1.06);filter:brightness(1.6)}}
 }
 </style>
 </head>
@@ -189,7 +199,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="small">
       <b style="color:var(--gold)">v2: exam-style fight</b><br>
       &#128220; <b>Every attack is a real multiple-choice question</b>: four options, one best answer. Some ask &ldquo;According to the Standard&hellip;&rdquo;, others drop you into a scenario.<br>
-      &#128123; <b>Returning enemies come back changed.</b> Miss a question and it <b>haunts</b> you. Beat it and it returns <b>scarred</b>, testing whether it truly stays down. Nail one first try and it returns <b>reforged</b>: shorter fuse, no hints, double XP.<br>
+      &#128302; <b>The Warden summons minions.</b> Miss a question and he calls it back as an add: an <b>Inkling</b> (definitions), a <b>Folio Mimic</b> (scenarios) or a <b>Seal Sentinel</b> (roles and concepts). Beat it and it returns <b>wounded</b> to test you again. Nail one first try and it returns <b>empowered</b>: shorter fuse, no hints, double XP.<br>
       &#9889; Charging attacks, crits and power-ups stay, with timers closer to the real exam pace.<br>
       &#128520; Phase 2 enrages him. The last question is a Finishing Blow worth double.
     </div>
@@ -197,7 +207,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="ghostnote" id="ghostNote"></div>
   <div class="toggle"><label><input type="checkbox" id="relaxed"> Relaxed mode (no timers, no crits)</label></div>
   <div class="row"><button class="btn" id="beginBtn">Face the Warden</button></div>
-  <button class="linkbtn" id="resetGhosts" type="button">Reset returning enemies (demo)</button>
+  <button class="linkbtn" id="resetGhosts" type="button">Reset minion roster (demo)</button>
   <p class="small" style="margin-top:6px">Mockup of an exam-style boss fight. Day 1 content. No sound.</p>
 </section>
 
@@ -224,34 +234,61 @@ button{font:inherit;color:inherit;cursor:pointer}
           <path d="M62 130H98M62 136H98M62 142H88" stroke="#7a3b2e" stroke-width="2"/>
         </svg>
         <div class="minion hidden" id="minion" aria-hidden="true">
-          <svg viewBox="0 0 60 76">
-            <ellipse cx="30" cy="70" rx="16" ry="3.5" fill="rgba(0,0,0,.35)"/>
-            <!-- haunting: translucent ghost with a wisp tail -->
-            <g class="g-haunt">
-              <path d="M30 6C16 6 10 18 10 32V58C10 62 13 62 15 59C17 56 19 56 21 59C23 62 25 62 27 59C29 56 31 56 33 59C35 62 37 62 39 59C41 56 43 56 45 59C47 62 50 62 50 58V32C50 18 44 6 30 6Z" fill="#b48cff" fill-opacity=".62" stroke="#e1ceff" stroke-width="1.5"/>
-              <circle cx="23" cy="30" r="3.6" fill="#17102e"/><circle cx="37" cy="30" r="3.6" fill="#17102e"/>
-              <path d="M24 42Q30 46 36 42" stroke="#17102e" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <svg viewBox="0 0 76 88">
+            <ellipse class="rune" cx="38" cy="82" rx="24" ry="5"/>
+            <g class="body">
+            <!-- INKLING: a living ink blot with quill-feather horns and one big eye (definitions) -->
+            <g class="sp sp-ink">
+              <path d="M24 20Q12 6 4 4Q14 12 21 23Z M52 20Q64 6 72 4Q62 12 55 23Z" fill="#e8e2ff" stroke="#8b7bff" stroke-width="1"/>
+              <path d="M38 16C22 16 14 28 14 42C14 54 18 62 24 66L22 76C22 79 26 79 27 76L29 68C32 69 35 69 38 69L39 78C39 81 43 81 43 78L44 68C47 67 50 66 52 64L55 72C56 75 60 74 59 71L56 61C60 56 62 49 62 42C62 28 54 16 38 16Z" fill="#241d4f" stroke="#8b7bff" stroke-width="1.5"/>
+              <circle cx="38" cy="38" r="11" fill="#fff5d6"/><circle cx="38" cy="39" r="5.5" fill="#ffc857"/><circle cx="38" cy="39" r="2.6" fill="#120d26"/>
+              <path d="M29 55Q38 61 47 55" stroke="#8b7bff" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <circle cx="22" cy="34" r="2" fill="#5a4bb0"/><circle cx="55" cy="47" r="1.6" fill="#5a4bb0"/>
             </g>
-            <!-- scarred: same ghost, now solid and battle-worn: cracks, a bandage and a bent horn -->
-            <g class="g-scar">
-              <path d="M30 6C16 6 10 18 10 32V58C10 62 13 62 15 59C17 56 19 56 21 59C23 62 25 62 27 59C29 56 31 56 33 59C35 62 37 62 39 59C41 56 43 56 45 59C47 62 50 62 50 58V32C50 18 44 6 30 6Z" fill="#9b7a63" stroke="#f0c27a" stroke-width="1.5"/>
-              <path d="M18 10L12 2L24 8Z" fill="#6b4a38"/>
-              <path d="M24 12L28 22L23 28L29 36" stroke="#3d2618" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-              <rect x="31" y="14" width="14" height="6" rx="2" fill="#efe3c6" transform="rotate(-18 38 17)"/>
-              <circle cx="23" cy="31" r="3.4" fill="#ffc857"/><circle cx="38" cy="33" r="3" fill="#ffc857"/>
-              <path d="M24 44L36 43" stroke="#3d2618" stroke-width="2" stroke-linecap="round"/>
+            <!-- FOLIO MIMIC: a snapping book with page teeth and a bookmark tongue (scenarios) -->
+            <g class="sp sp-mimic">
+              <path d="M13 44L65 37L63 58L13 58Z" fill="#1a0f14"/>
+              <path d="M10 20L62 12L65 34L13 41Z" fill="#7a3b2e" stroke="#c98a5a" stroke-width="1.5"/>
+              <path d="M13 41L65 34L65 38L13 45Z" fill="#f1e4c4"/>
+              <path d="M15 45L19 51L23 44L27 50L31 43L35 49L39 42L43 48L47 41L51 47L55 40L59 46L63 38Z" fill="#f1e4c4"/>
+              <path d="M12 58H64V71H12Z" fill="#7a3b2e" stroke="#c98a5a" stroke-width="1.5"/>
+              <path d="M13 54H63V58H13Z" fill="#f1e4c4"/>
+              <path d="M15 54L19 48L23 54L27 48L31 54L35 48L39 54L43 48L47 54L51 48L55 54L59 48L63 54Z" fill="#f1e4c4"/>
+              <path d="M36 54Q40 64 32 70L37 62Z" fill="#ff5d73"/>
+              <circle cx="27" cy="27" r="4.5" fill="#ffc857"/><circle cx="46" cy="24" r="4.5" fill="#ffc857"/>
+              <rect x="26" y="24" width="2" height="6" rx="1" fill="#1a0f14"/><rect x="45" y="21" width="2" height="6" rx="1" fill="#1a0f14"/>
+              <rect x="58" y="20" width="6" height="8" rx="1.5" fill="#ffc857"/>
+            </g>
+            <!-- SEAL SENTINEL: a wax-seal knight with ribbon tails and a quill lance (roles and concepts) -->
+            <g class="sp sp-seal">
+              <path d="M62 14L56 68" stroke="#e8e2ff" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M62 14L66 4L60 10Z" fill="#ffc857"/>
+              <path d="M30 62L25 78L31 74L34 64Z M46 62L51 78L45 74L42 64Z" fill="#ffc857" stroke="#7a5a10" stroke-width=".8"/>
+              <path d="M38 18C41 18 42 21 45 21C48 21 50 19 52 22C54 25 53 27 55 30C57 33 60 34 59 38C58 41 56 42 57 46C58 50 60 52 57 55C54 58 52 57 50 60C48 63 46 66 42 65C39 64 37 66 34 65C30 64 29 61 26 60C23 59 20 59 19 55C18 51 20 49 18 46C16 43 15 41 17 37C19 34 21 34 21 30C21 26 23 24 26 22C29 20 31 21 33 19C35 18 36 18 38 18Z" fill="#b3263b" stroke="#ff7a8a" stroke-width="1.5"/>
+              <circle cx="38" cy="42" r="15" fill="none" stroke="#7d1426" stroke-width="2"/>
+              <circle cx="32" cy="37" r="3.2" fill="#ffe9a8"/><circle cx="44" cy="37" r="3.2" fill="#ffe9a8"/>
+              <circle cx="32" cy="37.5" r="1.4" fill="#3a0a12"/><circle cx="44" cy="37.5" r="1.4" fill="#3a0a12"/>
+              <path d="M38 44L40 48.5L45 49L41 52L42.5 57L38 54.2L33.5 57L35 52L31 49L36 48.5Z" fill="#7d1426"/>
+            </g>
+            <!-- WOUNDED overlay: bandage, crack, torn patch and scar marks -->
+            <g class="ov-wound">
+              <g transform="rotate(-22 30 30)"><rect x="18" y="26" width="26" height="7" rx="2" fill="#efe3c6" stroke="#b89b6a" stroke-width=".8"/><path d="M24 27V32M30 27V32M36 27V32" stroke="#b89b6a" stroke-width="1"/></g>
+              <path d="M52 30L47 39L53 45L48 54" stroke="#120d26" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="20" y="52" width="9" height="8" rx="1" fill="#c9b58a" transform="rotate(12 24 56)"/>
+              <path d="M21 53L28 59M28 53L21 59" stroke="#7a5a3a" stroke-width="1"/>
               <g id="scars"></g>
             </g>
-            <!-- reforged: armored steel body, horned helm, glowing eyes and a blade glint -->
-            <g class="g-forge">
-              <path d="M30 4C17 4 11 16 11 30V56C11 61 14 61 16 58C18 55 20 55 22 58C24 61 26 61 28 58C30 55 32 55 34 58C36 61 38 61 40 58C42 55 44 55 46 58C48 61 50 61 50 56V30C50 16 44 4 30 4Z" fill="#8c9bc9" stroke="#bfe9ff" stroke-width="2"/>
-              <path d="M14 18L8 2L24 12Z M46 18L52 2L36 12Z" fill="#ffc857" stroke="#7a5a10" stroke-width="1"/>
-              <path d="M14 20H46V30H14Z" fill="#4b567d"/>
-              <rect x="19" y="23" width="10" height="3" rx="1.5" fill="#7fd3ff"/><rect x="32" y="23" width="10" height="3" rx="1.5" fill="#7fd3ff"/>
-              <path d="M18 40H44M18 47H44" stroke="#bfe9ff" stroke-width="1.5" opacity=".7"/>
-              <path class="glint" d="M52 22L56 30L52 38L48 30Z" fill="#fff"/>
+            <!-- EMPOWERED overlay: gilded crown, rune sparks and a blade glint -->
+            <g class="ov-emp">
+              <path d="M26 14L29 3L34 10L38 1L42 10L47 3L50 14Z" fill="#ffc857" stroke="#7a5a10" stroke-width="1"/>
+              <circle cx="38" cy="8" r="1.8" fill="#ff5d73"/><circle cx="31" cy="10" r="1.3" fill="#7fd3ff"/><circle cx="45" cy="10" r="1.3" fill="#7fd3ff"/>
+              <path d="M26 14H50V17H26Z" fill="#c99a2e"/>
+              <circle cx="10" cy="30" r="1.8" fill="#ffc857"/><circle cx="68" cy="50" r="1.6" fill="#ffc857"/><circle cx="8" cy="60" r="1.2" fill="#ffc857"/>
+              <path class="glint" d="M68 22L71 29L68 36L65 29Z" fill="#fff"/>
+            </g>
             </g>
           </svg>
+          <div class="mname" id="mname"></div>
         </div>
         <div class="floaters" id="floaters"></div>
       </div>
@@ -384,7 +421,7 @@ var SCEN=[
  {id:"f_gap",ph:3,l:5,r:"4.1, 4.4",s:"A project delivers a new system on time and on budget, but six months later most staff still use the old process and the promised savings have not appeared. Which statement best explains the gap in the Standard's terms?",o:["The planned change was delivered, but implementation and adoption, which change management ensures, did not follow","The sponsor failed to approve the project budget","The future state was reached because the system is live","Change management is needed only once the benefits are realized"],w:"Project management delivers the planned change; change management ensures it is implemented and adopted. Without adoption, benefits are not realized and old behaviors can resume."}
 ];
 var QBY={};SCEN.forEach(function(q){QBY[q.id]=q;});
-var GKEY="ccmpBossV21Roster";
+var GKEY="ccmpBossV22Roster";
 
 var TAUNT={
  intro:["You think a few definitions make you a CCMP? Prove it."],
@@ -395,16 +432,22 @@ var TAUNT={
  aegis:["Your shield holds... for now."],
  enrage:["ENOUGH. Now I fight with scenarios the Standard warns about!"],
  low:["Impossible... I am only a glossary!"],
- ghost:["Banished! But more of them wait for you."],
- ghostMiss:["Ha! That one has haunted you before."],
+ ghost:["My minion! You will pay for that.","Fall back! ...I have more where that came from.","Defeated? It will return."],
+ ghostMiss:["Ha! My minion remembers your weakness."],
+ sum_haunt:["Rise, minion! You missed this one before.","I call upon a {s}! Remember this, practitioner?"],
+ sum_scar:["Back on your feet, {s}. Finish what you started.","My wounded {s} still has fight in it."],
+ sum_forge:["You beat this too easily. I have empowered my {s}.","Behold: an empowered {s}!"],
  fin:["One question remains. Make it count."],
  defeat:["The future state... realized. Go, practitioner."]
 };
 
 /* ---------------- roster (returning enemies) ---------------- */
 /* states: haunt = missed, never beaten; scar = beaten once, back to be tested; forge = mastered, back reforged and stronger */
-var ST={haunt:{icon:"\uD83D\uDC7B",name:"RETURNING ENEMY"},scar:{icon:"\uD83E\uDE79",name:"SCARRED ENEMY"},forge:{icon:"\u2694",name:"REFORGED ENEMY"}};
-var DEMO_ROSTER=[{id:"s_sponsor",s:"haunt",n:0},{id:"s_twocomp",s:"scar",n:1},{id:"T|Governance|0",s:"forge",n:0}];
+var ST={haunt:{icon:"\uD83D\uDD2E",name:"SUMMONED"},scar:{icon:"\uD83E\uDE79",name:"WOUNDED"},forge:{icon:"\uD83D\uDC51",name:"EMPOWERED"}};
+/* minion species by question type: definitions -> Inkling, applied scenarios -> Folio Mimic, roles and concepts -> Seal Sentinel */
+var SPECIES={ink:"Inkling",mimic:"Folio Mimic",seal:"Seal Sentinel"};
+function speciesOf(id){var p=id.split("|");if(p[0]==="T"||p[0]==="W")return "ink";var q=QBY[id];return q&&q.ph===1?"mimic":"seal";}
+var DEMO_ROSTER=[{id:"T|Governance|0",s:"haunt",n:0},{id:"s_ready",s:"scar",n:1},{id:"s_sponsor",s:"forge",n:0}];
 function loadRoster(){
   try{var s=localStorage.getItem(GKEY);if(s!==null){var a=JSON.parse(s);if(Array.isArray(a))return {list:a.map(function(x){return typeof x==="string"?{id:x,s:"haunt",n:0}:x;}),demo:false};}}catch(e){}
   return {list:DEMO_ROSTER.map(function(x){return {id:x.id,s:x.s,n:x.n};}),demo:true};
@@ -414,15 +457,15 @@ function clearRoster(){try{localStorage.removeItem(GKEY);}catch(e){}}
 function countStates(list){var c={haunt:0,scar:0,forge:0};list.forEach(function(x){c[x.s]++;});return c;}
 function rosterText(list){
   var c=countStates(list),p=[];
-  if(c.haunt)p.push(c.haunt+" \uD83D\uDC7B haunting");
-  if(c.scar)p.push(c.scar+" \uD83E\uDE79 scarred");
-  if(c.forge)p.push(c.forge+" \u2694 reforged");
+  if(c.haunt)p.push(c.haunt+" \uD83D\uDD2E summoned");
+  if(c.scar)p.push(c.scar+" \uD83E\uDE79 wounded");
+  if(c.forge)p.push(c.forge+" \uD83D\uDC51 empowered");
   return p.join(", ");
 }
 function ghostNote(){
   var g=loadRoster(),t=$("ghostNote");
-  if(!g.list.length){t.textContent="\uD83D\uDC7B No returning enemies. Anything you miss comes back, and anything you master returns stronger.";return;}
-  t.textContent="Returning enemies waiting: "+rosterText(g.list)+(g.demo?" (demo roster)":"")+". Haunting = missed. Scarred = beaten once, back to test you. Reforged = mastered, back stronger.";
+  if(!g.list.length){t.textContent="\uD83D\uDD2E No minions waiting. Anything you miss, the Warden will summon back; anything you master returns empowered.";return;}
+  t.textContent="\uD83D\uDD2E The Warden's minions waiting: "+rosterText(g.list)+(g.demo?" (demo roster)":"")+". Summoned = you missed it. Wounded = beaten once, back to test you. Empowered = mastered, back stronger.";
 }
 
 /* ---------------- question building ---------------- */
@@ -486,7 +529,7 @@ function newGame(){
   $("timerrow").classList.toggle("hidden",relaxed);
   taunt("intro");render();nextRound();
 }
-function taunt(k){var t=$("taunt");t.textContent=pick(TAUNT[k]);if(!RM){t.classList.remove("pop");void t.offsetWidth;t.classList.add("pop");}}
+function taunt(k,sp){var t=$("taunt");t.textContent=pick(TAUNT[k]).replace("{s}",sp||"minion");if(!RM){t.classList.remove("pop");void t.offsetWidth;t.classList.add("pop");}}
 
 function render(){
   var h="";for(var i=0;i<5;i++){h+='<span class="'+(i<G.hearts?"":"lost")+'">♥</span>';}
@@ -515,14 +558,15 @@ function nextRound(){
   var card=$("card");card.classList.remove("ghost","scar","forge","fin");
   if(st)card.classList.add(st==="haunt"?"ghost":st);else if(isRet)card.classList.add("ghost");
   if(r.kind==="finisher")card.classList.add("fin");
-  setMinion(st||(isRet?"haunt":null),entry.n||0);
   $("qtag").textContent="Round "+(G.done+1)+" of "+G.total;
-  $("qkind").textContent=st?(ST[st].icon+" "+ST[st].name):(isRet?"\uD83D\uDC7B RETURNED":KIND_LABEL[r.kind]);
+  var spc=(st||isRet)?speciesOf(r.id):null,spn=spc?SPECIES[spc]:"";
+  setMinion(st||(isRet?"haunt":null),entry.n||0,spc);
+  $("qkind").textContent=st?(ST[st].icon+" "+ST[st].name+" "+spn.toUpperCase()):(isRet?"\uD83D\uDD2E "+spn.toUpperCase()+" RETURNS":KIND_LABEL[r.kind]);
   var sub=$("qsub");
-  if(st==="haunt"){sub.textContent="You missed this before \u00B7 Lesson "+(r.l+1)+": "+LESSONS[r.l];sub.classList.remove("hidden");}
-  else if(st==="scar"){sub.textContent="You banished this once. It is back, scarred and testing you."+(entry.n?" Scars: "+entry.n:"");sub.classList.remove("hidden");}
-  else if(st==="forge"){sub.textContent="You beat this on the first try. It returns reforged: different angle, shorter fuse, no hints.";sub.classList.remove("hidden");}
-  else if(isRet){sub.textContent="You missed this a moment ago. Banish it.";sub.classList.remove("hidden");}
+  if(st==="haunt"){sub.textContent="The Warden summons "+(spn==="Inkling"?"an ":"a ")+spn+": a question you missed before \u00B7 Lesson "+(r.l+1)+": "+LESSONS[r.l];sub.classList.remove("hidden");}
+  else if(st==="scar"){sub.textContent="You beat this "+spn+" once. It is back, wounded and testing whether you really know it."+(entry.n?" Scars: "+entry.n:"");sub.classList.remove("hidden");}
+  else if(st==="forge"){sub.textContent="You beat this on the first try, so the Warden empowered it: different angle, shorter fuse, no hints, double XP.";sub.classList.remove("hidden");}
+  else if(isRet){sub.textContent="You missed this a moment ago. The Warden sends "+(spn==="Inkling"?"an ":"a ")+spn+" to press the attack.";sub.classList.remove("hidden");}
   else{sub.classList.add("hidden");}
   $("prompt").textContent=r.stem;
   var qb=$("quote");if(r.quote){qb.textContent=r.quote;qb.classList.remove("hidden");}else{qb.classList.add("hidden");}
@@ -531,6 +575,7 @@ function nextRound(){
   r.opts.forEach(function(o,i){var b=el("button","opt");b.type="button";b.innerHTML='<span class="k">'+(i+1)+'</span><span></span>';b.lastChild.textContent=o.text;b.addEventListener("click",function(){choose(i);});box.appendChild(b);});
   body.appendChild(box);
   if(r.kind==="finisher"){banner("FINISHING BLOW");taunt("fin");}
+  else if(spc){taunt("sum_"+(st||"haunt"),spn);bossAnim("cast");}
   startTimer(r.time);render();
 }
 
@@ -563,7 +608,7 @@ function timeout(){
 
 /* ---------------- resolution + juice ---------------- */
 function fx(id){var f=$(id);f.classList.remove("on");void f.offsetWidth;f.classList.add("on");}
-function bossAnim(c){var b=$("boss");b.classList.remove("hit","lunge");void b.offsetWidth;b.classList.add(c);setTimeout(function(){b.classList.remove(c);},600);}
+function bossAnim(c){var b=$("boss");b.classList.remove("hit","lunge","cast");void b.offsetWidth;b.classList.add(c);setTimeout(function(){b.classList.remove(c);},600);}
 function floater(txt,cls){
   var f=el("div","fl "+cls,txt);f.style.left=(30+Math.random()*60)+"%";f.style.top=(20+Math.random()*30)+"%";$("floaters").appendChild(f);
   setTimeout(function(){if(f.parentNode)f.parentNode.removeChild(f);},1150);
@@ -571,13 +616,14 @@ function floater(txt,cls){
 function banner(t){$("bannerTxt").textContent=t;var b=$("banner");b.classList.remove("on");void b.offsetWidth;b.classList.add("on");if(RM){b.style.opacity=1;setTimeout(function(){b.style.opacity=0;},1400);}}
 function shakeScreen(){var s=$("shakewrap");s.classList.remove("s");void s.offsetWidth;s.classList.add("s");}
 
-function setMinion(st,n){
+function setMinion(st,n,sp){
   var m=$("minion");
   if(!st){m.classList.add("hidden");return;}
-  m.classList.remove("hidden","m-haunt","m-scar","m-forge","poof","hurt");m.classList.add("m-"+st);
-  var t=$("scars");t.innerHTML="";for(var i=0;i<n;i++){var s=document.createElementNS("http://www.w3.org/2000/svg","path");s.setAttribute("d","M"+(22+i*7)+" 64l4 -8");s.setAttribute("stroke","#e8c27a");s.setAttribute("stroke-width","2");s.setAttribute("stroke-linecap","round");t.appendChild(s);}
+  m.className="minion m-"+st+" s-"+sp;void m.getBoundingClientRect();if(!RM)m.classList.add("summon");
+  $("mname").textContent=SPECIES[sp];
+  var t=$("scars");t.innerHTML="";for(var i=0;i<n;i++){var s=document.createElementNS("http://www.w3.org/2000/svg","path");s.setAttribute("d","M"+(44+i*6)+" 70l4 -8");s.setAttribute("stroke","#e8c27a");s.setAttribute("stroke-width","2");s.setAttribute("stroke-linecap","round");t.appendChild(s);}
 }
-function minionFx(c){var m=$("minion");m.classList.remove("poof","hurt");void m.getBoundingClientRect();m.classList.add(c);}
+function minionFx(c){var m=$("minion");m.classList.remove("poof","hurt","summon");void m.getBoundingClientRect();m.classList.add(c);}
 function finish(ok,info){
   if(G.locked)return;G.locked=true;
   var elapsed=G.relaxed?0:(Date.now()-G.start),crit=ok&&!G.relaxed&&G.dur>0&&elapsed<G.dur*0.3;
@@ -589,21 +635,25 @@ function finish(ok,info){
     var mult=G.streak>=5?2:(G.streak>=3?1.5:1),gain=Math.round(100*mult*(crit?1.5:1)*(r.mult||1)*sm);
     G.xp+=gain;if(crit)G.crits++;
     var tag="";
-    if(st==="haunt"){tag="\uD83D\uDC7B BANISHED! It comes back scarred next time. ";}
-    else if(st==="scar"){tag=(e.n+1>=2?"\uD83E\uDE79 LAID TO REST! ":"\uD83E\uDE79 A deeper scar. ");}
-    else if(st==="forge"){tag="\u2694 REFORGED ENEMY SLAIN! ";}
-    else if(e.ret){tag="\uD83D\uDC7B BANISHED! ";}
+    var mn=spooky?SPECIES[speciesOf(r.id)]:"";
+    if(st==="haunt"){tag="\uD83D\uDD2E "+mn.toUpperCase()+" DEFEATED! It will return wounded. ";}
+    else if(st==="scar"){tag=(e.n+1>=2?"\uD83E\uDE79 "+mn.toUpperCase()+" DESTROYED for good! ":"\uD83E\uDE79 Another wound. It will be back once more. ");}
+    else if(st==="forge"){tag="\uD83D\uDC51 EMPOWERED "+mn.toUpperCase()+" SLAIN! ";}
+    else if(e.ret){tag="\uD83D\uDD2E "+mn.toUpperCase()+" DEFEATED! ";}
     msg=(tag||(crit?"CRIT! ":"Direct hit! "))+"+"+gain+" XP";
     if(e.ghost){G.banished++;G.results.push({id:r.id,st:st,n:e.n||0,ok:true});}
     else if(!e.ret&&!G.missedIds[r.id]&&(r.kind==="strike"||r.kind==="scenario"))G.mastered.push(r.id);
     if(G.streak%3===0&&G.hints<2){G.hints++;msg+=" \u00B7 +1 Hint";}
     if(G.streak%5===0&&G.aegis<1){G.aegis++;msg+=" \u00B7 +1 Aegis";}
     head.className="head good";bossAnim("hit");$("boss").classList.add("flashhit");setTimeout(function(){$("boss").classList.remove("flashhit");},120);
-    floater((spooky?(st==="forge"?"SLAIN ":"BANISHED "):"-")+gain+(crit?" CRIT":""),crit?"crit":"gold");fx("vigGold");
+    floater((spooky?(st==="forge"?"SLAIN ":"DEFEATED "):"-")+gain+(crit?" CRIT":""),crit?"crit":"gold");fx("vigGold");
     if(spooky)minionFx("poof");
     taunt(e.ghost?"ghost":(crit?"crit":((1-G.done/G.total)<.25?"low":"hit")));
   } else {
-    G.streak=0;G.wrong++;var q=G.q[G.phase];q.shift();q.push({id:r.id,ret:true});
+    G.streak=0;G.wrong++;var q=G.q[G.phase];q.shift();
+    /* a missed question returns before the Finishing Blow, never after it */
+    var fi=-1;for(var qi=0;qi<q.length;qi++){if(q[qi].id.indexOf("f_")===0){fi=qi;break;}}
+    if(fi>=0)q.splice(fi,0,{id:r.id,ret:true});else q.push({id:r.id,ret:true});
     if(!G.missedIds[r.id]){G.missedIds[r.id]=1;G.missedOrder.push(r.id);}
     if(e.ghost)G.results.push({id:r.id,st:st,n:e.n||0,ok:false});
     var timeoutHit=!!info.timeout;
@@ -673,8 +723,8 @@ function endGame(won){
     shuffle(G.mastered).slice(0,2).forEach(function(id){add(id,"forge",0);});
     var order={haunt:0,scar:1,forge:2};next.sort(function(x,y){return order[x.s]-order[y.s];});
     next=next.slice(0,8);saveRoster(next);
-    var gi=$("ghostInfo"),msg="Enemies defeated from the roster this fight: "+G.banished+" of "+G.ghostsStart+". ";
-    msg+=next.length?("Returning next time: "+rosterText(next)+"."):"No returning enemies. Clean sweep.";
+    var gi=$("ghostInfo"),msg="\uD83D\uDD2E Minions from the roster defeated: "+G.banished+" of "+G.ghostsStart+". ";
+    msg+=next.length?("The Warden will summon next time: "+rosterText(next)+"."):"No minions left to summon. Clean sweep.";
     gi.textContent=msg;
     var sc=$("scroll");sc.innerHTML="";
     if(!G.missedOrder.length)sc.appendChild(el("div","it","Nothing missed. Flawless."));
