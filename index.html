@@ -468,7 +468,7 @@ function fill(sayH,before,after,answer,chips,ref,hook,doneSay){
     });
   };
 }
-var HUES=["#8b7bff","#4ade9b","#ffc857","#ff8fa3","#6ec6ff","#ffa24d"];
+var HUES=["#8b7bff","#4ade9b","#ffc857","#ff8fa3","#6ec6ff","#ffa24d","#ff6a4a"];
 function reward(i){
   var L=LESSONS[i];
   return function(){
@@ -522,7 +522,7 @@ function journey(){
    ========================================================= */
 var LESSONS=[
  {title:"The journey from here to there",badge:"Pathfinder",
-  recap:["The future state is reached when <b>benefits are realized</b>, not at go-live.","The <b>vision</b> describes the future state.","Change management is the structured way to get people there.","It makes the dip <b>shallower</b>, recovery <b>faster</b>, and benefits and sustainability <b>more likely</b> (8 items, &sect;4.1)."],
+  recap:["The future state is reached when <b>benefits are realized</b>, not at go-live.","The <b>vision</b> describes the future state.","Change management is the structured way to get people there.","It makes the dip <b>shallower</b>, recovery <b>faster</b>, and benefits and sustainability <b>more likely</b> (8 items, &sect;4.1).","Change is a <b>process, not an event</b>; it is rarely linear, and without change management old behaviors can return."],
   steps:[
    pretest("Before I teach you anything, a gut check. Your team launches a new expense app on Friday. <b>When is the change actually &ldquo;done&rdquo;?</b> Go with your instinct.",["When the app goes live","When everyone has finished training","When the promised benefits are actually happening","When the project team disbands"],2,"The Standard has a precise answer: the future state is reached when the benefits have been realized."),
    journey,
@@ -539,6 +539,11 @@ var LESSONS=[
      {t:"Yes, but let's send a thank-you email.",ok:false,fb:"Thanks are nice, but the change is not done at go-live."}],
      "That is the answer a sponsor needs to hear from you. One more step to lock it in."),
    fill("Last test. Complete the Standard's sentence from memory.","The <b>future state</b> is the condition at the time when the","have been realized.","benefits",["benefits","training","requirements","risks"],"3.3","Change = A to B. Vision = the picture of B. Change management = the structured way to get people to B.","Keep that hook in your pocket. It covers four definitions at once."),
+   quick("Three truths about the road itself (&sect;4.1).",[
+     {p:"How does the Standard describe change?",o:["A transitional process with multiple and varied events","A single event that happens at go-live","A project milestone","A communication campaign"],e:"Change is not a single event but a transitional process with multiple and varied events moving the organization from the current state to the future state."},
+     {p:"Months after go-live, staff drift back to the old spreadsheets. What does the Standard warn about this?",o:["Without change management, adoption can fail and old behaviors resume","It is a normal part of sustainability","It means the vision was too short","It only happens when the budget runs out"],e:"Especially without change management, adoption can fail and old behaviors resume. Stakeholders must begin to behave differently for the change to be adopted."},
+     {p:"Which statement about the transition matches the Standard?",o:["A typical transition is not one-directional, linear or smooth","Performance rises steadily from go-live","Disruption happens only right after go-live","The transition ends when training ends"],e:"The dip can occur at various times, and a typical transition is not one-directional, linear or smooth."}],
+     "Good. Now what change management does about that dip."),
    sort("Back to the dip. The Standard lists <b>eight things</b> change management can do to soften it and raise the odds of success. Sort each claim: is it on the Standard's list?",["On the list","Not on the list"],[
      {t:"Increase organizational readiness, flexibility and adaptability.",b:"On the list",e:"First on the list: readiness, flexibility and adaptability."},
      {t:"Minimize the depth of any performance and productivity decline.",b:"On the list",e:"Change management makes the dip shallower."},
@@ -604,6 +609,11 @@ var LESSONS=[
      {p:"A department head tells her team why the change matters, gets them ready, and helps fold the new way into daily operations. Which role?",o:["Change Leader","Change Agent","Change Management Lead","Change Management Practitioner"],e:"Change Leaders visibly and actively promote the change, ready their teams and support integration into regular operations."}],
      "Nicely done. Last word to complete."),
    fill("Complete the Standard's wording from memory.","The Change Management","is accountable and responsible for the change strategy.","Lead",["Lead","Practitioner","Agent","Team"],"4.6","Lead = strategy. Practitioner = tools. Sponsor = money and mandate. Leaders lead by example. Agents are trusted peers.","That hook sorts all six roles."),
+   quick("Three details the exam likes (&sect;4.6).",[
+     {p:"Which list matches what the Change Management Lead does?",o:["Assesses the change, outlines a change plan, implements change management and evaluates its outcomes","Approves funding, defines success and champions the change","Coordinates and tracks tools without owning the strategy","Models new behaviors and gives peer feedback"],e:"The Lead assesses the change, outlines a change plan, implements change management and evaluates change management outcomes."},
+     {p:"According to the Standard, a key responsibility of change management professionals is:",o:["Coaching leaders and providing a roadmap for change leadership activities","Approving the change budget","Owning the project schedule","Managing vendor contracts"],e:"A key responsibility is coaching leaders and providing a roadmap for change leadership activities."},
+     {p:"Who defines and champions the overall change goals, scope and definition of success?",o:["The sponsor","The Change Management Practitioner","The change agents","The Change Management Team"],e:"The sponsor defines and champions the overall goals, scope and definition of success, and influences peers and senior leaders."}],
+     "Sharp. Two more groups to meet."),
    reveal("Two more groups the Standard mentions around the core roles. Tap each card.",[
      {t:"Advisory committee",q:"Who warns the team about change risks?",d:"Individuals specifically selected to advise the project team on potential change risks. The Change Management Team may also engage people outside the change team to help assess change effects, prioritize tasks, give feedback on the strategy, plan and tactics, and support the change at the stakeholder level.",r:"4.6"},
      {t:"Change network",q:"What do all the extra roles form together?",d:"Roles may have different names in different organizations. Additional or consolidated roles may be needed for complex changes, and together they form a change network.",r:"4.6"}],
@@ -640,6 +650,9 @@ var LESSONS=[
      {t:"Competency",d:"The collection of knowledge, skills, and abilities"}],
      "Exact words matched. One last blank to fill."),
    fill("Complete the Standard's wording from memory.","Change","is an event or condition that, if it occurs, may have an effect on the change benefits.","risk",["risk","impact","saturation","readiness"],"3.6","Impact = what changes. Risk = what could go wrong. Readiness = are they prepared. Saturation = too much at once. Competency = can they do it.","Five terms, five hooks."),
+   quick("One quick check before you size a change (&sect;4.3).",[
+     {p:"You're told the change is simply &ldquo;the CRM project.&rdquo; What does the Standard say about defining a change this way?",o:["A name alone is often incomplete; the definition should rest on an analysis of change variables","It is enough if the sponsor approves it","Changes should be defined only by their budget","Only the vendor can define the change"],e:"Defining a change by the name of a project, initiative or update is often incomplete. The definition must be based on an analysis of change variables."}],
+     "Right. Now the variables themselves."),
    sort("To size a change, the Standard looks at two things: the <b>change variables</b> (how big and complex the change is) and the <b>organization</b> (what makes this group of people unique). Sort each factor.",["Change variable","The organization"],[
      {t:"Technological complexity",b:"Change variable",e:"Technological complexity is a change variable."},
      {t:"Number and type of impacted stakeholder groups",b:"Change variable",e:"Who and how many are affected is a change variable."},
@@ -669,7 +682,7 @@ var LESSONS=[
      "A year later, people still use the app (sustainability)"],
      "Chain forged. That order is the heart of the Standard's logic.","Behave, then Result, then Payoff, then Persist: Adoption, Outcome, Benefit, Sustainability."),
    quick("Two quick checks.",[
-     {p:"What does the Standard call the first step toward benefits realization?",o:["Adoption by impacted stakeholders","Go-live of the new system","Completing training","Approval of the business case"],e:"Achieving adoption of planned changes by impacted stakeholders is the first step toward benefits realization."},
+     {p:"What does the Standard call the first step toward benefits realization?",o:["Adoption by impacted stakeholders","Go-live of the new system","Completing training","Approval of the business case"],e:"Achieving adoption of planned changes by impacted stakeholders is the first step toward benefits realization (the Standard says this in &sect;5.4.1)."},
      {p:"Which term is “the ability to maintain the future state”?",o:["Sustainability","Readiness","Competency","Adoption"],e:"Sustainability is the ability to maintain the future state."},
      {p:"According to the Standard, what is <b>benefit realization</b>?",o:["The achievement of the expected outcomes of a change","The approval of the business case","The go-live of the new system","The handover to operations"],e:"Benefit realization is the achievement of the expected outcomes of a change (&sect;3.2)."}],
      "Good. Final match."),
@@ -705,8 +718,13 @@ var LESSONS=[
      {p:"True or false: the Standard requires you to follow its activity lists in order.",o:["False. They are lists, not a recommended execution sequence","True. Follow them in order"],e:"The Standard is method-neutral and describes generally accepted practice. The activity lists are not a recommended execution sequence."}],
      "Last blank to fill."),
    fill("Complete the Standard's wording from memory.","Project management delivers the planned change; change management ensures the delivered change is","and adopted.","implemented",["implemented","designed","budgeted","tested"],"4.4","PM builds it. CM gets it used. Scale the effort by how big the change is, and how ready the organization is.","That is the whole lesson in one line."),
+   quick("Three integration details (&sect;4.3&ndash;4.4).",[
+     {p:"Why should project and change management plans be integrated into one overall plan?",o:["Project milestones and change management activities may trigger one another","Change management ends when the project closes","Only one discipline needs a plan","The vendor requires a single plan"],e:"Plans should be integrated because project milestones and change management activities may trigger one another."},
+     {p:"Which of these is a change management focus, according to the Standard?",o:["Providing input for future change initiatives","Controlling project scope","Managing the project budget","Scheduling technical delivery"],e:"Change management focuses on influencing behavior and culture, facilitating new ways of working, tracking and enabling benefits realization, and providing input for future change initiatives."},
+     {p:"The overlap between project and change management varies with factors such as:",o:["Organizational structure, type of change, methodologies, competency and capability maturity","The sponsor's seniority only","The training budget only","The number of change agents only"],e:"The degree of overlap and interdependency varies with organizational structure, type of change, methodologies used, competency and capability maturity."}],
+     "Solid. Now the opening pages of the Standard."),
    reveal("Before the definitions, the Standard opens with three short sections. Tap each card.",[
-     {t:"What the Standard is",q:"Why does it exist?",d:"A reference for professional knowledge and understanding of change management. It describes the knowledge, norms, processes, tasks and skills practitioners need, and its practices are in line with what the CCMP exam assesses.",r:"Introduction"},
+     {t:"What the Standard is",q:"Why does it exist?",d:"A reference for professional knowledge and understanding of change management. It describes the knowledge, norms, processes, tasks and skills practitioners need, and its practices are in line with what the CCMP exam assesses. Individuals benefit through more effective change and career growth from an objective endorsement of their skills; organizations through better adoption, effectiveness and sustainability, and an objective way to assess skills for hiring, training and consulting.",r:"Introduction"},
      {t:"Scope",q:"Who and what does it apply to?",d:"Any type of organization (public, private or community) and any type of change, regardless of complexity, size, duration, geography or culture. It is scalable, and it gives high-level descriptions of terms, concepts and processes.",r:"1"},
      {t:"Normative references",q:"Which documents does it lean on?",d:"Two documents are indispensable for applying it: the ACMP Statement of Change Management (Appendix A) and ISO 21500:2012, Guidance on project management.",r:"2"}],
      "All three revealed. Quick check."),
@@ -715,6 +733,40 @@ var LESSONS=[
      {p:"Which two documents does the Standard list as normative references?",o:["The ACMP Statement of Change Management and ISO 21500 Guidance on project management","The PMBOK Guide and ITIL","ISO 9001 and the ACMP Code of Ethics","The CCMP Candidate Handbook and ISO 31000"],e:"The ACMP Statement of Change Management (Appendix A) and ISO 21500:2012 Guidance on project management."}],
      "Both right. Level 1 now covers the Standard from its first page through section 4."),
    function(){reward(5)();}
+  ]},
+ {title:"Vision, alignment and readiness",badge:"Keeper of the Vision",
+  recap:["<b>Strategic planning</b> sets the vision; <b>change management</b> drives individual and collective adoption so benefits and ROI arrive.","A good vision is <b>consistent, achievable, inspiring and easily understood</b>, and it gives direction, names expected results, aligns stakeholders and guides decisions.","Change is managed at the <b>organizational and individual</b> levels, with accountability at both.","Keep people, processes, systems and structures <b>aligned</b> to a common vision; use readiness insight to get ahead of resistance."],
+  steps:[
+   pretest("A director wants to skip the vision and jump straight to training plans. <b>What does the Standard say the vision does for a change?</b>",["Provides direction, names expected results and benefits, aligns stakeholders and guides decisions","Nothing; it is a nice-to-have slogan","It replaces the change management plan","It is only needed for the project charter"],0,"The vision is the first link between strategic planning and change management, and it does four jobs."),
+   reveal("Strategic planning meets change management (&sect;4.2). Tap each card.",[
+     {t:"The link",q:"Where does the vision come from?",d:"Strategic planning establishes a vision and determines the future state and the changes needed. Change management drives individual and collective adoption, ensuring the expected benefits and return on investment.",r:"4.2"},
+     {t:"What a vision describes",q:"What goes in it?",d:"An aspirational, future-focused statement that typically describes why the change is needed and what the future state will be like, and sometimes the risks to the organization if the change is not successful.",r:"4.2"},
+     {t:"What a vision does",q:"Why does it matter?",d:"Gives clarity of direction and focus; identifies high-level results and expected benefits; sets the stage for leaders to align stakeholders to a common plan; guides decision making, communications and engagement.",r:"4.2"},
+     {t:"What leaders must say",q:"What makes a vision work?",d:"Leaders must articulate a consistent, achievable, inspiring and easily understood vision that guides the organization to measurable achievement of expected benefits.",r:"4.2"}],
+     "All four revealed. Now the two levels of change."),
+   sort("Change is managed at <b>two levels</b> (&sect;4.5). Sort each focus to its level.",["Organizational level","Individual level"],[
+     {t:"Current cultural attributes that may support or impede the change",b:"Organizational level",e:"Culture is assessed at the organizational level."},
+     {t:"Willingness, ability, knowledge, skills and time capacity to transition",b:"Individual level",e:"These belong to each individual."},
+     {t:"Prioritizing change initiatives to monitor fatigue and saturation and build change agility",b:"Organizational level",e:"Portfolio prioritization is organizational."},
+     {t:"Perspectives, biases, motivations, resistance and reactions",b:"Individual level",e:"These are individual."},
+     {t:"New or modified processes, systems, policies, rewards and performance indicators",b:"Organizational level",e:"The work environment of the future state is organizational."},
+     {t:"Sponsorship and leadership needs, and coaching through personal transition",b:"Individual level",e:"Each person's need for sponsorship, leadership and coaching is individual."},
+     {t:"Shared vision and strategic intent for the change",b:"Organizational level",e:"The shared vision is organizational."},
+     {t:"Structure and roles needed to support and reinforce the change",b:"Organizational level",e:"Structure and roles are organizational."}],
+     "Sorted. And remember: individual behavior change is essential to the organization's return on investment, so set measures of accountability at <b>both</b> levels."),
+   reveal("Alignment and readiness (&sect;4.7&ndash;4.8). Tap each card.",[
+     {t:"Alignment",q:"What must leaders line up?",d:"Leaders need clarity of purpose and focus to align people, processes, systems and structures, and contingency plans to detect and fix alignment issues before, during or after the change. Success is more likely when these stay continually aligned to a common vision.",r:"4.7"},
+     {t:"Culture",q:"What environment should leaders create?",d:"One where followers have the necessary time and space to engage in and become comfortable with the new ways of working. Change capacity and capability vary greatly between organizations.",r:"4.7"},
+     {t:"Readiness",q:"Why focus on it?",d:"A goal of change management is an organization ready to implement and adopt the change. A readiness focus can foster engagement, enhance morale, improve the likelihood of success and equip stakeholders for the journey.",r:"4.8"},
+     {t:"Insight and foresight",q:"How does it help with resistance?",d:"Change management processes give insight and foresight into the sources and causes of potential barriers, so you can develop strategies to overcome resistance or mitigate its impact.",r:"4.8"}],
+     "All revealed. Quick checks."),
+   quick("Three quick checks.",[
+     {p:"According to the Standard, leaders should develop contingency plans to:",o:["Detect and remediate alignment issues before, during or after the change","Replace the sponsor if needed","Cancel the change if resistance appears","Reduce the training budget"],e:"Contingency plans detect and remediate alignment issues that may occur before, during or after the change."},
+     {p:"Which vision would the Standard favor?",o:["A consistent, achievable, inspiring and easily understood vision","A detailed technical vision revised every month","A confidential vision for executives only","A vision that lists every task in the plan"],e:"Leaders must articulate a consistent, achievable, inspiring and easily understood vision."},
+     {p:"A practitioner reviews whether reward systems will reinforce the new process. Which level is this?",o:["Organizational level","Individual level","Project level","Vendor level"],e:"Rewards, policies and performance indicators are organizational-level concerns."}],
+     "Last blank."),
+   fill("Complete the Standard's wording from memory.","Success is more likely when the organization's structure, processes and people are continually","to a common vision.","aligned",["aligned","assigned","trained","reported"],"4.7","Vision points the way. Alignment keeps everyone on it. Readiness tells you who is ready to walk it.","That is section 4's ending in one line."),
+   function(){reward(6)();}
   ]}
 ];
 
@@ -741,7 +793,7 @@ function showTitle(){
   $("startBtn").textContent=all?"Enter the dungeon":"Skip to the boss fight";
   $("startBtn").className=all?"btn":"btn ghost";
   $("learnBtn").onclick=function(){openLesson(all?0:nextI);};
-  $("learnLine").textContent=all?"Training complete: all 6 lessons passed.":"Recommended: "+n+" of "+LESSONS.length+" lessons done. Learn first, then fight.";
+  $("learnLine").textContent=all?"Training complete: all "+LESSONS.length+" lessons passed.":"Recommended: "+n+" of "+LESSONS.length+" lessons done. Learn first, then fight.";
   var b=getBest();$("bestLine").textContent=b?("Best boss score on this device: "+b+" XP"):"";
 }
 function goBoss(){location.href="boss.html";}
