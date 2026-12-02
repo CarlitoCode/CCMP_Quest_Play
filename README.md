@@ -4,4 +4,4 @@ Play it here: https://carlitocode.github.io/CCMP_Quest_Play/
 
 A learn-then-fight study game for the CCMP exam, built on the ACMP Standard for Change Management 2.0. Level 1 covers the Standard's scope, terms, roles and core concepts (§1–4): seven lessons, then the boss fight against Ashveil, Warden of Definitions (`boss.html`). Progress, the best score and the minion roster are saved in your browser on each device.
 
-Design reviews (mockups, kept for reference): `boss-v2/`, `boss-v3/`, `boss-v4/`, `minions-v5/`, `encounters-v6/`, `cinematic-v7/` (minion redesign, fly-away encounters, call-outs and the Phase 2 cinematic, in review: https://carlitocode.github.io/CCMP_Quest_Play/cinematic-v7/).
+Design reviews (mockups, kept for reference): `boss-v2/`, `boss-v3/`, `boss-v4/`, `minions-v5/`, `encounters-v6/`, `cinematic-v7/` (minion redesign, fly-away encounters, call-outs and the Phase 2 cinematic), `perf-v8/` (performance build: the arena art is pre-painted so phones stay smooth, in review: https://carlitocode.github.io/CCMP_Quest_Play/perf-v8/).
