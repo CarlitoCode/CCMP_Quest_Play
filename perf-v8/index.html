@@ -627,12 +627,16 @@ body:has(.enraged) .gdefs .sf1{stop-color:#3e1a12}body:has(.enraged) .gdefs .sf2
 
 /* ===== v8 renderer: pre-rendered art layers, animate transform/opacity only ===== */
 .boss image{pointer-events:none}
-.boss .dragon,.enraged .boss .dragon,.boss.flashhit .dragon{filter:none!important}
+.boss .dragon,.enraged .boss .dragon{filter:none!important}
 .boss .maw,.boss .eyeflame,.enraged .boss .eyeflame,.boss .breath,.boss .cracks,.enraged .boss .cracks,.boss .furnace{filter:none!important}
 .boss .skyshadow{filter:none!important}
 .boss .gcracks{display:none}
-/* the hit flash: a bright copy fades instead of a brightness filter */
-.boss.flashhit .dragon{opacity:.82}
+/* Phase 2 entrance ("rear") used to replay after every hit, take-off and landing, because those
+   temporarily replace the dragon's animation. The cinematic now provides the entrance, so it is a no-op. */
+@keyframes rear{}
+/* hit flash: brief brightness on the dragon only (120 ms), never while it is away */
+.boss.flashhit .dragon{filter:brightness(2)!important}
+.away .boss.flashhit .dragon,.takeoff .boss.flashhit .dragon{filter:none!important}
 /* two baked frames crossfade to keep fire and lava alive */
 .boss .xb{animation:xfade 1.3s ease-in-out infinite alternate}
 .boss .lavapool .xb,.boss .lavafront .xb{animation-duration:2.4s}
