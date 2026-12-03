@@ -295,6 +295,11 @@ h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:.01em;color:#f6f2f
 .rv,.bk,.chip{border-radius:8px;border-color:#434a94}
 .rv .tap{font-family:var(--serif);font-style:italic}
 .item,.hook,.chain .link-i{border-radius:8px;font-family:var(--serif)}
+
+.lvtabs{display:flex;gap:8px;justify-content:center;margin:10px 0 12px;flex-wrap:wrap}
+.lvtabs button{font:inherit;font-size:.82rem;letter-spacing:.04em;padding:8px 14px;border-radius:999px;border:1px solid rgba(201,162,74,.35);background:rgba(20,16,32,.55);color:#cfc6e8;cursor:pointer}
+.lvtabs button.on{background:linear-gradient(180deg,#3a2a5a,#2a1e44);border-color:#c9a24a;color:#ffe7a8;box-shadow:0 0 0 1px rgba(201,162,74,.25),0 4px 14px rgba(0,0,0,.35)}
+.lvtabs button .lk{opacity:.7;font-size:.72rem;margin-left:6px}
 </style>
 </head>
 <body>
@@ -303,6 +308,7 @@ h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:.01em;color:#f6f2f
 <!-- TITLE -->
 <section id="title">
   <div class="sub">CCMP Quest &middot; Level 1</div>
+  <div class="lvtabs" id="lvtabs" role="group" aria-label="Choose a level"><button type="button" data-lv="0">Level 1 &middot; Ashveil</button><button type="button" data-lv="1">Level 2 &middot; The Seer</button></div>
   <div class="bannerframe"><img src="ashveil.jpg" width="1100" height="500" alt="Ashveil, a battle-scarred dragon with torn wings, under a stormy ember sky"></div>
   <h1>Ashveil, Warden of Definitions</h1>
   <p class="small">Standard for Change Management &sect;1&ndash;4: scope, terms, roles and core concepts</p>
@@ -1440,6 +1446,236 @@ var LESSONS=[
 /* =========================================================
    TITLE / MENU
    ========================================================= */
+/* =========================================================
+   LEVEL 2 LESSONS: §5.1 Evaluate Change Impact and Organizational Readiness
+   (wording follows the Standard, 2nd ed.)
+   ========================================================= */
+var LESSONS2=[
+ {title:"Look before you leap",badge:"Far-Seer",
+  recap:["&sect;5.1 has two purposes: review how the change will <b>impact</b> the organization, and establish whether it is <b>ready and able</b> to adopt it.","The evaluation begins <b>before</b> change management strategies and plans are formulated.","Each output should come from <b>wide and proactive consultation</b>.","Processes may be <b>revisited</b> as new insight is gained."],
+  steps:[
+   pretest("Your sponsor wants a change strategy on her desk by Monday. Nobody has looked at impacts or readiness yet. <b>What should come first?</b>",["Evaluate the change's impact and the organization's readiness","Write the communication plan","Book the training rooms","Announce the go-live date"],0,"The Standard says the evaluation of effects and readiness for change should begin <b>before</b> formulating change management strategies and plans (&sect;5.1)."),
+   reveal("Section 5.1 sets the stage for everything after it. Tap each card.",[
+     {t:"Purpose one",q:"What will the change do to us?",d:"Review the overall change and how it will impact the organization.",r:"5.1"},
+     {t:"Purpose two",q:"Can we take it?",d:"Establish whether the organization is ready and able to adopt the proposed change.",r:"5.1"},
+     {t:"Timing",q:"When does the evaluation start?",d:"The evaluation of effects and readiness for change should begin before formulating change management strategies and plans.",r:"5.1"},
+     {t:"Consultation",q:"Who shapes the outputs?",d:"Each process output should be the product of wide and proactive consultation, to close the gap between the strategic intent and the strategies and plans that will achieve the expected benefits.",r:"5.1"}],
+     "Four cards revealed. Now the six goals the evaluation serves."),
+   sort("The Standard lists <b>six goals</b> for the evaluation processes. Sort each: is it one of the six?",["One of the six","Not on the list"],[
+     {t:"Define the change and why it is required.",b:"One of the six",e:"Goal 1: define the change and why it is required."},
+     {t:"Develop and communicate a vision of the future state.",b:"One of the six",e:"Goal 2: develop and communicate a vision of the future state."},
+     {t:"Choose the software vendor.",b:"Not on the list",e:"Vendor selection is not one of the evaluation goals."},
+     {t:"Determine the key stakeholders involved and who will be affected.",b:"One of the six",e:"Goal 3: determine the key stakeholders and who will be affected."},
+     {t:"Assess the organization's culture, capacity and readiness for change.",b:"One of the six",e:"Goal 4: assess culture, capacity and readiness."},
+     {t:"Book trainers and training rooms.",b:"Not on the list",e:"Training logistics come later, from the learning work."},
+     {t:"Assess whether change leaders understand and are committed to the change.",b:"One of the six",e:"Goal 5: assess whether change leaders understand and are committed."},
+     {t:"Assess the risks and likelihood of success to identify actions that promote progress.",b:"One of the six",e:"Goal 6: assess risks and likelihood of success."},
+     {t:"Approve the project budget.",b:"Not on the list",e:"Budget approval is not one of the six goals."}],
+     "All six found. Each one becomes a process in &sect;5.1."),
+   quick("Two checks on how the evaluation runs.",[
+     {p:"Why should each evaluation output come from wide and proactive consultation?",o:["To close the gap between the strategic intent and the strategies and plans that will achieve the expected benefits","To speed up approval of the project budget","To remove the need for a sponsor","So the processes never have to be revisited"],e:"Wide, proactive consultation closes the gap between strategic intent and the strategies and plans that will achieve the benefits."},
+     {p:"Halfway through the evaluation, new insight about the change appears. What does the Standard say?",o:["It may be valuable to revisit some of the processes","Each process runs once and is then closed","Skip straight to implementation","Restart the project charter from scratch"],e:"It may be valuable to revisit some of the processes as new insight is gained about the change."}],
+     "Good. One line to lock it in."),
+   fill("Complete the Standard's wording from memory.","The evaluation of effects and readiness for change should begin","formulating change management strategies and plans.","before",["before","after","during","instead of"],"5.1","Look first, plan second: impact and readiness come before strategy.","Sealed. The Seer watches those who rush. You did not."),
+   function(){reward(0)();}
+  ]},
+ {title:"Name the change, and say why",badge:"Truthspeaker",
+  recap:["<b>Define the Change</b> discerns and specifies the change the organization intends to adopt to meet a strategic objective.","A clearly defined change is needed to determine the <b>approach</b> to implement it.","The <b>Case for Change</b> explains the current opportunity, risks or consequences, and benefits.","It must describe the <b>consequences of not changing</b>; a misunderstood or incomplete rationale may be one of the biggest risks to adoption."],
+  steps:[
+   pretest("Staff keep asking, <b>&ldquo;Why are we even doing this?&rdquo;</b> How serious is that, according to the Standard?",["A misunderstood or incomplete change rationale may be one of the biggest risks to adoption","It is normal and needs no action","It only matters after go-live","It is a training problem"],0,"A misunderstood or incomplete change rationale may be one of the biggest risks in successfully gaining stakeholder adoption (&sect;5.1.2)."),
+   reveal("<b>Define the Change</b> asks fundamental questions. Tap each card to see one.",[
+     {t:"Reach",q:"How far does it spread?",d:"Will the change be departmental or enterprise-wide?",r:"5.1.1"},
+     {t:"Orientation",q:"What kind of change is it?",d:"Will the change be people-, process-, or technology-oriented?",r:"5.1.1"},
+     {t:"Context",q:"What else is going on?",d:"Is the change part of, or in conjunction with, other changes happening in the organization?",r:"5.1.1"},
+     {t:"Size",q:"How deep does it go?",d:"Will the change be considered transformational or incremental?",r:"5.1.1"},
+     {t:"Structure",q:"What happens to the organization?",d:"How will the organization and its structure be affected by the change?",r:"5.1.1"}],
+     "Five questions. Answer them, and you can choose the approach."),
+   scenario("You draft the <b>Case for Change</b> for a new scheduling system. Which draft follows the Standard?",[
+     {t:"It explains the current opportunity, the risks or consequences, the expected benefits, and what happens if we do not change.",ok:true,fb:"Right. The Case for Change explains the opportunity, risks or consequences, and benefits, and clearly describes the consequences of not changing."},
+     {t:"It lists the system's features and the go-live date.",ok:false,fb:"Features and dates do not explain why the change is required."},
+     {t:"It describes the benefits only, so people stay positive.",ok:false,fb:"Benefits alone are not enough. It should include a clear description of the consequences of not changing."},
+     {t:"It names the people who are resisting.",ok:false,fb:"A Case for Change explains the why. It is not a list of resisters."}],
+     "That draft will hold up when staff ask why."),
+   quick("Three checks on inputs, outputs and purpose.",[
+     {p:"What is the purpose of Define the Change?",o:["To discern and specify the change the organization intends to adopt to meet a strategic objective","To explain the consequences of not changing","To develop the organization's operating state after the change","To list every stakeholder by name"],e:"Define the Change discerns and specifies the change the organization intends to adopt to meet a strategic objective."},
+     {p:"Which is an output of Determine Why the Change is Required?",o:["Case for Change","Vision Statement","Stakeholder Analysis","Culture Assessment"],e:"Determine Why the Change is Required produces the Case for Change, plus an updated Business Case and Project Charter."},
+     {p:"Which is an output of Define the Change?",o:["Change Definition","Case for Change","Sponsor Assessment","Learning Needs Assessment"],e:"Define the Change produces the Change Definition and an updated Project Charter."}],
+     "Solid. One last word."),
+   fill("Complete the Standard's wording from memory.","The Case for Change should include a clear description of the consequences of","changing.","not",["not","fast","partly","over"],"5.1.2","What is changing, why, and what happens if we stand still.","Sealed. A clear why is the first defence against resistance."),
+   function(){reward(1)();}
+  ]},
+ {title:"Vision, governance and goals",badge:"Pathsetter",
+  recap:["The <b>Vision Statement</b> describes a common direction so stakeholders can envision the future state in operation and foresee its value.","It is developed in consultation with <b>program leadership</b> to ensure alignment.","Roles and responsibilities come with a <b>governance structure</b> to guide decisions, monitor progress and ensure alignment.","Goals are <b>tangible, concrete, measurable and manageable</b>, and focus on results, not on tracking the change process."],
+  steps:[
+   pretest("Your status report counts emails sent and workshops held. <b>What does the Standard say change goals should focus on?</b>",["Actual change results and anticipated outcomes","The number of change activities completed","The project schedule","Training attendance"],0,"Identify Goals, Objectives, and Success Criteria directs focus to actual change results and anticipated outcomes rather than tracking the change process (&sect;5.1.5)."),
+   reveal("Three processes shape where the change is going. Tap each card.",[
+     {t:"Develop a Vision of the Future State",q:"What is it for?",d:"To facilitate the development of the organization's operating state after the change has been adopted. It describes a common direction so stakeholders can envision the future state in operation and foresee its value.",r:"5.1.3"},
+     {t:"Determine Change Management Roles and Responsibilities",q:"What does it settle?",d:"A clear definition of the roles engaged in the change and their involvement throughout. It establishes a governance structure to guide decision-making, monitor progress and ensure alignment with organizational objectives.",r:"5.1.4"},
+     {t:"Identify Goals, Objectives, and Success Criteria",q:"What does it give you?",d:"Tangible, concrete, measurable and manageable goals that represent planned progress toward the adoption of the future state, plus the parameters that show when they are attained.",r:"5.1.5"}],
+     "All three revealed. Now match each process to what it produces."),
+   match("Tap a <b>process</b>, then the <b>output</b> it produces.",[
+     {t:"Define the Change",d:"Change Definition"},
+     {t:"Determine Why the Change is Required",d:"Case for Change"},
+     {t:"Develop a Vision of the Future State",d:"Vision Statement"},
+     {t:"Determine Change Management Roles and Responsibilities",d:"Change Management Governance"},
+     {t:"Identify Goals, Objectives, and Success Criteria",d:"Criteria and Measures for Change Success, and future-state Benefits"}],
+     "Five for five. The exam loves outputs."),
+   sort("Which of these would pass as a goal under &sect;5.1.5? Sort each one.",["Measures results","Tracks the process"],[
+     {t:"80% of planners use the new scheduler daily by the end of Q3.",b:"Measures results",e:"Usage of the new way is a change result."},
+     {t:"Hold 12 town halls.",b:"Tracks the process",e:"Town halls are activities, not results."},
+     {t:"Cut scheduling errors by 30% within six months of go-live.",b:"Measures results",e:"A measurable outcome tied to the future-state benefits."},
+     {t:"Send a weekly newsletter.",b:"Tracks the process",e:"A newsletter is a change activity."},
+     {t:"All branches process claims in the new system by year end.",b:"Measures results",e:"Adoption across branches is a result."},
+     {t:"Deliver 40 training sessions.",b:"Tracks the process",e:"Counting sessions tracks the process, not the result."}],
+     "Results, not activity. That is the line the Standard draws."),
+   quick("Two quick checks.",[
+     {p:"Who should the future state Vision Statement be developed in consultation with?",o:["Program leadership","Only frontline staff","External vendors","The training team"],e:"The Vision Statement should be developed in consultation with program leadership to ensure alignment."},
+     {p:"What does the governance structure from &sect;5.1.4 do?",o:["Guides decision-making, monitors progress and ensures alignment with organizational objectives","Writes the Vision Statement","Delivers the training","Replaces the sponsor"],e:"It guides decision-making, monitors progress and ensures alignment with organizational objectives."}],
+     "Nicely done. One word left."),
+   fill("Complete the Standard's wording from memory.","The process provides tangible, concrete, measurable, and","goals that represent planned progress toward the adoption of the future state.","manageable",["manageable","ambitious","confidential","flexible"],"5.1.5","Vision = where. Governance = who decides. Goals = how we know we got there.","Sealed. Your path is set."),
+   function(){reward(2)();}
+  ]},
+ {title:"Owners and the affected",badge:"Allegiance Reader",
+  recap:["<b>Identify Sponsors</b> connects the change to its owners and determines accountability requirements.","A <b>role analysis</b> separates the <b>accountable</b> (bring the change to completion) from the <b>responsible</b> (do the day-to-day work).","<b>Identify Stakeholders</b> finds those affected and those who can influence the outcome, and groups them.","Both capture <b>motivations, expectations and concerns</b>; stakeholders may also be surveyed with questionnaires."],
+  steps:[
+   pretest("A director must bring the change to completion. Her managers do the daily work of driving it. <b>In the Standard's role analysis, what is the director?</b>",["Accountable","Responsible","Consulted","Informed"],0,"Those accountable are required to bring the change to completion; those responsible are operationally required to do the day-to-day work (&sect;5.1.6)."),
+   sort("Sort each description using the Standard's role analysis.",["Accountable","Responsible"],[
+     {t:"Required to bring the change to completion.",b:"Accountable",e:"Accountable people bring the change to completion."},
+     {t:"Operationally required to do the day-to-day work of driving the change.",b:"Responsible",e:"Responsible people do the day-to-day work."},
+     {t:"The executive who owns the change and its goals.",b:"Accountable",e:"Owners are accountable."},
+     {t:"Team leads running this week's rollout tasks.",b:"Responsible",e:"Running the daily rollout is responsible work."}],
+     "Clean split. Now what you capture about these people."),
+   reveal("Tap each card to see what these two processes look for.",[
+     {t:"About sponsors",q:"What do you capture?",d:"Motivations, abilities, expectations and concerns regarding the change, through methods such as structured interviews and general discussions, to find constraints, conflicts or concerns.",r:"5.1.6"},
+     {t:"Stakeholder attributes",q:"What do you record about stakeholders?",d:"Attributes such as level of influence, commitment or roles, and the size, scope and complexity of the change's impact on key individuals and groups.",r:"5.1.7"},
+     {t:"Grouping",q:"Why group stakeholders?",d:"To facilitate organizational and individual change activities.",r:"5.1.7"},
+     {t:"Stakeholder Analysis",q:"What is it used for?",d:"To prepare stakeholder engagement, communication and learning development plans. It may be updated as the Change Management Strategy is developed.",r:"5.1.7"}],
+     "All revealed. Now the details the exam likes."),
+   quick("Three exam-style checks.",[
+     {p:"Besides those affected by the change, who else does Identify Stakeholders look for?",o:["Those with the ability to influence the outcome","Only the executive team","External vendors only","People who volunteered for testing"],e:"The process identifies those affected by the change and those with the ability to influence the outcome."},
+     {p:"Which capture method does the Standard list for stakeholders but not for sponsors?",o:["Questionnaires","Structured interviews","General discussions","Observation of meetings"],e:"Sponsors: structured interviews and general discussions. Stakeholders: those two, plus questionnaires."},
+     {p:"Which are the outputs of Identify Sponsors Accountable for the Change?",o:["Sponsor Identification and Sponsor Assessment","Stakeholder Analysis and Vision Statement","Case for Change and Business Case","Change Definition and Project Charter"],e:"The outputs are Sponsor Identification and Sponsor Assessment."}],
+     "Sharp. One more."),
+   fill("Complete the Standard's wording from memory.","Identify Stakeholders finds those affected by the change and those with the ability to","the outcome.","influence",["influence","delay","fund","audit"],"5.1.7","Owners are accountable. Doers are responsible. Everyone affected, and everyone with influence, is a stakeholder.","Sealed. You know who holds the change, and who it touches."),
+   function(){reward(3)();}
+  ]},
+ {title:"Impact and alignment",badge:"Impact Diviner",
+  recap:["The <b>Change Impact Assessment</b> analyzes the impact on people, processes, tools, organizational structure, roles and technology.","It is <b>ongoing</b>: identify and categorize who and what is affected, assess the degree of change, describe it.","It sets the change's <b>size, scope, timing and complexity</b> and informs the strategy and the risk and resistance activities.","The alignment assessment has <b>four results</b>: confirm, adapt strategy, postpone, or cancel."],
+  steps:[
+   pretest("<b>What does the Change Impact Assessment determine about the change effort?</b>",["Its size, scope, timing and complexity","Its vendor contract terms","The project budget only","The sponsor's performance rating"],0,"The impact assessment determines the size, scope, timing and complexity of the change effort (&sect;5.1.8)."),
+   sort("Which areas does &sect;5.1.8 name for impact analysis? Sort each one.",["Named in &sect;5.1.8","Not named"],[
+     {t:"People",b:"Named in &sect;5.1.8",e:"People are named."},
+     {t:"Processes",b:"Named in &sect;5.1.8",e:"Processes are named."},
+     {t:"Share price",b:"Not named",e:"Share price is not on the list."},
+     {t:"Tools",b:"Named in &sect;5.1.8",e:"Tools are named."},
+     {t:"Organizational structure",b:"Named in &sect;5.1.8",e:"Organizational structure is named."},
+     {t:"The vendor's profit margin",b:"Not named",e:"Not on the list."},
+     {t:"Roles",b:"Named in &sect;5.1.8",e:"Roles are named."},
+     {t:"Technology",b:"Named in &sect;5.1.8",e:"Technology is named."}],
+     "People, processes, tools, structure, roles and technology."),
+   order("The impact assessment is ongoing work. Put its three activities in order.",["Identify and categorize who and what will be affected","Assess the degree of change occurring in those areas","Describe the change"],"All three in order. Now: does the change fit the strategy?","Identify, assess, describe. Then use it to shape the strategy and manage risk and resistance."),
+   reveal("Assessing alignment with strategic objectives (&sect;5.1.9) ends in <b>one of four results</b>. Tap each card.",[
+     {t:"Confirm",q:"Everything lines up?",d:"Confirm that change and strategy are in alignment.",r:"5.1.9"},
+     {t:"Adapt strategy",q:"Needed, but not aligned?",d:"Adapt strategy if the change is deemed necessary but is insufficiently aligned with current strategy.",r:"5.1.9"},
+     {t:"Postpone",q:"Not yet?",d:"Postpone the change until it is more aligned to organizational strategy.",r:"5.1.9"},
+     {t:"Cancel",q:"Not at all?",d:"Cancel the change.",r:"5.1.9"}],
+     "Four results. Now apply them."),
+   scenario("Your alignment review finds the change is <b>necessary</b>, but today's strategy does not account for it. Which result fits the Standard?",[
+     {t:"Adapt the strategy.",ok:true,fb:"Right. When the change is deemed necessary but insufficiently aligned with current strategy, the strategy is adapted."},
+     {t:"Confirm alignment and move on.",ok:false,fb:"It is not aligned yet, so there is nothing to confirm."},
+     {t:"Cancel the change.",ok:false,fb:"The change is deemed necessary, so cancelling does not fit."},
+     {t:"Postpone the change until the strategy is rewritten next year.",ok:false,fb:"Postponing fits when the change should wait for alignment. Here the change is necessary, so the strategy adapts."}],
+     "Exactly the call the Standard describes."),
+   quick("Three checks on alignment.",[
+     {p:"Who is responsible for driving actions to overcome obstacles found in the alignment assessment?",o:["Change Management Practitioners","An external auditor","The board of directors alone","The vendor"],e:"Change Management Practitioners are responsible for driving appropriate actions to overcome obstacles and avoid or minimize adverse effects."},
+     {p:"Which strategic planning instruments should be evaluated and contrasted against the proposed change?",o:["Balanced scorecards, strategic plans and roadmaps","Payroll records and timesheets","Training evaluations","Meeting minutes"],e:"Balanced scorecards, strategic plans and roadmaps should be evaluated and contrasted against the change."},
+     {p:"What is the output of Assess Alignment of the Change with Organizational Strategic Objectives and Performance Measurement?",o:["Organizational Alignment Assessment","Change Impact Assessment","Culture Assessment","Case for Change"],e:"It produces the Organizational Alignment Assessment."}],
+     "Good. Last word."),
+   fill("Complete the Standard's wording from memory.","The Change Impact Assessment determines the size, scope,","and complexity of the change effort.","timing",["timing","budget","vendor","branding"],"5.1.8","Impact tells you how big. Alignment tells you whether it fits.","Sealed. You see the change's true size now."),
+   function(){reward(4)();}
+  ]},
+ {title:"Outside forces, culture and capacity",badge:"Weather Watcher",
+  recap:["<b>External factors</b> (customer, market, social, legal, economic, political, technological) may enable or constrain the change. The process is <b>iterative</b>.","<b>Culture</b> is the shared values of and behaviors uniquely common to an organization; assess tangible and intangible elements.","If culture will not support the change, identify the aspects of culture that must change.","<b>Capacity</b> depends on ability to absorb change, concurrent changes, history with change, change maturity and stability."],
+  steps:[
+   pretest("A new privacy law passes in the middle of your project. <b>Which &sect;5.1 process is built for this?</b>",["Assess External Factors that May Affect Organizational Change","Assess Learning Capabilities","Identify Sponsors Accountable for the Change","Define the Change"],0,"External factors are assessed iteratively, because the external environment can introduce new risks or opportunities (&sect;5.1.10)."),
+   sort("Sort each item: an <b>external factor</b> or part of the <b>organization's culture</b>?",["External factor","Culture"],[
+     {t:"A competitor launches a rival product.",b:"External factor",e:"Market factors sit outside the organization."},
+     {t:"A new industry regulation.",b:"External factor",e:"Legal factors are external."},
+     {t:"An unwritten belief that only managers make decisions.",b:"Culture",e:"An intangible cultural element: an unwritten belief."},
+     {t:"An economic downturn.",b:"External factor",e:"Economic factors are external."},
+     {t:"A shared value of caution over speed.",b:"Culture",e:"Shared values are culture."},
+     {t:"The language teams use when they communicate.",b:"Culture",e:"Culture shapes the language people use."}],
+     "Outside forces versus the way we do things here."),
+   reveal("Three signs that a <b>cultural change</b> may be needed to support the change. Tap each card.",[
+     {t:"Ways of working",q:"Sign one",d:"The current culture does not allow stakeholders to work in ways that support the future state.",r:"5.1.11"},
+     {t:"Process and behavior",q:"Sign two",d:"The current culture does not support the planned organizational process or behavior change.",r:"5.1.11"},
+     {t:"Values",q:"Sign three",d:"Current values are in conflict with what will be expected of the stakeholders and leaders.",r:"5.1.11"},
+     {t:"Tangible and intangible",q:"What does the assessment look at?",d:"Tangible cultural elements that regularly occur, and intangible elements: unwritten or unspoken beliefs and behaviors that may not be overt.",r:"5.1.11"}],
+     "Now: what if the culture will not support the change?"),
+   scenario("Your Culture Assessment shows the current culture <b>will not support</b> the change. What does the Standard say the process does next?",[
+     {t:"Identify the aspects of the current culture that must change to realize the future state.",ok:true,fb:"Right. If the culture will not support the change, the process identifies the aspects of the current culture requiring change."},
+     {t:"Proceed anyway; culture adapts on its own after go-live.",ok:false,fb:"The Standard does not leave culture to chance."},
+     {t:"Cancel the change immediately.",ok:false,fb:"Cancelling is one of the alignment results in &sect;5.1.9, not the culture process."},
+     {t:"Replace the sponsor.",ok:false,fb:"The sponsor is not the culture."}],
+     "And if culture does support it, the process looks at how to manage culture through the change."),
+   quick("Capacity: how much change can they take?",[
+     {p:"Which is a factor in an organization's capacity to adopt change?",o:["The volume of concurrent changes, current and planned","The colour of the brand","The number of project managers","The length of the Vision Statement"],e:"Capacity depends on the ability to absorb change, volume of concurrent changes, historical experience, change maturity and stability."},
+     {p:"In &sect;5.1.12, what is change maturity?",o:["The extent to which the organization uses change management methodologies, techniques and tools","How long the organization has existed","The average tenure of employees","The number of changes that have succeeded"],e:"Change maturity is the extent to which the organization uses change management methodologies, techniques and tools."},
+     {p:"What are the outputs of Assess Organizational Capacity for Change?",o:["Organizational Change Capacity Assessment and Competency Assessment","Culture Assessment and Vision Statement","Stakeholder Analysis and Sponsor Assessment","Case for Change and Business Case"],e:"It produces the Organizational Change Capacity Assessment and the Competency Assessment."}],
+     "Strong. One word to finish."),
+   fill("Complete the Standard's wording from memory.","Organizational culture is defined as the shared values of and behaviors uniquely","to an organization.","common",["common","rewarded","written","assigned"],"5.1.11","Outside forces, inside culture, and how much the organization can absorb.","Sealed. You can read the weather around a change."),
+   function(){reward(5)();}
+  ]},
+ {title:"Ready, heard, taught and warned",badge:"Oracle of Readiness",
+  recap:["<b>Readiness</b> assesses the preparedness of conditions, attitudes and resources; major weaknesses lead to <b>action plans</b>.","It finds gaps between <b>change leaders' views</b> and the collective view of the organization.","The <b>Communication Needs Assessment</b> feeds the Communication Strategy and resource and budget estimates.","The <b>Learning Needs Assessment</b> feeds the Learning and Development Strategy; the <b>Change Risks Assessment</b> measures each risk's impact."],
+  steps:[
+   pretest("Leaders think everyone is excited about the change. The front line is confused. <b>Which assessment should surface that gap?</b>",["Organizational Change Readiness Assessment","Case for Change","Vision Statement","Project Charter"],0,"Assessing readiness should identify gaps between the change leaders' own skills, expectations and attitudes, and the collective view of the organization (&sect;5.1.13)."),
+   match("Tap an <b>assessment</b>, then what it is used for.",[
+     {t:"Organizational Change Readiness Assessment",d:"Developing action plans if major weaknesses are found"},
+     {t:"Communication Needs Assessment",d:"Developing the Communication Strategy"},
+     {t:"Learning Needs Assessment",d:"Developing the Learning and Development Strategy"},
+     {t:"Change Risks Assessment",d:"Measuring the impact of identified risks on the change"}],
+     "Four for four."),
+   reveal("Details worth knowing. Tap each card.",[
+     {t:"Readiness elements",q:"What does readiness include?",d:"Market factors, capacity and saturation, plus the organization's comprehension, perceptions and expectations of the change.",r:"5.1.13"},
+     {t:"Communication",q:"What else does the needs assessment feed?",d:"Resource and budget estimates, and the risks that may directly affect communication effectiveness and progress.",r:"5.1.14"},
+     {t:"Learning",q:"Which skills does it focus on?",d:"The future technical, social and behavioral skills and abilities required, plus learning strategies, equipment, educators, logistics and barriers.",r:"5.1.15"},
+     {t:"Risks",q:"Which risks are common?",d:"Resistance of the stakeholders and lack of visible sponsorship from leadership, but other possible risks should be considered too.",r:"5.1.16"}],
+     "Now the inputs: the exam's favourite trap."),
+   sort("Which of these is an <b>input</b> to the Organizational Change Readiness Assessment?",["Input to readiness","Not an input"],[
+     {t:"Sponsor Assessment",b:"Input to readiness",e:"Sponsor Assessment is an input."},
+     {t:"Culture Assessment",b:"Input to readiness",e:"Culture Assessment is an input."},
+     {t:"Learning Needs Assessment",b:"Not an input",e:"Learning needs are assessed separately and are not an input to readiness."},
+     {t:"Organizational Change Capacity Assessment",b:"Input to readiness",e:"Capacity is an input."},
+     {t:"Change Risks Assessment",b:"Input to readiness",e:"Risks are an input."},
+     {t:"Communication Needs Assessment",b:"Not an input",e:"Communication needs are not an input to readiness."},
+     {t:"Organizational Alignment Assessment",b:"Input to readiness",e:"Alignment is an input."}],
+     "Readiness pulls together sponsors, alignment, culture, capacity and risks, along with the vision and goals."),
+   scenario("Your risk assessment finds one risk that, if it happened, would halt the project completely. What does &sect;5.1.16 say the assessment should include?",[
+     {t:"Measuring the impact of each identified risk on the change, such as whether the project would be completely halted.",ok:true,fb:"Right. The assessment should include measuring the impact of the identified risks on the change."},
+     {t:"Only a list of risk names, without impact.",ok:false,fb:"The Standard asks for impact, not just a list."},
+     {t:"Only risks of stakeholder resistance.",ok:false,fb:"Resistance is common, but other possible risks should be considered too."},
+     {t:"Nothing. Halting risks belong to project management.",ok:false,fb:"Change risks that could halt the change belong in the Change Risks Assessment."}],
+     "That is how you warn a sponsor in time."),
+   fill("Complete the Standard's wording from memory.","The assessment should include measuring the","of the identified risks on the change.","impact",["impact","owners","cost","history"],"5.1.16","Ready? Heard? Taught? Warned? Then you are ready to plan.","Sealed. Every eye is open now. The Seer awaits."),
+   function(){reward(6)();}
+  ]}
+];
+
+var LESSONS1=LESSONS;
+var LV=[
+ {lessons:LESSONS1,done:"ccmpQuestDoneV2",best:"ccmpQuestBestL1",page:"boss.html",sub:"CCMP Quest &middot; Level 1",img:"ashveil.jpg",alt:"Ashveil, a battle-scarred dragon with torn wings, under a stormy ember sky",h1:"Ashveil, Warden of Definitions",p:"Standard for Change Management &sect;1&ndash;4: scope, terms, roles and core concepts",boss:"Ashveil",face:"Face Ashveil"},
+ {lessons:LESSONS2,done:"ccmpQuestDoneL2",best:"ccmpQuestBestL2",page:"seer.html",sub:"CCMP Quest &middot; Level 2",img:"seer.jpg",alt:"The Seer, a hooded figure with one great eye, under a pale moon",h1:"The Seer, Keeper of Readiness",p:"Standard for Change Management &sect;5.1: evaluate change impact and organizational readiness",boss:"the Seer",face:"Face the Seer"}];
+var CUR=0;
+function setLevel(k,quiet){
+  CUR=k;var L=LV[k];LESSONS=L.lessons;LS_DONE=L.done;LS_BEST=L.best;
+  try{localStorage.setItem("ccmpQuestLevel",String(k));}catch(e){}
+  var t=$("title");t.querySelector(".sub").innerHTML=L.sub;var im=t.querySelector(".bannerframe img");im.src=L.img;im.alt=L.alt;
+  t.querySelector("h1").textContent=L.h1.replace(/&[a-z]+;/g,"");t.querySelector("h1 + p.small").innerHTML=L.p;
+  [].forEach.call(document.querySelectorAll("#lvtabs button"),function(b,i){b.classList.toggle("on",i===k);b.setAttribute("aria-pressed",i===k?"true":"false");});
+  if(!quiet)showTitle();
+}
+
 function showTitle(){
   views("title");
   var done=getDone(),n=0;LESSONS.forEach(function(l,i){if(done[i])n++;});
@@ -1456,9 +1692,9 @@ function showTitle(){
   var all=n>=LESSONS.length;
   var nextI=0;for(var k=0;k<LESSONS.length;k++){if(!done[k]){nextI=k;break;}}
   if(!all&&box.children[nextI])box.children[nextI].classList.add("next");
-  var bn=el("button","lcard bossnode"+(all?" next":""));bn.type="button";bn.innerHTML='<span class="n">!</span><span class="t">Face Ashveil<div class="b">Boss fight &middot; tests all seven lessons</div></span>';
+  var bn=el("button","lcard bossnode"+(all?" next":""));bn.type="button";bn.innerHTML='<span class="n">!</span><span class="t">'+LV[CUR].face+'<div class="b">Boss fight &middot; tests all seven lessons</div></span>';
   bn.addEventListener("click",goBoss);box.appendChild(bn);
-  $("hubSay").innerHTML=all?"Every lesson is sealed. <b>Ashveil awaits.</b>":(n?"Welcome back. Your next lesson is <b>"+LESSONS[nextI].title+"</b>.":"Seven lessons lie between you and Ashveil. <b>Start with the first.</b>");
+  $("hubSay").innerHTML=all?"Every lesson is sealed. <b>"+(CUR?"The Seer":"Ashveil")+" awaits.</b>":(n?"Welcome back. Your next lesson is <b>"+LESSONS[nextI].title+"</b>.":"Seven lessons lie between you and "+LV[CUR].boss+". <b>Start with the first.</b>");
   $("learnBtn").textContent=all?"Review lesson 1":(n>0?"Continue training":"Start training");
   $("learnBtn").className=all?"btn ghost":"btn";
   $("startBtn").textContent=all?"Enter the dungeon":"Skip to the boss fight";
@@ -1467,8 +1703,10 @@ function showTitle(){
   $("learnLine").textContent=all?"Training complete: all "+LESSONS.length+" lessons passed.":"Recommended: "+n+" of "+LESSONS.length+" lessons done. Learn first, then fight.";
   var b=getBest();$("bestLine").textContent=b?("Best boss score on this device: "+b+" XP"):"";
 }
-function goBoss(){location.href="boss.html";}
+function goBoss(){location.href=LV[CUR].page;}
 $("startBtn").addEventListener("click",goBoss);
+[].forEach.call(document.querySelectorAll("#lvtabs button"),function(b){b.addEventListener("click",function(){setLevel(+b.getAttribute("data-lv"));});});
+(function(){var q=/[?&]lv=2/.test(location.search),k=0;try{k=+localStorage.getItem("ccmpQuestLevel")||0;}catch(e){}setLevel(q?1:(k===1?1:0),true);})();
 $("endMenuBtn").addEventListener("click",showTitle);
 
 /* =========================================================
