@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CCMP Quest: sound board</title>
+<style>
+:root{--bg:#0e0b14;--card:#18131f;--line:rgba(201,162,74,.22);--gold:#e2c27a;--ink:#e9e2f2;--mute:#a89cb8;--warm:#f3d9a4;--blood:#c23a52;--violet:#8a5aa8}
+*{box-sizing:border-box}
+html,body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#2a1d38,transparent),var(--bg);color:var(--ink);font:15px/1.45 Georgia,"Iowan Old Style",serif}
+.wrap{max-width:860px;margin:0 auto;padding:18px 14px 60px}
+h1{font-size:1.5rem;letter-spacing:.04em;margin:6px 0 4px;color:var(--gold)}
+.lead{color:var(--mute);margin:0 0 14px}
+.bar{position:sticky;top:0;z-index:5;background:rgba(14,11,20,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px 14px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center}
+.bar label{display:flex;gap:6px;align-items:center;color:var(--mute);font-size:.85rem}
+.bar input[type=range]{width:110px;accent-color:#c9a24a}
+.now{font-size:.85rem;color:var(--gold);min-width:150px;text-align:center}
+button{font:inherit;cursor:pointer}
+.stop{background:#2a1e38;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+section{margin:22px 0}
+h2{font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:6px;margin:0 0 4px}
+.sub{color:var(--mute);font-size:.88rem;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.item{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 11px;text-align:left;color:var(--ink);transition:transform .08s,border-color .2s}
+.item:active{transform:scale(.98)}
+.item.on{border-color:var(--gold);box-shadow:0 0 0 1px rgba(201,162,74,.35)}
+.item .pi{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#2a1e38;color:var(--gold);font-size:13px}
+.item b{display:block;font-weight:600;font-size:.95rem}
+.item span{display:block;color:var(--mute);font-size:.8rem;margin-top:2px}
+.warm .item{background:#211a22;border-color:rgba(243,217,164,.25)}.warm .item .pi{background:#3a2d2a;color:var(--warm)}
+.ash .item .pi{background:#3a1a12;color:#ff9a5a}
+.seer .item .pi{background:#2a1230;color:#ff6a86}
+.music .item .pi{background:#1e2a3a;color:#9ac8ff}
+.callout{background:#1d1626;border:1px solid rgba(194,58,82,.45);border-radius:12px;padding:12px 14px;margin:10px 0 0}
+.callout h3{margin:0 0 6px;font-size:.95rem;color:#ff8aa0;letter-spacing:.04em}
+.callout ul{margin:0;padding-left:18px}.callout li{margin:4px 0}
+.cap{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(0,0,0,.75);color:#fff;font-style:italic;padding:8px 14px;border-radius:10px;font-size:.9rem;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;text-align:center}
+.cap.show{opacity:1}
+</style></head><body>
+<div class="bar">
+  <label>Music <input type="range" id="vm" min="0" max="1" step=".05"></label>
+  <label>Effects <input type="range" id="vs" min="0" max="1" step=".05"></label>
+  <label><input type="checkbox" id="mu"> Mute</label>
+  <div class="now" id="now">No music playing</div>
+  <button class="stop" id="stop" type="button">Stop music</button>
+</div>
+<div class="wrap">
+  <h1>CCMP Quest: sound board</h1>
+  <p class="lead">Every sound and every track here is generated live in your browser, so the game stays a single, fast page with no audio files to download. Tap anything to hear it. Music tracks loop until you stop them or start another; effects play over the music, so you can judge the mix.</p>
+  <div class="callout">
+    <h3>Things you didn't list, that I've included</h3>
+    <ul>
+      <li><b>Sound settings in the game:</b> separate music and effects volume plus mute, remembered between visits (the bar above is a preview of it).</li>
+      <li><b>Starting audio on phones:</b> browsers only allow sound after your first tap, so the game wakes the audio on the first button press. On iPhone it also plays with the ring switch on silent.</li>
+      <li><b>Lessons music:</b> a soft, optional loop for Wren's study. Say if you'd rather lessons stay quiet apart from effects.</li>
+      <li><b>Boss intro screens:</b> a "threshold" ambience (wind, drone, a far bell) before each fight.</li>
+      <li><b>Low-time heartbeat:</b> a heartbeat under the last seconds of the timer, plus soft ticks.</li>
+      <li><b>Hearts, shields, streaks and XP:</b> heart lost, shield gained, shield blocks a hit, streak bonus, XP tick.</li>
+      <li><b>Minion life cycle:</b> summon portal, returning add, empowered crackle and a vanish for every add, on top of each creature's own cry, hurt and death.</li>
+      <li><b>Victory and defeat stingers:</b> a Souls-style "vanquished" boom with a choir resolution, and a defeat toll.</li>
+      <li><b>Music ducking:</b> the music dips under big moments (roars, the eyes opening) so they land.</li>
+    </ul>
+  </div>
+  <div id="sections"></div>
+</div>
+<div class="cap" id="cap"></div>
+<script src="sound.js"></script>
+<script>
+(function(){
+var SECTIONS=[
+ {cls:"music",t:"Music",s:"Dark fantasy for the fights (choir, low strings, timpani, horns, bells), warm and light for Wren.",items:[
+  ["m:ashveil1","Ashveil, phase 1","D minor. Low string ostinato, an “ah” choir, timpani and horns; a soprano line enters every other cycle."],
+  ["m:ashveil2","Ashveil, phase 2","Faster and furious. Driving strings, taiko, brass stabs and a chanting choir."],
+  ["m:seer1","The Seer, phase 1","Cold and patient. A drone, glass tones, a music-box motif, whispers and a distant bell."],
+  ["m:seer2","The Seer, phase 2","Frantic. Tremolo strings, a heartbeat kick, a 3-3-2 ostinato and a shrieking choir cluster."],
+  ["m:threshold","Ashveil's threshold","The boss intro screen: wind, a low drone and a tolling bell."],
+  ["m:seerThreshold","The Seer's threshold","Her intro screen: wind, drone, whispers and glass."],
+  ["m:lessons","Wren's study (lessons)","Soft kalimba and harp over a warm pad. Optional and quiet."]]},
+ {cls:"",t:"Interface",s:"Shared by every screen: soft wooden and bell tones, never harsh.",items:[
+  ["ui_tap","Tap","Any button."],["ui_select","Select","Picking an answer option."],["ui_confirm","Confirm / Next","Next, Begin, Continue."],
+  ["ui_back","Back","Back to the hub, close a panel."],["ui_tab","Switch tab","Level 1 / Level 2 switch, toggles."],["ui_open","Open lesson","Opening a lesson from the path."],
+  ["ui_page","Page turn","Moving to the next lesson step."],["correct","Correct","A right answer, anywhere."],["wrong","Wrong","A wrong answer in a lesson (gentle)."],
+  ["xp_tick","XP tick","XP counting up."],["streak","Streak bonus","Answer streaks and quick answers."]]},
+ {cls:"warm",t:"Wren and the lessons",s:"Light-hearted and warm: chirps, kalimba and little bells.",items:[
+  ["wren_talk","Wren talks","Soft chirps as each speech bubble appears. Every line sounds slightly different."],
+  ["wren_happy","Wren is pleased","After a correct answer."],["wren_hmm","Wren hmms","After a wrong answer, kindly."],["wren_cheer","Wren cheers","Lesson complete."],
+  ["card_flip","Card flip","Reveal cards."],["match","Match made","Pairing in a match step."],["drop","Sort drop","Dropping an item into a bucket."],["chip","Word chip","Filling a blank."],
+  ["reward","Lesson complete","The warm little fanfare on the reward screen."],["badge","Badge earned","The badge stamp."],["unlock","Path unlocks","The next lesson (or the boss) opening up on the path."]]},
+ {cls:"",t:"Boss fights: shared",s:"Heavy, reverberant and dark.",items:[
+  ["hit","Strike","You land a correct answer on the boss."],["crit","Critical strike","Fast or streak answers."],["heart_lost","Heart lost","You take damage."],
+  ["shield","Shield raised","You earn a shield."],["shield_block","Shield blocks","A shield absorbs a hit."],["tick","Timer tick","The last ten seconds."],
+  ["heartbeat","Low-time heartbeat","The last five seconds."],["timeout","Time's up","The timer runs out."],["finisher","Finishing Blow","The final question appears."],
+  ["taunt","Boss speaks","A low rumble under each taunt line."],["summon","Summon","The boss calls a minion."],["minion_return","An add returns","A missed question comes back."],
+  ["empower","Empowered","An empowered add appears."],["poof","Add vanishes","A minion is beaten."],["dust","Turns to dust","Shared under both bosses' defeats."],
+  ["victory","Vanquished","Victory stinger."],["defeat","Defeat","You fall."]]},
+ {cls:"ash",t:"Ashveil, Warden of Definitions",s:"Hot, guttural and huge.",items:[
+  ["ash_roar","Roar","Fight start and when he lands back."],["ash_breath","Breathing","A low rumble while he waits."],["ash_wing","Wingbeat","Single wingbeat."],
+  ["ash_fire","Fire breath","His attack when you miss."],["ash_hurt","Hurt","He takes a hit."],["ash_take_off","Takes off","He leaves when he summons a minion."],
+  ["ash_land","Lands","He returns."],["ash_crack","Molten cracks","Phase 2 cinematic: his hide splits."],["ash_thunder","Thunder","Phase 2 cinematic: the storm."],
+  ["ash_ignite","Ignites","Phase 2 cinematic climax."],["ash_death","Death","His final roar before the dust."]]},
+ {cls:"seer",t:"The Seer, Keeper of Readiness",s:"Cold, wet, glassy and whispering.",items:[
+  ["seer_whisper","Whispers","Fight start and her taunts."],["seer_gaze","Piercing Gaze","Phase 1 attack."],["seer_hex","Evil-eye hex","Phase 1 attack."],
+  ["seer_hurt","Hurt","She takes a hit; her eye squints."],["seer_tear","Robe tears","Each new tatter stage."],["seer_veil_out","Withdraws","She fades out to summon a minion."],
+  ["seer_veil_in","Returns","She fades back in."],["seer_charge","Veins charge","Phase 2: energy courses to her eyes."],["seer_beams","All eyes fire","Phase 2 attack (charge, then beams)."],
+  ["seer_blink","Eye blinks","During the decloak, eyes waking."],["seer_falter","Falters","Decloak begins."],["seer_shudder","Robe shudders","Decloak."],
+  ["seer_robe_fall","Robe falls","The robe crumples to the floor."],["seer_stir","Something stirs","Beneath the cloth."],["seer_open","Every eye opens","The reveal."],
+  ["seer_death","Death","Her end, before the dust."]]},
+ {cls:"ash",t:"Ashveil's minions (Level 1)",s:"Each has a cry when it appears, a hurt and a death.",items:[
+  ["wyvern_cry","Ash Wyvern: cry",""],["wyvern_hurt","Ash Wyvern: hurt",""],["wyvern_death","Ash Wyvern: death",""],
+  ["minotaur_cry","Minotaur: bellow",""],["minotaur_hurt","Minotaur: hurt",""],["minotaur_death","Minotaur: death",""],
+  ["sentinel_cry","Sentinel: armour and growl",""],["sentinel_hurt","Sentinel: struck",""],["sentinel_death","Sentinel: collapses",""]]},
+ {cls:"seer",t:"The Seer's minions (Level 2)",s:"",items:[
+  ["wisp_cry","Watcher Wisp: warble",""],["wisp_hurt","Watcher Wisp: hurt",""],["wisp_death","Watcher Wisp: death",""],
+  ["hound_cry","Blind Hound: snarl",""],["hound_hurt","Blind Hound: yelp",""],["hound_death","Blind Hound: death",""],
+  ["acolyte_cry","Veil Acolyte: chant and lantern",""],["acolyte_hurt","Veil Acolyte: hurt",""],["acolyte_death","Veil Acolyte: death",""]]},
+ {cls:"music",t:"Moments in sequence",s:"Short scenes with the sounds timed as they would be in the game, with music where it belongs.",items:[
+  ["q:lesson","A lesson exchange","Wren talks, you pick an answer, correct, Wren is pleased, next."],
+  ["q:ashmiss","Ashveil: you miss","Over phase 1 music: fire breath, heart lost, a taunt."],
+  ["q:ashrage","Ashveil enrages","The phase 2 cinematic into phase 2 music."],
+  ["q:summon","A minion is summoned","The boss leaves, the add appears, you beat it."],
+  ["q:seerrip","The Seer: blows land","Over phase 1 music: strike, robe tears, she squints."],
+  ["q:decloak","The Seer decloaks","The full 20-second cinematic into phase 2 music."],
+  ["q:seermiss","The Seer: every eye fires","Over phase 2 music: veins charge, beams, heart lost."],
+  ["q:win","Victory","The final blow, death, dust and “vanquished”."]]}
+];
+function cap(txt){var c=document.getElementById("cap");if(!txt){c.classList.remove("show");return;}c.textContent=txt;c.classList.add("show");clearTimeout(cap.t);cap.t=setTimeout(function(){c.classList.remove("show");},2600);}
+var Q=[];function at(ms,f){Q.push(setTimeout(f,ms));}
+function clearQ(){Q.forEach(clearTimeout);Q=[];}
+var SEQ={
+ lesson:function(){SND.music("lessons",.6);at(300,function(){SND.play("wren_talk");cap("Wren: Which process comes first?");});at(1600,function(){SND.play("ui_select");});at(1900,function(){SND.play("correct");});at(2300,function(){SND.play("wren_happy");});at(3300,function(){SND.play("ui_confirm");});at(3700,function(){SND.play("ui_page");});},
+ ashmiss:function(){SND.music("ashveil1",.6);at(2500,function(){SND.play("ui_select");});at(2700,function(){SND.duck(.4,2.5);SND.play("ash_fire");});at(3500,function(){SND.play("heart_lost");});at(4500,function(){SND.play("taunt");cap("Ashveil: Your words will burn.");});},
+ ashrage:function(){SND.music("ashveil1",.4);at(2000,function(){SND.stopMusic(1.2);SND.play("ash_hurt");cap("[Ashveil falters]");});at(3600,function(){SND.play("ash_crack");cap("[His hide splits with molten light]");});at(5200,function(){SND.play("ash_thunder");cap("[The storm breaks]");});at(6600,function(){SND.play("ash_ignite");cap("[Ashveil ignites]");});at(9600,function(){SND.music("ashveil2",.1);});},
+ summon:function(){SND.music("seer1",.6);at(1500,function(){SND.play("seer_veil_out");cap("The Seer: Hound! Hunt what they failed to see!");});at(2500,function(){SND.play("summon");});at(3600,function(){SND.play("hound_cry");});at(5200,function(){SND.play("ui_select");});at(5400,function(){SND.play("hit");SND.play("hound_hurt");});at(6200,function(){SND.play("hound_death");});at(7600,function(){SND.play("seer_veil_in");});},
+ seerrip:function(){SND.music("seer1",.6);[2000,4500].forEach(function(t){at(t,function(){SND.play("ui_select");});at(t+200,function(){SND.play("hit");SND.play("seer_hurt");});at(t+380,function(){SND.play("seer_tear");});});at(5600,function(){SND.play("seer_whisper");cap("The Seer: Do not mistake one answer for vision.");});},
+ decloak:function(){SND.music("seer1",.3);at(1500,function(){SND.stopMusic(2.5);SND.play("hit");SND.play("seer_falter");cap("The Seer: No... You were not meant to see this far.");});
+   at(3100,function(){SND.play("seer_shudder");cap("[The great eye closes. The tattered robe shudders]");});at(4700,function(){cap("[The robe falls empty to the ground]");});at(5600,function(){SND.play("seer_robe_fall");});
+   at(8700,function(){SND.play("seer_stir");cap("[Silence. Then, beneath the cloth, something stirs]");});
+   [12400,13700,14600,15900,16800,17600].forEach(function(t){at(t,function(){SND.play("seer_blink");});});at(14100,function(){cap("[Its eyes flicker, as if waking from a deep sleep]");});
+   at(19100,function(){SND.play("seer_open");cap("The Seer: Now... I see everything.");});at(19400,function(){SND.music("seer2",.05);});},
+ seermiss:function(){SND.music("seer2",.6);at(2500,function(){SND.play("ui_select");});at(2700,function(){SND.duck(.45,2.6);SND.play("seer_beams");});at(4200,function(){SND.play("heart_lost");});},
+ win:function(){SND.music("seer2",.3);at(2200,function(){SND.play("finisher");cap("Finishing Blow");});at(4200,function(){SND.play("ui_select");SND.play("crit");});at(4500,function(){SND.stopMusic(.8);SND.play("seer_death");});at(5300,function(){SND.play("dust");});at(6400,function(){SND.play("victory");cap("VANQUISHED");});}
+};
+var host=document.getElementById("sections"),NAMES={ashveil1:"Ashveil, phase 1",ashveil2:"Ashveil, phase 2",seer1:"The Seer, phase 1",seer2:"The Seer, phase 2",threshold:"Ashveil's threshold",seerThreshold:"The Seer's threshold",lessons:"Wren's study"};
+SECTIONS.forEach(function(sec){
+  var s=document.createElement("section");s.className=sec.cls;
+  s.innerHTML="<h2>"+sec.t+"</h2>"+(sec.s?"<p class='sub'>"+sec.s+"</p>":"")+"<div class='grid'></div>";
+  var g=s.querySelector(".grid");
+  sec.items.forEach(function(it){
+    var b=document.createElement("button");b.type="button";b.className="item";b.dataset.id=it[0];
+    b.innerHTML="<div class='pi'>"+(it[0].indexOf("m:")===0?"♪":(it[0].indexOf("q:")===0?"▶▶":"▶"))+"</div><div><b>"+it[1]+"</b>"+(it[2]?"<span>"+it[2]+"</span>":"")+"</div>";
+    b.addEventListener("click",function(){
+      SND.init();var id=it[0];
+      if(id.indexOf("m:")===0){var tr=id.slice(2);if(SND.current()===tr){SND.stopMusic(1);}else{clearQ();SND.music(tr);}}
+      else if(id.indexOf("q:")===0){clearQ();SND.stopMusic(.3);setTimeout(function(){SEQ[id.slice(2)]();},350);}
+      else SND.play(id);
+      b.classList.add("on");setTimeout(function(){b.classList.remove("on");},400);
+      setTimeout(upd,60);
+    });
+    g.appendChild(b);
+  });
+  host.appendChild(s);
+});
+function upd(){var c=SND.current();document.getElementById("now").textContent=c?"♪ "+NAMES[c]:"No music playing";
+  [].forEach.call(document.querySelectorAll(".music .item"),function(b){b.classList.toggle("on",b.dataset.id==="m:"+c);});}
+setInterval(upd,700);
+document.getElementById("stop").addEventListener("click",function(){clearQ();SND.stopMusic(1);setTimeout(upd,50);});
+var vm=document.getElementById("vm"),vs=document.getElementById("vs"),mu=document.getElementById("mu");
+vm.value=SND.vol.music;vs.value=SND.vol.sfx;mu.checked=!!SND.vol.mute;
+vm.addEventListener("input",function(){SND.init();SND.setVol("music",+vm.value);});
+vs.addEventListener("input",function(){SND.init();SND.setVol("sfx",+vs.value);SND.play("ui_tap");});
+mu.addEventListener("change",function(){SND.init();SND.setVol("mute",mu.checked);});
+})();
+</script>
+</body></html>
