@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CCMP Quest · Boss-fight sound: Ashveil template (v36)</title>
+<style>
+:root{--bg:#0e1020;--panel:#171a33;--panel2:#1f2347;--line:#2c3166;--ink:#eceefb;--mute:#9aa0c7;--gold:#ffcf6a;--accent:#a99cff;--green:#5fd4a0;--red:#ff7a8a;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+main{max-width:620px;margin:0 auto;padding:0 14px 70px}
+h1{font-family:var(--serif);font-size:1.35rem;margin:18px 0 4px;color:var(--gold)}
+h2{font-family:var(--serif);font-size:1.1rem;margin:28px 0 6px;color:var(--gold)}
+p{margin:6px 0;color:#d6d9f2}.mute{color:var(--mute);font-size:.85rem}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+.bar{position:sticky;top:0;z-index:5;background:rgba(14,16,32,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 14px;margin:0 -14px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{background:none;border:0;padding:6px 11px;color:var(--mute);font-weight:600;font-size:.82rem}
+.seg button.on{background:var(--gold);color:#1a1530}
+.now{font-size:.78rem;color:var(--mute);flex:1;min-width:120px}.now b{color:var(--gold)}
+.stop.on{border-color:var(--gold);color:var(--gold)}
+.stop{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.82rem}
+#meter{display:flex;gap:3px;align-items:flex-end;height:28px}
+#meter i{display:block;width:9px;background:#3a4080;border-radius:2px 2px 0 0;height:2px}#meter i.hz{background:#7a5a2a}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs button{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 4px;font-size:.82rem;color:var(--mute)}
+.tabs button.on{color:var(--gold);border-color:var(--gold)}
+.lc{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0}
+.lc small{display:block;color:var(--mute)}
+.wren{display:flex;gap:10px;align-items:flex-start;background:#1c1f3d;border-radius:12px;padding:10px;min-height:60px}
+.wren .av{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffe3a1,#c98a3a);flex:none}
+.opts button,.act{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:6px 0;font-size:.9rem}
+.opts button.sel{border-color:var(--accent);background:#2a2c63}.opts button.ok{border-color:var(--green);background:#173b34}.opts button.no{border-color:var(--red);background:#3b1a2a}
+.btns{display:flex;gap:8px;margin-top:8px}.btns button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);font-weight:600}
+.btns .pri{background:var(--gold);color:#1a1530;border-color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chips button{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:.82rem}
+.ff{background:linear-gradient(#1a2a6a,#0d1645);border:2px solid #cfd6ff;border-radius:10px;padding:10px 12px;box-shadow:inset 0 0 0 2px #0a0f30;font-family:var(--serif)}
+.ff .msg{min-height:40px;font-size:.95rem}.ff ul{list-style:none;margin:6px 0 0;padding:0}
+.ff li{padding:6px 6px 6px 24px;position:relative;border-radius:6px;font-size:.92rem}
+.ff li.cur::before{content:"\25B6";position:absolute;left:4px;color:var(--gold);font-size:.8rem;top:7px}.ff li.sel{background:rgba(255,207,106,.14)}
+.ff .keys{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.ff .keys button{background:#0a1030;border:1px solid #6d78c9;border-radius:8px;padding:6px 10px;font-size:.82rem;font-family:system-ui,sans-serif}
+.cue{display:grid;grid-template-columns:40px 1fr;gap:2px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.cue .pb{grid-row:span 2;width:40px;height:40px;border-radius:50%;background:var(--panel2);border:1px solid var(--line)}
+.cue .nm span{color:var(--mute);font-size:.82rem}
+.lv{display:grid;grid-template-columns:58px 1fr 54px;gap:2px 6px;font-size:.7rem;color:var(--mute);align-items:center}
+.lv .tr{height:6px;background:#14173a;border-radius:4px;position:relative;overflow:hidden}.lv .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.tier{margin-top:12px;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+/* themes */
+.th{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.th.playing{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.th h3{margin:0;font-family:var(--serif);font-size:1.02rem}.th h3 i{font-style:normal;color:var(--gold);margin-right:6px}
+.th .meta{font-size:.76rem;color:var(--accent);margin:2px 0 4px}.th p{font-size:.88rem;margin:4px 0}
+.th svg{display:block;width:100%;height:46px;margin:6px 0}
+.tb{display:flex;gap:6px}.tb button{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 4px;font-size:.8rem;font-weight:600}
+.tb button.on{background:var(--gold);color:#1a1530;border-color:var(--gold)}
+.tb button.dark.on{background:#7d2a3a;color:#fff;border-color:#c04a5e}
+ul.rules{padding-left:18px;margin:6px 0}ul.rules li{margin:5px 0;color:#d6d9f2;font-size:.9rem}
+.go{display:block;text-align:center;background:var(--gold);color:#1a1530;font-weight:700;border-radius:12px;padding:12px;text-decoration:none;margin:10px 0}
+</style><style>
+.score{display:grid;grid-template-columns:1fr 46px 46px;gap:4px 8px;font-size:.84rem;align-items:center}
+.score b{font-weight:600}.score .h{color:var(--mute);font-size:.72rem;text-align:center}.score .v{text-align:center;border-radius:6px;padding:2px 0;font-weight:700}
+.v1{background:#3b1a2a;color:#ff9fb0}.v2{background:#3a3418;color:#ffd98a}.v3{background:#173b34;color:#7ff0bf}
+.tg{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.tg button{flex:1 1 30%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 6px;font-size:.82rem;font-weight:600}
+.tg button.on{background:var(--gold);color:#1a1530;border-color:var(--gold)}
+table.ev{width:100%;border-collapse:collapse;font-size:.84rem}table.ev td,table.ev th{padding:6px 4px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+table.ev th{color:var(--mute);font-weight:600;font-size:.74rem}table.ev td.s{color:var(--mute)}
+#log{font-size:.84rem;min-height:44px;background:#1c1f3d;border-radius:10px;padding:8px 10px;margin-top:8px}
+.cnt{display:flex;gap:8px;margin-top:8px}.cnt div{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;font-size:.76rem;color:var(--mute)}
+.cnt b{display:block;font-size:1.3rem;color:var(--ink)}
+</style></head><body><main>
+<div class="bar"><div class="row"><div class="now" id="now">Music: <b>off</b></div><div id="meter"></div><button class="stop" id="stop">■ Stop</button></div></div>
+<h1>Boss-fight sound · v36</h1>
+<p>Ashveil (Level 1) is fully wired as the template: music, battle-menu sounds, combat and the cutscene. Once the approach is right, the other six bosses follow the same pattern with their own music and creatures.</p>
+<a class="go" href="boss.html">Fight Ashveil with sound →</a>
+<p class="mute" style="text-align:center;margin-top:-4px">The ♪ button in the fight bar opens Music, Sound effects and Mute. Progress here is kept apart from your real save. Leave “relaxed” off to hear crits; they need the timer.</p>
+
+<h2>What you'll hear</h2>
+<table class="ev">
+  <tr><th>Moment</th><th>Sound</th></tr>
+  <tr><td>Briefing and results screens</td><td class="s">Silent</td></tr>
+  <tr><td>Phase 1</td><td><b>Ashveil's theme</b>: low choir, strings, timpani</td></tr>
+  <tr><td>A question is on screen</td><td>The music steps back about 3 dB while you read, then returns after you answer</td></tr>
+  <tr><td>Right answer</td><td><b>Hit</b>: a short, solid strike. Sometimes Ashveil grunts</td></tr>
+  <tr><td>Fast right answer</td><td><b>Crit</b>: the strike plus a bright ring</td></tr>
+  <tr><td>Wrong or too slow</td><td><b>Fire breath</b> and a heavy <b>heart lost</b> thud</td></tr>
+  <tr><td>Aegis absorbs a hit</td><td><b>Shield</b>: a short metallic clang</td></tr>
+  <tr><td>Minion rounds</td><td>Ashveil takes off, the minion cries on arrival and dies on a right answer; landing shakes the ground</td></tr>
+  <tr><td>Phase break</td><td>The music falls away and the cutscene has its own sounds: roar, red lightning, the earth splitting, the eruption</td></tr>
+  <tr><td>Phase 2</td><td>A faster, driving version of the theme</td></tr>
+  <tr><td>Victory / defeat</td><td>Ashveil's death cry and the dust, then a slow choral resolve / a low toll</td></tr>
+  <tr><td>Battle menu</td><td>Quiet set: arrow keys tick faintly; begin and hint use the soft Confirm; everything else is silent</td></tr>
+</table>
+
+<h2>Hear the pieces</h2>
+<div class="tg" id="mus"><button data-t="ashveil1">▶ Phase 1</button><button data-t="ashveil2">▶ Phase 2</button><button id="hold" style="flex-basis:30%">Question on screen: off</button></div>
+<div class="tg" id="fx">
+<button data-p="hit">Hit</button><button data-p="crit">Crit</button><button data-p="miss">Fire + heart lost</button>
+<button data-p="shield_block">Shield</button><button data-p="minotaur_cry">Minion cry</button><button data-p="minotaur_death">Minion death</button>
+<button data-p="ash_take_off">Take off</button><button data-p="ash_land">Land</button><button data-p="win">Victory</button>
+</div>
+
+<h2>How it is balanced</h2>
+<ul class="rules">
+  <li><b>Music is quieter than before.</b> Ashveil's tracks were built about 11 dB hotter than the lessons music ever was. They're now brought down so you can hear the strikes over them and still read comfortably. Phase 2 sits about 2 dB above phase 1.</li>
+  <li><b>Hits that work on a phone.</b> The old strikes lived almost entirely below 300 Hz: huge on headphones, nearly silent on a phone speaker, and their peaks squashed everything else. The new ones carry their weight between 150 Hz and 2 kHz and are over in about half a second.</li>
+  <li><b>Creatures levelled.</b> Ashveil's roar, his grunts, and the wyvern, minotaur and sentinel cries were up to 15 dB apart. They now sit in two bands: everyday cries around the level of a hit, rare big moments (the roar, the eruption, the death) a few dB above.</li>
+  <li><b>Sub-bass tamed.</b> Booms and wingbeats keep their weight, but the deepest rumble is shelved down so it can't pump the rest of the mix.</li>
+  <li><b>Fewer sounds.</b> No taunt sounds, no timer ticking, no sound for streaks, XP, hints earned or banners. Each answer gets one result sound, plus at most one creature voice.</li>
+</ul>
+<p class="mute" style="margin-top:18px">Nothing here is live.</p>
+</main>
+<script src="sound.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);};
+SND.uiSet("q");SND.trim({"hit": 1.26, "crit": 1.17, "shield_block": 0.74, "ash_fire": 0.36, "ash_hurt": 0.25, "ash_roar": 0.37, "ash_take_off": 0.86, "ash_land": 1, "wyvern_cry": 0.23, "wyvern_death": 0.24, "minotaur_cry": 0.21, "minotaur_death": 0.24, "sentinel_cry": 0.62, "sentinel_death": 0.55, "ash_thunder": 0.5, "ash_crack": 1.3, "ash_ignite": 0.47, "ash_death": 0.48, "victory": 1, "defeat": 1, "dust": 1, "ash_wing": 1});SND.tracks.ashveil1.gain=.37;SND.tracks.ashveil2.gain=.33;
+function sfx(n,d){try{SND.play(n,d);}catch(e){}}
+var playing=null,hold=false;
+function nowTxt(t){$("now").innerHTML="Music: <b>"+t+"</b>";}
+function mark(){[].forEach.call(document.querySelectorAll("#mus button[data-t]"),function(b){b.classList.toggle("on",b.dataset.t===playing);});}
+$("mus").addEventListener("click",function(e){var b=e.target.closest("button[data-t]");if(!b)return;SND.init();
+  if(playing===b.dataset.t){SND.stopMusic(1);playing=null;}else{SND.music(b.dataset.t,.8);playing=b.dataset.t;if(hold)setTimeout(function(){SND.musicHold(.7,.5);},900);}
+  mark();nowTxt(playing?(playing==="ashveil1"?"Phase 1":"Phase 2"):"off");});
+$("hold").onclick=function(){hold=!hold;SND.musicHold(hold?.7:1,.5);this.classList.toggle("on",hold);this.textContent="Question on screen: "+(hold?"on":"off");};
+$("stop").onclick=function(){SND.stopMusic(1);playing=null;mark();nowTxt("off");};
+$("fx").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;SND.init();var p=b.dataset.p;
+  if(p==="miss"){sfx("ash_fire");sfx("heart_lost",.3);}else if(p==="win"){sfx("ash_death");sfx("dust",.1);sfx("victory",1.9);}else sfx(p);});
+var bins=[[40,300],[300,700],[700,1400],[1400,2000],[2000,5000],[5000,12000]],mt=$("meter");
+bins.forEach(function(b,i){var e=document.createElement("i");if(i===4)e.className="hz";mt.appendChild(e);});
+var fb=null;(function tick(){requestAnimationFrame(tick);var an=SND.analyser&&SND.analyser();if(!an)return;if(!fb)fb=new Float32Array(an.frequencyBinCount);an.getFloatFrequencyData(fb);
+ var bw=an.context.sampleRate/2/fb.length;bins.forEach(function(b,i){var m=-140;for(var k=Math.floor(b[0]/bw);k<Math.min(fb.length,b[1]/bw);k++)m=Math.max(m,fb[k]);mt.children[i].style.height=Math.max(2,Math.min(28,(m+100)*.45))+"px";});})();
+})();
+</script></body></html>
