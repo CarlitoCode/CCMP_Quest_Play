@@ -328,7 +328,7 @@ h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:.01em;color:#f6f2f
 <section id="title">
   <button class="sndbtn sndhub" type="button" aria-label="Sound settings"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" fill="currentColor"/><path class="w1" d="M15.2 9.2a4 4 0 0 1 0 5.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="w2" d="M17.6 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="x" d="M15.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
   <div class="sub">CCMP Quest &middot; Level 1</div>
-  <div class="lvtabs" id="lvtabs" role="group" aria-label="Choose a level"><button type="button" data-lv="0">Level 1 &middot; Ashveil</button><button type="button" data-lv="1">Level 2 &middot; The Seer</button><button type="button" data-lv="2">Level 3 &middot; The Tactician</button><button type="button" data-lv="3">Level 4 &middot; The Architect</button><button type="button" data-lv="4">Level 5 &middot; The Warden</button></div>
+  <div class="lvtabs" id="lvtabs" role="group" aria-label="Choose a level"><button type="button" data-lv="0">Level 1 &middot; Ashveil</button><button type="button" data-lv="1">Level 2 &middot; The Seer</button><button type="button" data-lv="2">Level 3 &middot; The Tactician</button><button type="button" data-lv="3">Level 4 &middot; The Architect</button><button type="button" data-lv="4">Level 5 &middot; The Warden</button><button type="button" data-lv="5">Level 6 &middot; The Ferryman</button></div>
   <div class="bannerframe"><img src="ashveil.jpg" width="1100" height="500" alt="Ashveil, a battle-scarred dragon with torn wings, under a stormy ember sky"></div>
   <h1>Ashveil, Warden of Definitions</h1>
   <p class="small">Standard for Change Management &sect;1&ndash;4: scope, terms, roles and core concepts</p>
@@ -2886,12 +2886,148 @@ var LESSONS5=[
   ]}
 ];
 
+/* =========================================================
+   LEVEL 6 LESSONS: §5.5 Close the Change Management Effort
+   (wording follows the Standard, 2nd ed.)
+   ========================================================= */
+var LESSONS6=[
+ {title:"Closing time",badge:"Lamplighter",
+  recap:["Close the Change Management Effort documents the <b>actions and resources needed to close the change</b>.","It defines a <b>distinct transition</b> to maintenance or sustaining activities.","Evaluate the Change Outcome Against the Objectives compares results with the <b>original goals, objectives and success criteria</b>, to see how far the intended benefits were realized.","Compare against the change objectives (and project or program objectives if used), <b>document</b> whether objectives were met, missed or exceeded, and <b>review</b> outcomes with leaders and stakeholders."],
+  steps:[
+   pretest("<b>What does the close effort define, according to the Standard?</b>",["A distinct transition to maintenance or sustaining activities","The final budget for the change and the release of all funds","A new change initiative to carry the unfinished work forward","The handover of all of the change documents to the project office"],0,"The close effort defines a distinct transition to maintenance or sustaining activities (&sect;5.5)."),
+   reveal("Evaluating the outcome. Tap each card.",[
+     {t:"Purpose",q:"Why evaluate?",d:"To analyze the results of the change in comparison to the original goals, objectives and success criteria, and so determine the extent to which the intended benefits and improvements have been realized.",r:"5.5.1"},
+     {t:"Compare twice",q:"Against what?",d:"Against the change objectives set at the beginning of the change effort, and against project or program objectives if project or program management is in use.",r:"5.5.1"},
+     {t:"Document",q:"What is recorded?",d:"The outcome of the comparisons, showing whether the change efforts met, failed to meet or exceeded the objectives.",r:"5.5.1"},
+     {t:"Review",q:"With whom?",d:"With appropriate leaders and stakeholders.",r:"5.5.1"},
+     {t:"Inputs and output",q:"What goes in and out?",d:"Inputs: Change Goals and Objectives, Measurement and Benefit Realization Plan, Sustainability Plan. Output: Change Outcome Evaluation Report.",r:"5.5.1"}],
+     "Check yourself."),
+   sort("Input or output of <b>Evaluate the Change Outcome Against the Objectives</b>?",["Input","Output"],[
+     {t:"Change Goals and Objectives",b:"Input",e:"Input: the objectives you compare against."},
+     {t:"Change Outcome Evaluation Report",b:"Output",e:"The output."},
+     {t:"Sustainability Plan",b:"Input",e:"Input."},
+     {t:"Measurement and Benefit Realization Plan",b:"Input",e:"Input."}],
+     "Three plans and goals in, one report out."),
+   quick("Two checks.",[
+     {p:"The project used formal program management. Against what should the change outcomes be compared?",o:["The change objectives and the program objectives","Only the change objectives set at the very start","Only the program's budget and schedule baselines","The objectives of the next planned change effort"],e:"Compare against the change objectives set at the beginning, and against project or program objectives if project or program management is in use (&sect;5.5.1)."},
+     {p:"Adoption beat its target by a wide margin. How should the evaluation record it?",o:["As objectives exceeded, documented from the comparison","As objectives met, since exceeding a target is not recorded","As outside the scope of the evaluation, which covers gaps","As a new objective for the sustaining team to maintain"],e:"Document the outcome of the comparisons, indicating that change efforts met, failed to meet or exceeded objectives (&sect;5.5.1)."}],
+     "Good. One line to lock it in."),
+   fill("Complete the Standard's wording from memory.","The close effort defines a distinct","to maintenance or sustaining activities.","transition",["transition","handover","approval","budget"],"5.5","Compare with where you started, write down what happened, review it with leaders, then cross to sustaining.","Sealed. The first lantern is lit."),
+   function(){reward(0)();}
+  ]},
+ {title:"Lessons learned: why and who",badge:"Chronicler",
+  recap:["Design and Conduct Lessons Learned Evaluation looks at success and adoption, documents what went well, records learnings and <b>shares improvements</b> with other practitioners or organizations.","It is conducted by the <b>Change Management Lead</b> in concert with the <b>project manager</b> (when possible).","It uses the <b>collective feedback</b> of the team and stakeholders/customers, and validates any outstanding issues or activities.","It <b>reinforces the team's commitment</b> to sustaining the change and enables <b>two-way feedback</b>.","Participants: team members, key stakeholders, the project sponsor, leadership, affected staff/customers and other appropriate parties."],
+  steps:[
+   pretest("<b>Who conducts the lessons learned evaluation?</b>",["The Change Management Lead, with the project manager when possible","The project sponsor, with the support of the steering committee","The project manager, with the change team providing input","An independent reviewer appointed by the senior leadership"],0,"The step is conducted by the Change Management Lead in concert with the project manager (when possible) (&sect;5.5.2)."),
+   reveal("Why run a lessons learned evaluation? Tap each card.",[
+     {t:"Purpose",q:"What is it for?",d:"To evaluate the success or adoption outcomes, document what went well, record learnings, and share improvements for future programs with other practitioners or organizations, establishing internal best practices.",r:"5.5.2"},
+     {t:"Collective feedback",q:"Whose views?",d:"The collective feedback of the team and stakeholders/customers, to understand the outcome and document improvements. It also validates any outstanding change management issues or activities.",r:"5.5.2"},
+     {t:"Commitment",q:"What else does it do?",d:"It reinforces the team's commitment to continuing and sustaining the success of the change, and enables two-way feedback on how the change has been embedded.",r:"5.5.2"},
+     {t:"Who takes part",q:"Who is brought together?",d:"Team members, key stakeholders, the project sponsor, leadership, affected staff/customers and other appropriate parties. Key individuals and groups can be identified using the outputs delivered.",r:"5.5.2.1"}],
+     "Now the activities."),
+   order("The Standard lists the activities of a Lessons Learned Evaluation. Put them in its order.",["Review change management activities and documents","Identify and recognize positive outcomes and opportunities for improvement","Develop a Remediation Plan to address key issues","Verify and document actions for future projects","Document lessons learned in a knowledge management database or common storage location"],"Review, recognize, remediate, verify, store.","Review, recognize, remediate, verify, store: and share with other practitioners."),
+   quick("Two checks.",[
+     {p:"A lessons learned session includes only the change team. Which group does the Standard say should also be brought together?",o:["Affected staff and customers, with the sponsor and leadership","Only the members of the project's own steering committee","Vendors and consultants who supported the project","The next project's team, so they can hear it directly"],e:"The Change Management Lead brings together team members, key stakeholders, the project sponsor, leadership, affected staff/customers and other appropriate parties (&sect;5.5.2.1)."},
+     {p:"Besides recording learnings, what does the Standard say a lessons learned evaluation provides?",o:["A useful validation of any outstanding issues or activities","A formal approval to close the change management effort","A final audit of change spending against the original budget","A replacement for the Change Outcome Evaluation Report"],e:"The final lessons learned evaluation also provides a useful validation of any outstanding change management issues or activities (&sect;5.5.2)."}],
+     "Well remembered."),
+   fill("Complete the Standard's wording from memory.","Undertaking an evaluation of lessons learned reinforces the","of the team to continuing and sustaining the success of the change.","commitment",["commitment","capacity","authority","readiness"],"5.5.2","Led by the Change Management Lead with the project manager, fed by everyone's feedback, and shared beyond the team.","Sealed. The second lantern is lit."),
+   function(){reward(1)();}
+  ]},
+ {title:"Run the evaluation",badge:"Reckoner of Tides",
+  recap:["Perform the Lessons Learned Evaluation brings key people together to <b>review the objectives</b>, each phase, and each workstream's effectiveness against its objectives and outcomes.","It reviews the <b>approach and ways of working</b>, and verifies the change management goals were reached.","It identifies <b>good outcomes and points for improvement</b>, including possible mitigations.","It decides which designs, strategies and lessons will become <b>internal best practices</b>, and updates the <b>knowledge management database</b>."],
+  steps:[
+   pretest("A lessons learned session spends all its time on what went wrong. <b>What is it missing, according to the Standard?</b>",["Identifying good outcomes as well as points for improvement","Assigning responsibility for each of the problems to a named person","Reopening the change effort so the problems can be fixed","Comparing the change with competitors' recent changes"],0,"The evaluation identifies good outcomes and points for improvement, and recognizes positive outcomes (&sect;5.5.2, &sect;5.5.2.2)."),
+   reveal("What the group reviews. Tap each card.",[
+     {t:"Objectives",q:"Start where?",d:"Review the change management objectives, and each phase and its key objectives.",r:"5.5.2.2"},
+     {t:"Workstreams",q:"How well did each work?",d:"Review the effectiveness of each change management workstream against its key objectives and defined outcomes.",r:"5.5.2.2"},
+     {t:"Approach",q:"And the way you worked?",d:"Review the effectiveness of the approach and ways of working.",r:"5.5.2.2"},
+     {t:"Goals reached",q:"What must be verified?",d:"That the change management goals of the initiative were reached, and validate key change actions for future projects.",r:"5.5.2.2"},
+     {t:"Best practice",q:"What carries forward?",d:"Determine which designs, strategies and lessons learned will contribute to internal best practices, and update the knowledge management database or common storage location.",r:"5.5.2.2"}],
+     "Two checks."),
+   quick("Two checks.",[
+     {p:"Where should the lessons learned be stored so other practitioners can use them?",o:["In a knowledge management database or common document storage location","In the project closure folder, which is archived with the project files","In the sponsor's final report to the board, appended as an annex","In the Change Management Lead's own files for the next change"],e:"Lessons learned are documented in a knowledge management database or common document storage location for sharing with other change management practitioners (&sect;5.5.2, &sect;5.5.2.2)."},
+     {p:"Which of these is a purpose of bringing key individuals together to perform the lessons learned evaluation?",o:["Determine which designs, strategies and lessons will become internal best practices","Approve the release of all the remaining change resources to other change efforts","Transfer ownership of the change outcomes to the operational owners","Agree new success criteria for benefits that have not yet been realized"],e:"The group determines which designs, strategies and lessons learned will contribute to internal best practices going forward (&sect;5.5.2.2). Approval, transfer and release belong to &sect;5.5.3."}],
+     "Excellent. Final word."),
+   fill("Complete the Standard's wording from memory.","The group reviews the effectiveness of the approach and ways of","&#8203;.","working",["working","reporting","planning","spending"],"5.5.2.2","Objectives, phases, workstreams, approach, goals: then decide what becomes best practice.","Sealed. The third lantern is lit."),
+   function(){reward(2)();}
+  ]},
+ {title:"Write it down",badge:"Scribe of the Crossing",
+  recap:["The Change Management Lead produces a document that presents lessons learned in a <b>logical manner</b>, with guidance and best practices for future initiatives.","It asks: What are <b>repeatable, successful activities</b>? How can future initiatives go as well or better? What advice helps future teams? What are some <b>individual successes</b>?","Outputs: the <b>Lessons Learned Evaluation Document</b> and a <b>Remediation Plan</b>.","The Remediation Plan addresses key issues found in the change management activities."],
+  steps:[
+   pretest("<b>Which are the outputs of Design and Conduct Lessons Learned Evaluation?</b>",["Lessons Learned Evaluation Document and Remediation Plan","Change Outcome Evaluation Report and Final Summary Report","Lessons Learned Evaluation Document and Final Summary Report","Remediation Plan and Agreement on Transfer of Ownership"],0,"Outputs: Lessons Learned Evaluation Document and Remediation Plan (&sect;5.5.2)."),
+   sort("Is each question one the <b>Lessons Learned Evaluation document</b> should consider?",["Consider it","Not listed"],[
+     {t:"What are repeatable, successful activities?",b:"Consider it",e:"Listed."},
+     {t:"Who was to blame for the delays?",b:"Not listed",e:"Not a question the Standard lists. The document gives guidance and best practices."},
+     {t:"What advice would be helpful for future teams?",b:"Consider it",e:"Listed."},
+     {t:"What are some individual successes?",b:"Consider it",e:"Listed."},
+     {t:"How can future initiatives go as well or better?",b:"Consider it",e:"Listed."}],
+     "Forward-looking, and generous with credit."),
+   match("Match each closing document to its purpose.",[
+     {t:"Change Outcome Evaluation Report",d:"Shows whether the change met, missed or exceeded its objectives"},
+     {t:"Lessons Learned Evaluation Document",d:"Gives guidance and best practices for future change initiatives"},
+     {t:"Remediation Plan",d:"Addresses key issues found in the change management activities"},
+     {t:"Agreement on Transfer of Ownership",d:"Written evidence that operational owners accept the change outcomes"}],
+     "Four documents, four jobs."),
+   quick("Two checks.",[
+     {p:"Who produces the document presenting the lessons learned?",o:["The Change Management Lead","The project sponsor","The project manager","The steering committee chair"],e:"The Change Management Lead produces a document that presents lessons learned in a logical manner (&sect;5.5.2.3)."},
+     {p:"Which is an input to Design and Conduct Lessons Learned Evaluation?",o:["Case for Change","Final Summary Report","Resource Release Approval","Change Initiative Closure"],e:"The Case for Change is an input. Final Summary Report and Change Initiative Closure are outputs of &sect;5.5.3, and Resource Release Approval is one of its inputs (&sect;5.5.2)."}],
+     "Nicely done."),
+   fill("Complete the Standard's wording from memory.","The document should provide guidance and best","for future change initiatives.","practices",["practices","estimates","policies","templates"],"5.5.2.3","Write it in a logical order, aim it at the next team, and name the individual successes.","Sealed. The fourth lantern is lit."),
+   function(){reward(3)();}
+  ]},
+ {title:"The closing approval",badge:"Keeper of the Ford",
+  recap:["Gain Approval for Closure, Transfer of Ownership, and Release of Resources <b>formally concludes</b> the initiative while ensuring its long-term success.","It obtains final approvals, transfers responsibilities, <b>recognizes achievements</b> (celebrate and reward success) and reallocates resources.","Approval comes from the <b>stakeholder steering committee, senior sponsor or client</b>.","The closure conditions: an <b>evaluation of outcomes</b> against objectives, a <b>lessons learned report</b>, a document showing the <b>transfer of outcomes</b> to operational owners, and a <b>plan to release</b> remaining resources."],
+  steps:[
+   pretest("<b>Who should approve the closure of the change management effort?</b>",["The stakeholder steering committee, senior sponsor or client","The Change Management Lead, once the lessons are documented","The project manager, as part of the project closure checklist","The operational owners, after they accept the change outcomes"],0,"Approval should be sought from the stakeholder steering committee, senior sponsor or client, confirming the closure conditions have been met (&sect;5.5.3.1)."),
+   sort("Is each item one of the <b>closure conditions</b> approvers confirm?",["Closure condition","Not a condition"],[
+     {t:"An evaluation of outcomes against objectives, per the agreed scope",b:"Closure condition",e:"Listed."},
+     {t:"A report of the lessons learned through the change",b:"Closure condition",e:"Listed."},
+     {t:"A document showing transfer of outcomes to operational owners",b:"Closure condition",e:"Listed."},
+     {t:"A plan to release any remaining change resources",b:"Closure condition",e:"Listed."},
+     {t:"Proof that every expected benefit has been realized",b:"Not a condition",e:"Not listed. Outcomes are evaluated against objectives; some benefits may still be to come."},
+     {t:"A new change initiative to continue the work",b:"Not a condition",e:"Not listed."}],
+     "Four conditions. Learn them as a set."),
+   quick("Two checks.",[
+     {p:"What does Gain Approval for Closure, Transfer of Ownership, and Release of Resources include, besides approvals and transfers?",o:["Recognizing achievements: celebrating and rewarding success","Writing the business case for the organization's next change","Restarting the readiness assessment for the operational owners","Reopening the communication plan for another round of messages"],e:"It involves obtaining final approvals, transferring responsibilities, recognizing achievements and reallocating resources, including celebrating and rewarding success (&sect;5.5.3)."},
+     {p:"The steering committee is asked to approve closure. One of the four conditions is still missing. Which set is complete?",o:["Outcome evaluation, lessons learned report, transfer document, resource release plan","Outcome evaluation, final budget audit, ownership transfer document, resource release plan","Lessons learned report, transfer document, benefits sign-off, next-project plan","Outcome evaluation, lessons learned report, staff survey, celebration plan"],e:"The four closure conditions: an evaluation of outcomes against objectives, a report of lessons learned, a document demonstrating transfer of outcomes to operational owners, and a plan to release remaining change resources (&sect;5.5.3.1)."}],
+     "Good. Final word."),
+   fill("Complete the Standard's wording from memory.","The purpose is to formally conclude the change management initiative while ensuring its long-term","&#8203;.","success",["success","funding","visibility","ownership"],"5.5.3","Approvers confirm four conditions; then you transfer, release and celebrate.","Sealed. The fifth lantern is lit."),
+   function(){reward(4)();}
+  ]},
+ {title:"Hand over and let go",badge:"Ferryman's Heir",
+  recap:["Transfer of Ownership: ownership <b>and sustainability accountability</b> of all change outcomes move from change resources to <b>stakeholder operational resources</b>.","The transfer is evidenced by <b>written agreement of both parties</b>; future strategy plans transfer too if they are part of the outcomes.","Release of Resources: all change resources are <b>released and made available</b> for other change efforts.","Inputs: Change Goals and Objectives, Lessons Learned Evaluation Document, Measurement and Benefit Realization Plan, Resource Release Approval. Outputs: <b>Final Summary Report, Change Initiative Closure, Agreement on Transfer of Ownership</b>."],
+  steps:[
+   pretest("<b>How should the transfer of ownership be evidenced?</b>",["By written agreement of both parties","By the sponsor's sign-off on the closure","By an announcement to all impacted staff","By the project manager's handover checklist"],0,"Ownership and sustainability accountability are transferred from change resources to stakeholder operational resources, evidenced by written agreement of both parties (&sect;5.5.3.2)."),
+   reveal("Handing over. Tap each card.",[
+     {t:"What transfers",q:"Only ownership?",d:"Ownership and sustainability accountability of all change outcomes: processes, technology, organizations and other outcomes.",r:"5.5.3.2"},
+     {t:"From whom, to whom",q:"Which direction?",d:"From change resources to stakeholder operational resources.",r:"5.5.3.2"},
+     {t:"Future plans",q:"Anything else?",d:"Transfer of future strategy plans must also occur if they are part of the outcomes.",r:"5.5.3.2"},
+     {t:"Release",q:"And the change team?",d:"All change resources should be released and made available for use in other change efforts.",r:"5.5.3.3"}],
+     "Now the inputs and outputs."),
+   sort("Input or output of <b>Gain Approval for Closure, Transfer of Ownership, and Release of Resources</b>?",["Input","Output"],[
+     {t:"Resource Release Approval",b:"Input",e:"Input."},
+     {t:"Final Summary Report",b:"Output",e:"Output."},
+     {t:"Lessons Learned Evaluation Document",b:"Input",e:"Input: produced in &sect;5.5.2, used here."},
+     {t:"Agreement on Transfer of Ownership",b:"Output",e:"Output."},
+     {t:"Change Initiative Closure",b:"Output",e:"Output."},
+     {t:"Change Goals and Objectives",b:"Input",e:"Input."}],
+     "Four in, three out."),
+   quick("Two checks.",[
+     {p:"At go-live plus six months, the change team still answers process questions from operations. What has not yet happened?",o:["Transfer of ownership and sustainability accountability to operations","A second lessons learned evaluation, this time with the frontline staff","A new readiness assessment for the operational stakeholders","An updated communication plan for the operational teams"],e:"Ownership and sustainability accountability of all change outcomes must be transferred from change resources to stakeholder operational resources (&sect;5.5.3.2)."},
+     {p:"What happens to the change resources at closure?",o:["They are released and made available for other change efforts","They stay assigned to the operational owners for a full year","They are kept on standby in case the change needs to be reopened","They move into the project office to manage the archived records"],e:"All change resources should be released and made available for use in other change efforts (&sect;5.5.3.3)."}],
+     "The river is crossed. Final word."),
+   fill("Complete the Standard's wording from memory.","The ownership and sustainability accountability of all change outcomes must be transferred from change resources to stakeholder","resources.","operational",["operational","executive","project","external"],"5.5.3.2","Hand over in writing, release the team, celebrate the success.","Sealed. Every lantern burns. The Ferryman waits at the water."),
+   function(){reward(5)();}
+  ]}
+];
+
 var LV=[
  {lessons:LESSONS1,done:"ccmpQuestDoneV2",best:"ccmpQuestBestL1",page:"boss.html",sub:"CCMP Quest &middot; Level 1",img:"ashveil.jpg",alt:"Ashveil, a battle-scarred dragon with torn wings, under a stormy ember sky",h1:"Ashveil, Warden of Definitions",p:"Standard for Change Management &sect;1&ndash;4: scope, terms, roles and core concepts",boss:"Ashveil",face:"Face Ashveil"},
  {lessons:LESSONS2,done:"ccmpQuestDoneL2",best:"ccmpQuestBestL2",page:"seer.html",sub:"CCMP Quest &middot; Level 2",img:"seer.jpg",alt:"The Seer, a hooded figure with one great eye, under a pale moon",h1:"The Seer, Keeper of Readiness",p:"Standard for Change Management &sect;5.1: evaluate change impact and organizational readiness",boss:"the Seer",face:"Face the Seer"},
  {lessons:LESSONS3,done:"ccmpQuestDoneL3",best:"ccmpQuestBestL3",page:"tactician.html",sub:"CCMP Quest &middot; Level 3",img:"tactician.jpg",alt:"The Grand Tactician, a heavily armoured warlord in a closed crowned helm, at his war-table among eight banners",h1:"The Grand Tactician, Lord of the Campaign",p:"Standard for Change Management &sect;5.2: formulate the change management strategy",boss:"the Grand Tactician",bossName:"The Grand Tactician",face:"Face the Grand Tactician"},
  {lessons:LESSONS4,done:"ccmpQuestDoneL4",best:"ccmpQuestBestL4",page:"architect.html",sub:"CCMP Quest &middot; Level 4",img:"architect.jpg",alt:"The Architect, a hooded builder-lich at a stone drafting altar among eight half-built pillars",h1:"The Architect, Master of the Plan",p:"Standard for Change Management &sect;5.3: develop the change management plan",boss:"the Architect",bossName:"The Architect",face:"Face the Architect"},
- {lessons:LESSONS5,done:"ccmpQuestDoneL5",best:"ccmpQuestBestL5",page:"warden.html",sub:"CCMP Quest &middot; Level 5",img:"warden.jpg",alt:"The Clockwork Warden, an iron automaton with a blackened clock dial for a face, among eight turning wall gears",h1:"The Clockwork Warden, Keeper of the Schedule",p:"Standard for Change Management &sect;5.4: execute the change management plan",boss:"the Clockwork Warden",bossName:"The Clockwork Warden",face:"Face the Warden"}];
+ {lessons:LESSONS5,done:"ccmpQuestDoneL5",best:"ccmpQuestBestL5",page:"warden.html",sub:"CCMP Quest &middot; Level 5",img:"warden.jpg",alt:"The Clockwork Warden, an iron automaton with a blackened clock dial for a face, among eight turning wall gears",h1:"The Clockwork Warden, Keeper of the Schedule",p:"Standard for Change Management &sect;5.4: execute the change management plan",boss:"the Clockwork Warden",bossName:"The Clockwork Warden",face:"Face the Warden"},
+ {lessons:LESSONS6,done:"ccmpQuestDoneL6",best:"ccmpQuestBestL6",page:"ferryman.html",sub:"CCMP Quest &middot; Level 6",img:"ferryman.jpg",alt:"The Ferryman, a hooded skeletal boatman with coins on his eyes, poling a boat on a black river between eight lit lanterns",h1:"The Ferryman, Keeper of the Last Crossing",p:"Standard for Change Management &sect;5.5: close the change management effort",boss:"the Ferryman",bossName:"The Ferryman",face:"Face the Ferryman"}];
 var CUR=0;
 function setLevel(k,quiet){
   CUR=k;var L=LV[k];LESSONS=L.lessons;LS_DONE=L.done;LS_BEST=L.best;
