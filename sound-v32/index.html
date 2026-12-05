@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CCMP Quest · Minimal UI and Wren's theme (v32)</title>
+<style>
+:root{--bg:#0e1020;--panel:#171a33;--panel2:#1f2347;--line:#2c3166;--ink:#eceefb;--mute:#9aa0c7;--gold:#ffcf6a;--accent:#a99cff;--green:#5fd4a0;--red:#ff7a8a;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+main{max-width:620px;margin:0 auto;padding:0 14px 70px}
+h1{font-family:var(--serif);font-size:1.35rem;margin:18px 0 4px;color:var(--gold)}
+h2{font-family:var(--serif);font-size:1.1rem;margin:28px 0 6px;color:var(--gold)}
+p{margin:6px 0;color:#d6d9f2}.mute{color:var(--mute);font-size:.85rem}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+.bar{position:sticky;top:0;z-index:5;background:rgba(14,16,32,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 14px;margin:0 -14px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{background:none;border:0;padding:6px 11px;color:var(--mute);font-weight:600;font-size:.82rem}
+.seg button.on{background:var(--gold);color:#1a1530}
+.now{font-size:.78rem;color:var(--mute);flex:1;min-width:120px}.now b{color:var(--gold)}
+.stop.on{border-color:var(--gold);color:var(--gold)}
+.stop{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.82rem}
+#meter{display:flex;gap:3px;align-items:flex-end;height:28px}
+#meter i{display:block;width:9px;background:#3a4080;border-radius:2px 2px 0 0;height:2px}#meter i.hz{background:#7a5a2a}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs button{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 4px;font-size:.82rem;color:var(--mute)}
+.tabs button.on{color:var(--gold);border-color:var(--gold)}
+.lc{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0}
+.lc small{display:block;color:var(--mute)}
+.wren{display:flex;gap:10px;align-items:flex-start;background:#1c1f3d;border-radius:12px;padding:10px;min-height:60px}
+.wren .av{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffe3a1,#c98a3a);flex:none}
+.opts button,.act{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:6px 0;font-size:.9rem}
+.opts button.sel{border-color:var(--accent);background:#2a2c63}.opts button.ok{border-color:var(--green);background:#173b34}.opts button.no{border-color:var(--red);background:#3b1a2a}
+.btns{display:flex;gap:8px;margin-top:8px}.btns button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);font-weight:600}
+.btns .pri{background:var(--gold);color:#1a1530;border-color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chips button{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:.82rem}
+.ff{background:linear-gradient(#1a2a6a,#0d1645);border:2px solid #cfd6ff;border-radius:10px;padding:10px 12px;box-shadow:inset 0 0 0 2px #0a0f30;font-family:var(--serif)}
+.ff .msg{min-height:40px;font-size:.95rem}.ff ul{list-style:none;margin:6px 0 0;padding:0}
+.ff li{padding:6px 6px 6px 24px;position:relative;border-radius:6px;font-size:.92rem}
+.ff li.cur::before{content:"\25B6";position:absolute;left:4px;color:var(--gold);font-size:.8rem;top:7px}.ff li.sel{background:rgba(255,207,106,.14)}
+.ff .keys{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.ff .keys button{background:#0a1030;border:1px solid #6d78c9;border-radius:8px;padding:6px 10px;font-size:.82rem;font-family:system-ui,sans-serif}
+.cue{display:grid;grid-template-columns:40px 1fr;gap:2px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.cue .pb{grid-row:span 2;width:40px;height:40px;border-radius:50%;background:var(--panel2);border:1px solid var(--line)}
+.cue .nm span{color:var(--mute);font-size:.82rem}
+.lv{display:grid;grid-template-columns:58px 1fr 54px;gap:2px 6px;font-size:.7rem;color:var(--mute);align-items:center}
+.lv .tr{height:6px;background:#14173a;border-radius:4px;position:relative;overflow:hidden}.lv .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.tier{margin-top:12px;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+/* themes */
+.th{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.th.playing{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.th h3{margin:0;font-family:var(--serif);font-size:1.02rem}.th h3 i{font-style:normal;color:var(--gold);margin-right:6px}
+.th .meta{font-size:.76rem;color:var(--accent);margin:2px 0 4px}.th p{font-size:.88rem;margin:4px 0}
+.th svg{display:block;width:100%;height:46px;margin:6px 0}
+.tb{display:flex;gap:6px}.tb button{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 4px;font-size:.8rem;font-weight:600}
+.tb button.on{background:var(--gold);color:#1a1530;border-color:var(--gold)}
+.tb button.dark.on{background:#7d2a3a;color:#fff;border-color:#c04a5e}
+ul.rules{padding-left:18px;margin:6px 0}ul.rules li{margin:5px 0;color:#d6d9f2;font-size:.9rem}
+.go{display:block;text-align:center;background:var(--gold);color:#1a1530;font-weight:700;border-radius:12px;padding:12px;text-decoration:none;margin:10px 0}
+</style></head><body><main>
+<div class="bar"><div class="row">
+  <div class="seg" id="ab"><button data-s="cur">Current</button><button data-s="v31">v31</button><button data-s="new" class="on">Minimal</button></div>
+  <div id="meter"></div>
+</div><div class="row" style="margin-top:6px">
+  <div class="now" id="now">Music: <b>off</b></div><button class="stop" id="hearth">Today's music</button><button class="stop" id="stop">■ Stop</button>
+</div></div>
+
+<h1>Minimal UI and Wren's theme · v32</h1>
+<p>Two things to review. First, a quieter, tune-free set of interface sounds. Second, ten short candidates for Wren's theme, the music that tells you you're in the learning area.</p>
+<p class="mute">Play a theme, then click through the lesson and battle screens while it runs. That is the real test: does the music help you settle without pulling your eyes off the question? Nothing here is live.</p>
+
+<h2>1 · Interface sounds, without tunes</h2>
+<p>Nothing moves in pitch. You tell sounds apart by feel: a crisp tick, a soft key-press, a breath. Answers are a single strike, never a little melody.</p>
+<ul class="rules">
+  <li><b>Tick</b>: choose, switch a tab, pick a chip. A tiny, dry click.</li>
+  <li><b>Press</b>: Continue, advance a message. A lower, rounder key-press.</li>
+  <li><b>Latch</b>: Confirm, start, lock in. Tick and press together, like a switch clicking shut.</li>
+  <li><b>Breath</b>: Back, close, cancel. A short puff of air that pulls away.</li>
+  <li><b>Right</b>: one warm open chord. <b>Not yet</b>: one short, muffled note. The difference is bright and ringing against dull and damped.</li>
+</ul>
+<div class="card" id="les">
+  <div class="tabs" id="ltabs"><button class="on" data-cue="ui_tab">Level 1</button><button data-cue="ui_tab">Level 2</button><button data-cue="ui_tab">Level 3</button></div>
+  <div id="lmenu">
+    <button class="lc" data-cue="ui_open" data-go="step"><b>1.1 Change readiness</b><small>Lesson · tap to open</small></button>
+    <button class="lc" data-cue="ui_confirm" data-go="q"><b>Practice question</b><small>Lock in an answer</small></button>
+  </div>
+  <div id="lstep" hidden>
+    <div class="wren"><div class="av"></div><div id="wline">Let's look at how ready people are for a change.</div></div>
+    <button class="act" data-cue="card_flip" style="text-align:center">Tap to reveal the key term</button>
+    <div class="chips"><button data-cue="chip">Sponsor</button><button data-cue="chip">Impacted group</button><button data-cue="drop">Place step ↓</button><button data-cue="xp_tick">+10 XP</button></div>
+    <div class="btns"><button data-cue="ui_back" data-go="menu">Menu</button><button class="pri" id="cont">Continue</button></div>
+  </div>
+  <div id="lq" hidden>
+    <div class="wren"><div class="av"></div><div>Which output does the readiness assessment feed first?</div></div>
+    <div class="opts" id="qopts"><button data-cue="ui_select">The change strategy</button><button data-cue="ui_select">The communications plan</button><button data-cue="ui_select">The training plan</button></div>
+    <div class="btns"><button data-cue="ui_back" data-go="menu">Back</button><button class="pri" id="lock">Lock in</button></div>
+  </div>
+  <div class="btns" style="margin-top:12px"><button id="mash">Rapid test: Continue × 8</button><button id="fin">Lesson complete</button></div>
+</div>
+<div class="ff" id="ff">
+  <div class="msg" id="ffmsg">The Clockwork Warden studies you. (Here the third answer is right.)</div>
+  <ul id="ffl"><li class="cur">Sponsor coalition map</li><li>Stakeholder analysis</li><li>Change impact assessment</li><li>Resistance plan</li></ul>
+  <div class="keys"><button data-k="up">▲</button><button data-k="down">▼</button><button data-k="ok">Attack</button><button data-k="esc">Cancel</button><button data-k="speed" id="spd">Speed ×1</button><button data-k="next">Tap to continue</button></div>
+</div>
+<div id="pal"></div>
+
+<h2>2 · Wren's theme: ten candidates</h2>
+<p>Each is a two-bar idea with a two-bar answer. In the lessons it plays once at the start, once more about half a minute later, and the rest is a soft bed of held chords: roughly one short appearance every 30 seconds.</p>
+<p class="mute"><b>Motif</b> plays the tune alone. <b>Lessons</b> plays the full loop. <b>Boss echo</b> shows the same tune turned dark (minor key, low strings and choir), a sketch of how a boss arena could quote Wren's world without sounding like it.</p>
+<div id="themes"></div>
+<a class="go" id="gogame" href="game.html">Play the full lessons page →</a>
+<p class="mute" style="text-align:center;margin-top:-4px">Pick a sound set and a theme in the corner there. Progress is kept apart from your real save.</p>
+
+<h2>3 · Keeping it in the background</h2>
+<ul class="rules">
+  <li><b>Slow and steady.</b> 62 to 76 beats per minute. Some candidates have a soft heartbeat pulse or a quiet harp ripple; none has drums.</li>
+  <li><b>Not lo-fi.</b> No vinyl crackle, no swung beats, no jazzy extended chords. Plain triads, the same warm felt piano and reed as Wren's Hearth.</li>
+  <li><b>Mostly rest.</b> The tune is in about 6 of every 16 bars. The rest is a held chord.</li>
+  <li><b>Out of the way.</b> The tune sits between F4 and G5, the chords stay under about 450 Hz, and the band where Wren and the UI live is cut by 5 dB.</li>
+  <li><b>Matched loudness.</b> All ten are levelled to today's lessons music, within about half a dB, so you're comparing tunes, not volume.</li>
+  <li><b>Two places, two sounds.</b> Learning is major key, warm, felt piano. Boss arenas are minor key, low strings, choir and timpani. Whichever theme you pick, its echo can mark Wren's world twisted in the fights.</li>
+</ul>
+</main>
+<script src="sound.js"></script>
+<script>
+(function(){
+var M=JSON.parse('{"ui_cursor": [-240.0, -54.0, 0, 0.01], "ui_tap": [-44.5, -44.1, 0.12, 0.02], "ui_select": [-37.6, -42.8, 0.32, 0.02], "ui_tab": [-42.0, -41.5, 0.36, 0.02], "ui_page": [-37.9, -42.0, 0.42, 0.03], "ui_confirm": [-29.3, -41.3, 0.47, 0.07], "ui_open": [-29.1, -41.1, 0.56, 0.07], "ui_back": [-34.7, -41.0, 0.47, 0.07], "card_flip": [-37.4, -40.0, 0.33, 0.08], "drop": [-38.2, -40.9, 0.26, 0.05], "chip": [-41.8, -43.7, 0.11, 0.02], "xp_tick": [-48.1, -49.7, 0.83, 0.01], "match": [-29.5, -34.0, 0.57, 0.25], "correct": [-25.8, -31.1, 1.38, 0.44], "wrong": [-37.7, -32.3, 0.41, 0.15], "streak": [-34.0, -30.0, 1.91, 0.55], "wren_talk": [-34.5, -36.3, 0.29, 0.34], "wren_happy": [-32.6, -34.3, 0.43, 0.35], "wren_hmm": [-36.7, -36.2, 0.59, 0.53], "wren_cheer": [-24.3, -27.4, 1.0, 0.94], "unlock": [-26.9, -28.9, 1.77, 0.76], "badge": [-28.3, -28.5, 1.97, 2.32], "reward": [-23.7, -24.4, 2.98, 2.85]}');
+var $=function(i){return document.getElementById(i);};
+var set="new";try{set=localStorage.getItem("ccmpSndAB32")||"new";}catch(e){}
+function apply(){SND.uiSet(set);[].forEach.call($("ab").children,function(b){b.classList.toggle("on",b.dataset.s===set);});try{localStorage.setItem("ccmpSndAB32",set);}catch(e){}}
+function sfx(n,d){try{SND.play(n,d);}catch(e){}}
+document.addEventListener("pointerdown",function(){try{SND.init();apply();}catch(e){}},{capture:true});
+$("ab").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;set=b.dataset.s;apply();sfx("ui_select");});
+apply();
+/* music */
+var playing=null;
+function nowTxt(t){$("now").innerHTML="Music: <b>"+t+"</b>";}
+function mark(id){[].forEach.call(document.querySelectorAll(".tb button"),function(b){b.classList.toggle("on",b.dataset.t===id);});
+  [].forEach.call(document.querySelectorAll(".th"),function(c){c.classList.toggle("playing",!!c.querySelector('.tb button.on'));});$("hearth").classList.toggle("on",id==="lessons");}
+function playT(id,label){SND.init();if(playing===id){SND.stopMusic(.8);playing=null;mark(null);nowTxt("off");return;}
+  SND.music(id,.6);playing=id;mark(id);nowTxt(label);
+  clearTimeout(playT.k);var mm=/^wren_(\d+)_m$/.exec(id);if(mm){var th=SND.themes[+mm[1]-1];playT.k=setTimeout(function(){if(playing===id){SND.stopMusic(1.5);playing=null;mark(null);nowTxt("off");}},(60/th.bpm*16+3.5)*1000);}}
+$("stop").onclick=function(){SND.stopMusic(.8);playing=null;mark(null);nowTxt("off");};
+$("hearth").onclick=function(){playT("lessons","today's Wren's Hearth");};
+/* theme cards */
+var D={1:["Felt piano, soft heartbeat pulse","Climbs F–A–C, reaches up one more step and settles. Warm and plain; the most like a home base."],
+2:["Kalimba over a quiet harp ripple","Two repeated notes, a step up, and back. Light and a little playful."],
+3:["Felt piano, still chords","Opens with a leap up an octave, like turning to a new page. Spacious."],
+4:["Breathy reed, still chords","A dotted, talking rhythm. The most voice-like, as if Wren were humming."],
+5:["High kalimba, harp ripple","A bird-like turn around high F. The brightest and catchiest, and so the one most likely to pull focus."],
+6:["Harp, soft heartbeat pulse","Falls step by step to rest. The calmest of the ten."],
+7:["Felt piano, harp ripple","A repeated-note hook with a small turn. Very easy to hum back."],
+8:["Felt piano doubled by a soft reed","A gentle syncopated pick-up that leans forward. Quietly hopeful."],
+9:["Celesta music box, still chords","A three-note figure, then the same figure one step higher. Nostalgic."],
+10:["Felt piano answered by reed, breathing chords","Long notes, lots of air. The least catchy and the least distracting."]};
+var MAJ=[0,2,4,5,7,9,11];function semi(d){var i=d-1,o=Math.floor(i/7),k=((i%7)+7)%7;return 12*o+MAJ[k];}
+function contour(th){var W=300,H=46,pts=[];th.a.forEach(function(m){pts.push([m[0],m[1],m[2]]);});th.b.forEach(function(m){pts.push([m[0]+8,m[1],m[2]]);});
+  var lo=99,hi=-99;pts.forEach(function(p){var s=semi(p[1]);lo=Math.min(lo,s);hi=Math.max(hi,s);});if(hi-lo<7){hi=lo+7;}
+  var s='<line x1="150" y1="3" x2="150" y2="43" stroke="#2c3166" stroke-dasharray="2 3"/>';
+  pts.forEach(function(p){var x=4+p[0]/16*(W-8),w=Math.max(4,p[2]/16*(W-8)-3),y=H-6-(semi(p[1])-lo)/(hi-lo)*(H-12);s+='<rect x="'+x.toFixed(1)+'" y="'+(y-3).toFixed(1)+'" width="'+w.toFixed(1)+'" height="6" rx="3" fill="'+(p[0]<8?'#ffcf6a':'#a99cff')+'"/>';});
+  return '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true">'+s+'</svg>';}
+var h="";SND.themes.forEach(function(th){var d=D[th.id];
+  h+='<div class="th" id="th'+th.id+'"><h3><i>'+th.id+'</i>'+th.name+'</h3><div class="meta">'+d[0]+' · '+th.bpm+' bpm</div>'+contour(th)+'<p>'+d[1]+'</p>'+
+  '<div class="tb"><button data-t="wren_'+th.id+'_m" data-l="'+th.name+' · motif">▶ Motif</button><button data-t="wren_'+th.id+'" data-l="'+th.name+' · lessons loop">▶ Lessons</button><button class="dark" data-t="wren_'+th.id+'_boss" data-l="'+th.name+' · boss echo">▶ Boss echo</button></div></div>';});
+$("themes").innerHTML=h;
+$("themes").addEventListener("click",function(e){var b=e.target.closest(".tb button");if(!b)return;playT(b.dataset.t,b.dataset.l);
+  var m=/^wren_(\d+)$/.exec(b.dataset.t);if(m)$("gogame").href="game.html?theme="+m[1];});
+/* lessons mini */
+var last=0,lines=["Readiness tells you where people are starting from.","A sponsor's visible support moves readiness more than any memo.","Look for the groups the change touches most.","Now try one on your own."],li=0;
+function say(txt){$("wline").textContent=txt;var t=Date.now();if(t-last>550)sfx("wren_talk",.05);last=t;}
+function view(v){$("lmenu").hidden=v!=="menu";$("lstep").hidden=v!=="step";$("lq").hidden=v!=="q";}
+$("les").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  if(b.dataset.cue)sfx(b.dataset.cue);
+  if(b.closest("#ltabs")){[].forEach.call($("ltabs").children,function(x){x.classList.toggle("on",x===b);});}
+  if(b.closest("#qopts")){[].forEach.call($("qopts").children,function(x){x.classList.remove("sel","ok","no");});b.classList.add("sel");}
+  if(b.dataset.go)view(b.dataset.go);
+  if(b.id==="cont"){sfx("ui_page");li=(li+1)%lines.length;say(lines[li]);}
+  if(b.id==="lock"){var s=document.querySelector("#qopts .sel");if(!s){sfx("ui_tap");return;}
+    if(s===$("qopts").children[0]){s.classList.add("ok");sfx("correct");setTimeout(function(){sfx("xp_tick");},250);setTimeout(function(){sfx("wren_happy");},300);}
+    else{s.classList.add("no");sfx("wrong");sfx("wren_hmm",.4);}}
+  if(b.id==="mash"){view("step");var k=0;(function go(){if(k++>=8)return;sfx("ui_page");li=(li+1)%lines.length;say(lines[li]);setTimeout(go,150);})();}
+  if(b.id==="fin"){sfx("reward",.15);sfx("wren_cheer",.6);sfx("badge",1.4);setTimeout(function(){sfx("unlock");},2600);}
+});
+/* battle mini */
+var cur=0,locked=false,spd=1,L=$("ffl").children;
+function markL(){[].forEach.call(L,function(x,i){x.classList.toggle("cur",i===cur);});}
+function ff(k){
+  if(k==="up"||k==="down"){if(locked)return;cur=(cur+(k==="up"?L.length-1:1))%L.length;markL();sfx("ui_cursor");}
+  else if(k==="ok"){if(locked)return;locked=true;L[cur].classList.add("sel");sfx("ui_confirm");var right=cur===2;
+    setTimeout(function(){$("ffmsg").textContent=right?"A clean strike! The Warden's gears grind.":"The Warden parries. You lose a heart.";sfx(right?"correct":"wrong");},350);}
+  else if(k==="esc"){sfx("ui_back");if(locked){locked=false;L[cur].classList.remove("sel");}$("ffmsg").textContent="Choose your answer.";}
+  else if(k==="speed"){spd=spd===1?2:1;$("spd").textContent="Speed ×"+spd;sfx("ui_tab");}
+  else if(k==="next"){sfx("ui_page");locked=false;[].forEach.call(L,function(x){x.classList.remove("sel");});$("ffmsg").textContent="The Clockwork Warden studies you. (Here the third answer is right.)";}
+}
+$("ff").addEventListener("click",function(e){var b=e.target.closest("button");if(b)ff(b.dataset.k);});
+[].forEach.call(L,function(li,i){li.addEventListener("click",function(){if(locked)return;if(i===cur)ff("ok");else{cur=i;markL();sfx("ui_select");}});});
+document.addEventListener("keydown",function(e){var m={ArrowUp:"up",ArrowDown:"down",Enter:"ok",Escape:"esc"}[e.key];if(m){e.preventDefault();SND.init();ff(m);}});
+/* palette */
+var P=[["Navigation",[["ui_cursor","Cursor","battle menu highlight"],["ui_select","Tick","choose, tab, chip"],["ui_page","Press","continue"],["ui_confirm","Latch","confirm, start, lock in"],["ui_back","Breath","back, close, cancel"]]],
+ ["On the material",[["card_flip","Flip","reveal"],["drop","Place","drop a step"],["xp_tick","XP","counting up"]]],
+ ["Answers",[["correct","Right","one warm chord"],["wrong","Not yet","one muffled note"],["match","Match","a pair fits"],["streak","Streak","a fuller chord"]]],
+ ["Milestones",[["unlock","Unlock","a rolled chord"],["badge","Badge","chord with a low bloom"],["reward","Lesson complete","a slow rolled chord"]]]];
+var lo=-58,hi=-20;function w(v){return Math.max(2,Math.min(100,(v-lo)/(hi-lo)*100));}
+var ph='<div class="card"><div style="font-weight:600;margin-bottom:2px">The set, measured</div><div class="mute">▶ plays it in the set selected above. Bars compare today against Minimal (A-weighted loudness).</div>';
+P.forEach(function(g){ph+='<div class="tier">'+g[0]+'</div>';g[1].forEach(function(c){var m=M[c[0]];
+  ph+='<div class="cue"><button class="pb" data-p="'+c[0]+'" aria-label="Play '+c[1]+'">▶</button><div class="nm"><b>'+c[1]+'</b> <span>'+c[2]+'</span></div><div class="lv">'+
+  '<span>Today</span>'+(m[0]<-200?'<span>none</span><span></span>':'<div class="tr"><i style="width:'+w(m[0])+'%;background:#8a90bf"></i></div><span>'+m[2].toFixed(2)+' s</span>')+
+  '<span>Minimal</span><div class="tr"><i style="width:'+w(m[1])+'%;background:var(--gold)"></i></div><span>'+m[3].toFixed(2)+' s</span></div></div>';});});
+$("pal").innerHTML=ph+'</div>';
+$("pal").addEventListener("click",function(e){var b=e.target.closest(".pb");if(b){SND.init();sfx(b.dataset.p);}});
+/* meter */
+var bins=[[40,300],[300,700],[700,1400],[1400,2000],[2000,5000],[5000,12000]],mt=$("meter");
+bins.forEach(function(b,i){var e=document.createElement("i");if(i===4)e.className="hz";mt.appendChild(e);});
+var fb=null;(function tick(){requestAnimationFrame(tick);var an=SND.analyser&&SND.analyser();if(!an)return;if(!fb)fb=new Float32Array(an.frequencyBinCount);an.getFloatFrequencyData(fb);
+ var bw=an.context.sampleRate/2/fb.length;bins.forEach(function(b,i){var m=-140;for(var k=Math.floor(b[0]/bw);k<Math.min(fb.length,b[1]/bw);k++)m=Math.max(m,fb[k]);mt.children[i].style.height=Math.max(2,Math.min(28,(m+100)*.45))+"px";});})();
+})();
+</script></body></html>
