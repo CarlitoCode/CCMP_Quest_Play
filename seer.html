@@ -1305,7 +1305,13 @@ var SCEN=[
  {id:"f2_order",ph:3,l:0,r:"5.1",s:"The sponsor says: “Skip the assessments. Write the change strategy now and we'll learn as we go.” Which response best reflects the Standard?",o:["Evaluate impact and readiness first; the strategy should be built on those outputs","Agree; the assessments can be done after go-live","Agree, but keep only the culture assessment","Refuse to work until the sponsor is replaced"],w:"Evaluation of effects and readiness should begin before formulating change management strategies and plans."},
  {id:"f2_ready",ph:3,l:6,r:"5.1.13",s:"Leaders rate readiness 9 out of 10, frontline teams rate it 3, and two regions face three other changes this quarter. What should the practitioner do?",o:["Treat it as a readiness gap and saturation risk, and develop action plans to address the weaknesses","Trust the leaders' rating","Wait until go-live and see","Cancel the change"],w:"Readiness assesses gaps between leaders' views and the collective view, includes saturation, and drives action plans for major weaknesses."},
  {id:"f2_align",ph:3,l:4,r:"5.1.9",s:"A necessary change only partly fits the strategic plan, and the balanced scorecard has no measure for it. Which response fits the Standard?",o:["Adapt the strategy and its performance measures so the change is aligned","Confirm alignment, since the change is necessary","Cancel the change","Proceed without any measures"],w:"When a change is deemed necessary but insufficiently aligned, the strategy is adapted."},
- {id:"f2_why",ph:3,l:1,r:"5.1.2",s:"Six weeks in, adoption is stalling and staff say they don't see why the change matters. Which §5.1 output was most likely weak?",o:["The Case for Change","The Learning Needs Assessment","The Project Charter","The Competency Assessment"],w:"A misunderstood or incomplete change rationale may be one of the biggest risks in gaining stakeholder adoption."}
+ {id:"f2_why",ph:3,l:1,r:"5.1.2",s:"Six weeks in, adoption is stalling and staff say they don't see why the change matters. Which §5.1 output was most likely weak?",o:["The Case for Change","The Learning Needs Assessment","The Project Charter","The Competency Assessment"],w:"A misunderstood or incomplete change rationale may be one of the biggest risks in gaining stakeholder adoption."},
+ {id:"s2_revisit",ph:1,l:0,r:"5.1",s:"A practitioner finishes the impact assessment, then learns of a merger that changes who is affected. What does the Standard suggest?",o:["Revisit the relevant processes as new insight is gained","Keep the original assessment; each process runs only once","Start the change strategy anyway","Cancel the change"],w:"It may be valuable to revisit some of the §5.1 processes as new insight is gained about the change."},
+ {id:"s2_consult",ph:1,l:0,r:"5.1",s:"A sponsor asks the change lead to draft all the evaluation outputs alone, quickly, without involving the business units. Which §5.1 principle does this skip?",o:["Each output should be the product of wide and proactive consultation","Evaluation should begin after the strategy is formed","Only the sponsor may define the change","Readiness is assessed only after go-live"],w:"Each process output should be the product of wide and proactive consultation, to close the gap between strategic intent and the plans that achieve the benefits."},
+ {id:"c2_notgoal",ph:2,l:0,r:"5.1",s:"Which is NOT one of the six goals of the §5.1 evaluation processes?",o:["Approve the change management budget","Develop and communicate a vision of the future state","Determine the key stakeholders involved and who will be affected","Assess the risks and the likelihood of success"],w:"The six goals: define the change and why; develop and communicate a vision; determine stakeholders; assess culture, capacity and readiness; assess leaders' understanding and commitment; assess risks and likelihood of success."},
+ {id:"s2_govout",ph:1,l:2,r:"5.1.4",s:"Two directors each believe they approve changes to the training plan, and decisions stall. Which output should resolve this?",o:["Change Management Governance","Vision Statement","Stakeholder Analysis","Case for Change"],w:"Determine Change Management Roles and Responsibilities establishes a governance structure to guide decision-making, monitor progress and ensure alignment."},
+ {id:"c2_rrout",ph:2,l:2,r:"5.1.4",s:"Which are the outputs of Determine Change Management Roles and Responsibilities?",o:["Change Management Roles and Responsibilities, and Change Management Governance","Sponsor Identification and Sponsor Assessment","Change Goals and Objectives","Stakeholder Analysis"],w:"Its outputs are Change Management Roles and Responsibilities, and Change Management Governance."},
+ {id:"c2_rrin",ph:2,l:2,r:"5.1.4",s:"Which is an input to Determine Change Management Roles and Responsibilities?",o:["Change Definition","Stakeholder Analysis","Change Risks Assessment","Learning Needs Assessment"],w:"Inputs: Business Case, Strategic Plan, Change Definition, and Organization Vision, Mission, Values."}
 ];
 var QBY={};SCEN.forEach(function(q){QBY[q.id]=q;});
 var GKEY="ccmpQuestRosterL2";
@@ -1365,6 +1371,37 @@ var SEENK="ccmpQuestSeenL2";
 function seenKey(id){var p=id.split("|");return p[0]==="T"?"T|"+p[1]:id;}
 function loadSeen(){try{return JSON.parse(localStorage.getItem(SEENK)||"{}")||{};}catch(e){return {};}}
 function markSeen(id){try{var s=loadSeen(),k=seenKey(id);s[k]=(s[k]||0)+1;localStorage.setItem(SEENK,JSON.stringify(s));}catch(e){}}
+
+/* ---------------- progress per question: spaced review boxes (b), when it is next due (due, in fights), right/wrong counts ---------------- */
+var SRK="ccmpQuestSRL2";
+function loadSR(){try{return JSON.parse(localStorage.getItem(SRK)||"{}")||{};}catch(e){return {};}}
+function saveSR(s){try{localStorage.setItem(SRK,JSON.stringify(s));}catch(e){}}
+function srMark(id,ok,first){
+  var s=loadSR(),k=seenKey(id),r=s[k]||{b:0,due:0,r:0,w:0},n=Math.max(0,(s._n||1)-1);
+  if(ok){r.r++;if(first)r.b=Math.min(4,r.b+1);r.due=n+[1,1,2,4,8][r.b];r.last=1;}
+  else{r.w++;r.b=0;r.due=n+1;r.last=0;}
+  s[k]=r;saveSR(s);
+}
+/* a miss is written to the minion roster the moment it happens, so closing the page mid-fight cannot lose it */
+function persistMiss(id){var g=loadRoster();if(g.demo)return;var k=seenKey(id);if(g.list.some(function(x){return seenKey(x.id)===k;}))return;g.list.push({id:id,s:"haunt",n:0});saveRoster(g.list);}
+function lessonOf(id){var p=id.split("|");if(p[0]==="T"){var t=byName(p[1]);return t?t.l:-1;}if(p[0]==="W")return SPELLS[+p[1]].l;return QBY[id]?QBY[id].l:-1;}
+/* fill each slot group in priority order, at most 4 questions from one lesson, then swap in any lesson left out */
+function balance(groups,cls){
+  var CAP=4,cnt={},out=groups.map(function(){return [];}),used={};
+  function take(gi,id){out[gi].push(id);used[id]=1;var L=lessonOf(id);cnt[L]=(cnt[L]||0)+1;}
+  groups.forEach(function(g,gi){g.list.forEach(function(id){if(out[gi].length<g.n&&!used[id]&&cls(id)<2)take(gi,id);});});
+  groups.forEach(function(g,gi){g.list.forEach(function(id){if(out[gi].length<g.n&&!used[id]&&(cnt[lessonOf(id)]||0)<CAP)take(gi,id);});});
+  groups.forEach(function(g,gi){g.list.forEach(function(id){if(out[gi].length<g.n&&!used[id])take(gi,id);});});
+  var lessons={};groups.forEach(function(g){g.list.forEach(function(id){lessons[lessonOf(id)]=1;});});
+  Object.keys(lessons).forEach(function(Ls){var L=+Ls;if(cnt[L]||L<0)return;
+    for(var gi=0;gi<groups.length;gi++){
+      var cand=null;for(var i=0;i<groups[gi].list.length;i++){var id=groups[gi].list[i];if(!used[id]&&lessonOf(id)===L){cand=id;break;}}
+      if(!cand)continue;
+      for(var j=out[gi].length-1;j>=0;j--){var v=out[gi][j],VL=lessonOf(v);if(cls(v)===2&&cnt[VL]>=2){out[gi][j]=cand;used[cand]=1;delete used[v];cnt[VL]--;cnt[L]=1;return;}}
+    }
+  });
+  return out;
+}
 /* ---------------- question building ---------------- */
 function byName(n){for(var i=0;i<TERMS.length;i++){if(TERMS[i].t===n)return TERMS[i];}}
 function distract(term,k){
@@ -1407,24 +1444,32 @@ function newGame(){$("boss").setAttribute("data-tt","0");
   /* priority: haunting first, then scarred, then reforged; up to 3 join the fight, the rest wait */
   var order={haunt:0,scar:1,forge:2},sorted=gh.list.slice().sort(function(x,y){return order[x.s]-order[y.s];});
   var fighting=sorted.slice(0,3),waiting=sorted.slice(3);
+  var seen=loadSeen(),SR=loadSR(),FN=SR._n||0;SR._n=FN+1;saveSR(SR);
+  /* misses that cannot join as minions this fight come back as ordinary questions, ahead of everything else */
+  var promo=waiting.filter(function(g){return g.s==="haunt";}),PK={};promo.forEach(function(g){PK[seenKey(g.id)]=1;});
+  waiting=waiting.filter(function(g){return g.s!=="haunt";});
   var exclIds={},exclTerms={};
-  sorted.forEach(function(g){exclIds[g.id]=1;var p=g.id.split("|");if(p[0]==="T")exclTerms[p[1]]=1;});
-  var seen=loadSeen();
-  function bySeen(ids,key){return shuffle(ids).sort(function(x,y){return (seen[key(x)]||0)-(seen[key(y)]||0);});}
+  fighting.concat(waiting).forEach(function(g){exclIds[g.id]=1;var p=g.id.split("|");if(p[0]==="T")exclTerms[p[1]]=1;});
+  /* spaced review: right answers come back after 1, 2, 4, then 8 fights; at most 5 reviews in one fight */
+  var DK={};Object.keys(SR).filter(function(k){var r=SR[k];return k!=="_n"&&r&&r.b>0&&r.due<=FN&&!PK[k];}).sort(function(a,b){return SR[a].due-SR[b].due;}).slice(0,5).forEach(function(k){DK[k]=1;});
+  function cls(id){var k=seenKey(id);return PK[k]?0:(DK[k]?1:2);}
+  function bySeen(ids,key){return shuffle(ids).sort(function(x,y){return (cls(x)-cls(y))||((seen[key(x)]||0)-(seen[key(y)]||0));});}
   function scenPool(ph){return bySeen(SCEN.filter(function(q){return q.ph===ph&&!exclIds[q.id];}).map(function(q){return q.id;}),function(i){return i;});}
   var p1s=scenPool(1),p2s=scenPool(2),fin=scenPool(3);
   var terms=bySeen(TERMS.filter(function(t){return !exclTerms[t.t];}).map(function(t){return "T|"+t.t+"|"+["0","0","1","2","2"][Math.floor(Math.random()*5)];}),seenKey);
   var sp1=[],sp2=[];SPELLS.forEach(function(s,i){var id="W|"+i;if(exclIds[id])return;(s.ph===1?sp1:sp2).push(id);});
   sp1=bySeen(sp1,seenKey);sp2=bySeen(sp2,seenKey);
   function e(id){return {id:id};}
-  var P1=[terms[0],p1s[0],terms[1],sp1[0],p1s[1],terms[2],p1s[2],sp1[1],p1s[3]].map(e);
-  var P2=[p2s[0],p2s[1],p2s[2],sp2[0],p2s[3],p2s[4],p2s[5],p2s[6],fin[0]].map(e);
+  var pk=balance([{list:terms,n:3},{list:p1s,n:4},{list:sp1,n:2},{list:p2s,n:7},{list:sp2,n:1},{list:fin,n:1}],cls);
+  var T=pk[0],A=pk[1],W=pk[2],B=pk[3],X=pk[4],F=pk[5];
+  var P1=[T[0],A[0],T[1],W[0],A[1],T[2],A[2],W[1],A[3]].filter(Boolean).map(e);
+  var P2=[B[0],B[1],B[2],X[0],B[3],B[4],B[5],B[6],F[0]].filter(Boolean).map(e);
   function put(arr,i,g){arr.splice(Math.min(i,arr.length-1),0,{id:g.id,ghost:true,st:g.s,n:g.n||0});}
   if(fighting[0])put(P1,3,fighting[0]);
   if(fighting[1])put(P1,7,fighting[1]);
   if(fighting[2])put(P2,2,fighting[2]);
   G={hearts:5,xp:0,streak:0,best:0,crits:0,hints:0,aegis:0,done:0,phase:1,q:{1:P1,2:P2},total:P1.length+P2.length,
-     missedIds:{},missedOrder:[],mastered:[],results:[],waiting:waiting,wrong:0,banished:0,ghostsStart:fighting.length,relaxed:relaxed,cur:null,locked:false,dead:false,timer:null,hintUsed:false,start:0,dur:0};
+     missedIds:{},missedOrder:[],mastered:[],results:[],waiting:waiting,promo:promo,promoK:PK,askedK:{},missK:{},wrong:0,banished:0,ghostsStart:fighting.length,relaxed:relaxed,cur:null,locked:false,dead:false,timer:null,hintUsed:false,start:0,dur:0};
   show("game");dustClear();$("banner").classList.remove("vanq");if($("vdim"))$("vdim").classList.remove("on");$("boss").classList.remove("dead");$("arena").classList.remove("enraged","away","takeoff","landing","p2world","cs");$("arena").removeAttribute("data-cs");csClear();quake("tremble",false);quake("quake",false);charge(0);setBossName(null);$("minion").classList.add("hidden");
   $("timerrow").classList.toggle("hidden",relaxed);
   taunt("intro");render();nextRound();
@@ -1567,7 +1612,7 @@ function seerAttack(){
   return c;
 }
 function finish(ok,info){
-  if(G.locked)return;G.locked=true;markSeen(G.cur.id);
+  if(G.locked)return;G.locked=true;markSeen(G.cur.id);G.askedK[seenKey(G.cur.id)]=1;
   var elapsed=G.relaxed?0:(Date.now()-G.start),crit=ok&&!G.relaxed&&G.dur>0&&elapsed<G.dur*0.3;
   stopTimer();var r=G.cur,e=r.entry,head=$("fbHead"),msg="";
   var st=e.ghost?e.st:null,spooky=!!(st||e.ret);
@@ -1585,6 +1630,7 @@ function finish(ok,info){
     msg=(tag||(crit?"CRIT! ":"Direct hit! "))+"+"+gain+" XP";
     if(e.ghost){G.banished++;G.results.push({id:r.id,st:st,n:e.n||0,ok:true});}
     else if(!e.ret&&!G.missedIds[r.id]&&(r.kind==="strike"||r.kind==="scenario"))G.mastered.push(r.id);
+    srMark(r.id,true,!e.ret&&!G.missedIds[r.id]);
     if(G.streak%3===0&&G.hints<2){G.hints++;msg+=" \u00B7 +1 Hint";}
     if(G.streak%5===0&&G.aegis<1){G.aegis++;msg+=" \u00B7 +1 Aegis";}
     head.className="head good";bossAnim("hit");tatterHit();$("boss").classList.add("flashhit");setTimeout(function(){$("boss").classList.remove("flashhit");},120);
@@ -1594,9 +1640,10 @@ function finish(ok,info){
   } else {
     G.streak=0;G.wrong++;var q=G.q[G.phase];q.shift();
     /* a missed question returns before the Finishing Blow, never after it */
-    var fi=-1;for(var qi=0;qi<q.length;qi++){if(q[qi].id.indexOf("f_")===0){fi=qi;break;}}
+    var fi=-1;for(var qi=0;qi<q.length;qi++){if(QBY[q[qi].id]&&QBY[q[qi].id].ph===3){fi=qi;break;}}
     if(fi>=0)q.splice(fi,0,{id:r.id,ret:true});else q.push({id:r.id,ret:true});
     if(!G.missedIds[r.id]){G.missedIds[r.id]=1;G.missedOrder.push(r.id);}
+    G.missK[seenKey(r.id)]=1;if(!e.ret)srMark(r.id,false);persistMiss(r.id);
     if(e.ghost)G.results.push({id:r.id,st:st,n:e.n||0,ok:false});
     var timeoutHit=!!info.timeout;
     if(G.aegis>0){G.aegis--;msg=(timeoutHit?"Too slow! ":"Wrong! ")+"Your Aegis absorbed the blow.";floater("BLOCKED","gold");taunt("aegis");}
@@ -1781,7 +1828,7 @@ function endGame(won){
     if(won){try{var bk="ccmpQuestBestL2",prev=parseInt(localStorage.getItem(bk)||"0",10)||0;if(G.xp>prev)localStorage.setItem(bk,String(G.xp));}catch(e){}}
     /* next roster */
     var next=[],seen={};
-    function add(id,s,n){if(seen[id])return;seen[id]=1;next.push({id:id,s:s,n:n});}
+    function add(id,s,n){var k=seenKey(id);if(seen[k])return;seen[k]=1;next.push({id:id,s:s,n:n});}
     /* fought roster enemies: miss -> haunting; haunting beaten -> scarred; scarred beaten -> second scar, then laid to rest; reforged beaten -> retired */
     G.results.forEach(function(x){
       if(!x.ok){add(x.id,"haunt",0);}
@@ -1793,10 +1840,12 @@ function endGame(won){
     /* roster enemies that never appeared carry over */
     [1,2].forEach(function(ph){G.q[ph].forEach(function(en){if(en.ghost)add(en.id,en.st,en.n||0);});});
     G.waiting.forEach(function(w){add(w.id,w.s,w.n||0);});
+    /* misses that came back as ordinary questions: right now means they return once more as wounded minions; not reached means they still wait */
+    (G.promo||[]).forEach(function(g){var k=seenKey(g.id);if(G.missK[k])return;if(G.askedK[k])add(g.id,"scar",1);else add(g.id,"haunt",0);});
     /* first-try wins return later, reforged and stronger (up to 2) */
-    shuffle(G.mastered).slice(0,2).forEach(function(id){add(id,"forge",0);});
+    shuffle(G.mastered.filter(function(id){return !(G.promoK||{})[seenKey(id)];})).slice(0,2).forEach(function(id){add(id,"forge",0);});
     var order={haunt:0,scar:1,forge:2};next.sort(function(x,y){return order[x.s]-order[y.s];});
-    next=next.slice(0,8);saveRoster(next);
+    var hs=next.filter(function(x){return x.s==="haunt";}),ot=next.filter(function(x){return x.s!=="haunt";});next=hs.concat(ot.slice(0,8));saveRoster(next);
     var gi=$("ghostInfo"),msg="Minions from the roster defeated: "+G.banished+" of "+G.ghostsStart+". ";
     msg+=next.length?("The Seer will summon next time: "+rosterText(next)+"."):"No minions left to summon. Clean sweep.";
     gi.textContent=msg;
