@@ -1823,7 +1823,7 @@ function finish(ok,info){
 }
 
 /* ---------------- v27: fixed battle screen ---------------- */
-var FF={speed:1,answered:false,holding:false,msgIn:false,cur:-1,ht:null,wt:null,s:1,focus:372};
+var FF={speed:1,answered:false,holding:false,msgIn:false,cur:-1,ht:null,wt:null,s:1,focus:372,minv:440};
 try{FF.speed=+(localStorage.getItem("ccmpQuestSpeed")||1)||1;}catch(e){}
 function ffLayout(){
   var g=$("game");if(!g||g.classList.contains("hidden"))return;
@@ -1838,14 +1838,16 @@ function ffLayout(){
   else{Ws=Math.round(W*0.52);Hs=H;}
   g.style.setProperty("--stH",Hs+"px");g.style.setProperty("--stW",Ws+"px");
   var BW=528,BH=BW*320/720,a=Ws/BW,b=Hs/BH;
-  /* fill the stage, but never show less than 440 of the scene's 720 units across, nor crop more than 10% of its height */
-  var s=Math.max(Math.min(a,b),Math.min(Math.max(a,b),Ws*720/(BW*440),Hs/(BH*0.9)));
+  /* fill the stage, but never show less than FF.minv of the scene's 720 units across, nor crop more than 10% of its height */
+  var s=Math.max(Math.min(a,b),Math.min(Math.max(a,b),Ws*720/(BW*FF.minv),Hs/(BH*0.9)));
   var sw=BW*s,sh=BH*s,fx=FF.focus/720*sw;
+  /* on a phone, a scene shown at full width gives its spare height back to the command window */
+  if(mode==="tall"&&sh+fs*2.9<Hs){Hs=Math.round(sh+fs*2.9);g.style.setProperty("--stH",Hs+"px");}
   var tx=sw<=Ws?(Ws-sw)/2:Math.min(0,Math.max(Ws-sw,Ws/2-fx)),ty=Hs-sh;
   var k=s<1?s:1+(s-1)*0.3;
   FF.s=s;
   g.style.setProperty("--s",s.toFixed(4));g.style.setProperty("--tx",tx.toFixed(1)+"px");g.style.setProperty("--ty",ty.toFixed(1)+"px");
-  g.style.setProperty("--ts",(k/s).toFixed(4));g.style.setProperty("--tb",((fs*4.3+6)/s).toFixed(1)+"px");
+  g.style.setProperty("--ts",(k/s).toFixed(4));g.style.setProperty("--tb",((fs*5.2+6)/s).toFixed(1)+"px");
   g.style.setProperty("--fl",tx.toFixed(1)+"px");g.style.setProperty("--fr",(tx+sw).toFixed(1)+"px");
   g.classList.toggle("gaps",sw<Ws-4);
   /* taunts and captions sit inside the visible part of the scene, at a readable size */
@@ -1871,14 +1873,14 @@ function ffTurns(){
 var _render=render;render=function(){_render();ffTurns();};
 function ffPop(txt,cls){
   var hs=$("hearts"),hud=$("ffHud");if(!hs||!hud)return;var r=hs.getBoundingClientRect(),hr=hud.getBoundingClientRect();
-  var p=document.createElement("div");p.className="ffpop "+cls;p.textContent=txt;p.style.left=(r.left-hr.left+r.width/2)+"px";p.style.top=(r.top-hr.top-r.height*1.9)+"px";
+  var p=document.createElement("div");p.className="ffpop "+cls;p.textContent=txt;p.style.left=(r.left-hr.left+r.width/2)+"px";p.style.top=(r.top-hr.top-r.height*1.5)+"px";
   hud.appendChild(p);setTimeout(function(){if(p.parentNode)p.parentNode.removeChild(p);},1200);
 }
-/* damage numbers land on the target: the Seer, or the minion when she is away; your own damage pops over your hearts */
+/* damage numbers land on the target: the boss, or the minion while the boss is away; your own damage pops over your hearts */
 floater=function(txt,cls){
   if(cls==="red"||txt==="BLOCKED"){ffPop(txt,cls==="red"?"bad":"blk");return;}
   var aw=isAway(),f=el("div","fl "+cls,txt);
-  f.style.left=(aw?40:44)+Math.random()*8+"%";f.style.top=(aw?24:18)+Math.random()*10+"%";$("floaters").appendChild(f);
+  f.style.left=(aw?40:Math.max(8,FF.focus/7.2-8))+Math.random()*8+"%";f.style.top=(aw?24:18)+Math.random()*10+"%";$("floaters").appendChild(f);
   setTimeout(function(){if(f.parentNode)f.parentNode.removeChild(f);},1150);
 };
 var _finish=finish;finish=function(ok,info){

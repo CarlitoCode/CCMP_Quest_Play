@@ -794,6 +794,138 @@ details.panel summary{font-family:var(--serif)}
 .rosterH{font-family:var(--serif)}
 .scroll .it{background:linear-gradient(180deg,#2a2328,#1d181e);border:1px solid #3a3238;border-radius:6px}
 .scroll .it b{color:var(--gold2)}
+
+.prog{margin-top:12px;text-align:left}
+.prog summary{cursor:pointer;font-family:Georgia,serif;color:#c9a24a}
+.prog .ov{font-size:.86rem;color:#d8cfe6;margin:8px 0 10px;line-height:1.45}
+.prog .ov b{color:#ffe7a8}
+.prog .lrow{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;margin:8px 0}
+.prog .ln{font-size:.82rem;color:#e9e2f2}
+.prog .lc{font-size:.74rem;color:#a99cbc;text-align:right;white-space:nowrap}
+.prog .bar{grid-column:1/3;display:flex;height:9px;border-radius:5px;overflow:hidden;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(201,162,74,.18)}
+.prog .bar i{display:block;height:100%}
+.prog .m{background:linear-gradient(180deg,#f3d38a,#c9a24a)}.prog .g{background:#6f8fb8}.prog .w{background:#c23a52}.prog .u{background:transparent}
+.prog .key{display:flex;gap:12px;flex-wrap:wrap;font-size:.74rem;color:#a99cbc;margin-top:8px}
+.prog .key span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.prog .key .km:before{background:#c9a24a}.prog .key .kg:before{background:#6f8fb8}.prog .key .kw:before{background:#c23a52}.prog .key .ku:before{box-shadow:inset 0 0 0 1px rgba(201,162,74,.35)}
+.prog .hint{font-size:.76rem;color:#a99cbc;margin-top:8px}
+
+/* ===================== v27: fixed battle screen ===================== */
+html.ffon,html.ffon body{overflow:hidden;height:100%;overscroll-behavior:none}
+#game.ff{position:fixed;inset:0;z-index:3;background:#07070a;font-size:var(--fs,15px);--dur:.22s;overflow:hidden;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#game.ff.x2{--dur:.13s}
+#ffFrame{position:absolute;inset:0;margin:0 auto;max-width:2600px;overflow:hidden;overflow:clip}
+#game.ff,#game.ff .shakewrap{overflow:clip}
+#game.ff .shakewrap{position:absolute;left:0;top:0;width:var(--stW,100%);height:var(--stH);overflow:hidden;background:#07070a;transition:top .6s ease}
+#game.ff:not(.side).cinema .shakewrap{top:calc((100% - var(--stH)) / 2)}
+#game.ff #arena{position:absolute;left:0;top:0;width:528px;padding:0;margin:0;transform-origin:0 0;transform:translate(var(--tx),var(--ty)) scale(var(--s))}
+#game.ff .stagebox{margin:0;box-shadow:none}
+#game.ff .dragonwrap{border-radius:0;box-shadow:none}
+#game.ff .stagebox .taunt{font-size:calc(.78rem * var(--ts));padding:calc(3px * var(--ts)) calc(9px * var(--ts));left:var(--tlx);bottom:var(--tb);top:auto;max-width:var(--tmw)}
+#game.ff .stagebox .taunt.cap{left:var(--tcx);bottom:7%;font-size:calc(.84rem * var(--ts));max-width:var(--tcw)}
+#game.ff .stagebox .taunt.callout{left:var(--tcx);top:var(--tt);bottom:auto;font-size:calc(.95rem * var(--ts));max-width:var(--tcw)}
+#game.ff .skipcs{font-size:calc(.75rem * var(--ts))}
+#game.ff .fl{font-size:calc(1.55rem * var(--ts));text-shadow:0 0 calc(3px*var(--ts)) #000,0 calc(2px*var(--ts)) 0 #000;white-space:nowrap}
+#game.ff .fl.crit{font-size:calc(1.95rem * var(--ts))}
+.fffade{position:absolute;top:0;bottom:0;width:90px;pointer-events:none;z-index:2;display:none}
+.fffade.l{left:var(--fl);background:linear-gradient(90deg,#07070a,rgba(7,7,10,0))}
+.fffade.r{left:calc(var(--fr) - 90px);background:linear-gradient(270deg,#07070a,rgba(7,7,10,0))}
+#game.gaps .fffade{display:block}
+/* HUD on the stage */
+#ffHud{position:absolute;left:0;top:0;width:var(--stW,100%);height:var(--stH);pointer-events:none;z-index:4;transition:opacity .35s}
+#game.cinema #ffHud{opacity:0}
+.ffTop{position:absolute;left:0;right:0;top:0;padding:.5em .8em 1.5em;background:linear-gradient(rgba(7,7,10,.9),rgba(7,7,10,0))}
+.ffRow{display:flex;align-items:center;gap:.6em}
+#game.ff .bossname{flex:1;min-width:0;margin:0;font-size:.9em;font-family:Georgia,serif}
+#game.ff .bossname #bossName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#game.ff .bossname .phase{font-size:.78em;white-space:nowrap;margin-left:.6em}
+#game.ff .gxp{min-width:0;font-size:.85em}
+#game.ff .hpbar{height:.55em;margin-top:.35em}
+#ffSpeed{pointer-events:auto;background:rgba(0,0,0,.55);border:1px solid #4a4030;color:#e6dcc6;border-radius:6px;font:700 .75em system-ui,sans-serif;padding:.2em .55em;line-height:1.2}
+#ffSpeed[aria-pressed="true"]{border-color:#c9a24a;color:#ffe7a8}
+.ffBot{position:absolute;left:0;right:0;bottom:0;padding:1.4em .8em .5em;display:flex;justify-content:space-between;align-items:center;gap:.6em;background:linear-gradient(rgba(7,7,10,0),rgba(7,7,10,.85))}
+.ffMe{display:flex;align-items:center;gap:.5em}
+#game.ff .hearts{min-width:0;font-size:1.05em;letter-spacing:1px;line-height:1}
+#game.ff .hearts .ic{width:1em;height:1em}
+#game.ff .streak{font-size:.72em;padding:.15em .7em;white-space:nowrap}
+#ffTurns{display:flex;align-items:center;gap:.3em;font:600 .68em system-ui,sans-serif;color:#a99cbc}
+#ffTurns .tp{border:1px solid #3a3530;background:rgba(0,0,0,.55);border-radius:4px;padding:.15em .45em;color:#d8cfe6;white-space:nowrap}
+#ffTurns .tp.q{color:#8f8799}
+#ffTurns .tp.m{border-color:#7b5cc4;color:#d3b8ff}
+#ffTurns .tp.r{border-color:#a3402c;color:#ff9a86}
+#ffTurns .tp.f{border-color:#c9a24a;color:#ffd97a}
+#ffTurns .tp.p{border-color:#b3261e;color:#ff8a7a}
+#ffSkip{font:600 .7em system-ui,sans-serif;color:#cfc6dc;opacity:0;transition:opacity .2s;white-space:nowrap}
+#game.holding #ffSkip{opacity:.55}
+#game.tall:not(.holding) #ffSkip{display:none}
+#game.tall.holding .bossname .phase{display:none}
+.ffpop{position:absolute;z-index:6;font:900 1.25em system-ui,sans-serif;white-space:nowrap;pointer-events:none;text-shadow:0 0 4px #000,0 2px 0 #000;transform:translate(-50%,0)}
+.ffpop.bad{color:#ff6b82}.ffpop.blk{color:#ffd97a}
+@media (prefers-reduced-motion: no-preference){.ffpop{animation:ffpop 1.1s ease-out forwards}}
+@keyframes ffpop{0%{opacity:0;transform:translate(-50%,6px) scale(.7)}18%{opacity:1;transform:translate(-50%,-10px) scale(1.12)}30%{transform:translate(-50%,-6px) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-24px)}}
+.edge{position:fixed;inset:0;pointer-events:none;z-index:29;opacity:0}
+.edge.bad{box-shadow:inset 0 0 0 4px rgba(255,93,115,.9),inset 0 0 60px rgba(255,93,115,.5)}
+.edge.on{animation:edge .6s ease-out}
+@keyframes edge{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
+/* windows: command and battle message */
+.ffwin{position:absolute;left:8px;right:8px;top:calc(var(--stH) + 6px);bottom:calc(8px + env(safe-area-inset-bottom,0px));
+  background:linear-gradient(180deg,#16141c,#0d0c11);border:1px solid #4a4030;border-radius:10px;box-shadow:inset 0 0 0 1px #000,0 0 0 1px #000;
+  display:flex;flex-direction:column;overflow:hidden;padding:.6em .8em;transition:transform var(--dur) cubic-bezier(.3,.7,.2,1),opacity var(--dur);z-index:5}
+#game.wide .ffwin{left:0;right:0;margin:0 auto;width:min(94%,1200px);top:calc(var(--stH) + 10px);bottom:14px;padding:.75em 1em}
+#game.side .ffwin{left:calc(var(--stW) + 8px);top:8px}
+.ffwin.out{transform:translateY(calc(100% + 30px));opacity:0;pointer-events:none}
+#game.side .ffwin.out{transform:translateX(calc(100% + 30px))}
+#game.cinema .ffwin{transform:translateY(calc(100% + 30px));opacity:0;pointer-events:none}
+#game.ff #card{margin:0;border-radius:10px}
+#game.wide #card{margin:0 auto}
+#game.ff #card.hidden{display:flex!important;transform:translateY(calc(100% + 30px));opacity:0;pointer-events:none}
+.ffHead{display:flex;align-items:center;gap:.5em;flex:none}
+#game.ff .qtag{flex:1;min-width:0;margin:0;font-size:.7em}
+.ffItems{display:flex;gap:.35em;flex:none}
+#game.ff .pubtn{flex:none;padding:.25em .6em;font-size:.74em;border-radius:6px;display:inline-flex;align-items:center;gap:.35em;line-height:1.2}
+#game.ff .pubtn .ic{width:1.05em;height:1.05em}
+#game.ff .pubtn.hidden{display:inline-flex!important;visibility:hidden}
+#game.ff .timerrow{margin:.45em 0 .55em;flex:none}
+#game.ff .timerrow.hidden{display:block!important;visibility:hidden;height:0;margin:.2em 0}
+#game.ff .tlabel{font-size:.7em;margin-bottom:.25em}
+#game.ff .tbar{height:.42em}
+#ffQ{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-right:2px}
+#game.ff .qsub{font-size:.78em;margin:0 0 .4em}
+#game.ff .prompt{font-size:1.02em;margin-bottom:.5em;line-height:1.38}
+#game.ff .quote{font-size:.92em;margin:0 0 .6em;padding:.5em .7em}
+#game.ff .opts{gap:.25em}
+#game.wide .opts,#game.ff .opts.grid2{grid-template-columns:1fr 1fr;column-gap:.6em}
+#game.ff .opt{background:transparent;border:1px solid transparent;border-radius:6px;padding:.45em .55em .45em 1.45em;position:relative;font-size:.95em;line-height:1.32;align-items:center}
+#game.ff .opt::before{content:"";position:absolute;left:.35em;top:50%;margin-top:-.38em;border:.38em solid transparent;border-left:.6em solid #e6bd62;border-right:0;opacity:0;transition:opacity .08s}
+#game.ff .opt.cur{background:rgba(201,162,74,.13);border-color:rgba(201,162,74,.5)}
+#game.ff .opt.cur::before{opacity:1}
+#game.ff .opt:hover:not([disabled]){border-color:rgba(201,162,74,.5)}
+#game.ff .opt .k{width:1.5em;height:1.5em;font-size:.78em}
+#game.ff .opt.gone{opacity:.22}
+#ffMsg{cursor:pointer}
+#game.ff #fb{margin:0;padding:0;background:none;border:0;border-radius:0;display:flex;flex-direction:column;flex:1;min-height:0}
+#ffMsgIn{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+#game.ff #fb .head{font-size:1.05em;margin-bottom:.25em}
+#fbAns{font-size:.95em;margin:0 0 .5em;color:#efe8f6;line-height:1.35}
+#fbAns b{color:#a99cbc;font-weight:600}
+#game.ff #fbBody{color:#cfc6dc;line-height:1.45;font-size:.95em}
+#game.ff #fb .ref{font-size:.78em;margin-top:.5em}
+.ffFoot{display:flex;justify-content:flex-end;align-items:center;flex:none;padding-top:.35em}
+#game.ff #nextBtn{margin:0;width:auto;background:none;border:0;box-shadow:none;color:#e6bd62;font-size:.88em;font-weight:700;padding:.3em .2em;border-radius:6px}
+#game.ff #nextBtn::after{content:" \25BC";display:inline-block;font-size:.8em}
+@media (prefers-reduced-motion: no-preference){#game.ff #nextBtn::after{animation:ffbob 1s ease-in-out infinite}}
+@keyframes ffbob{50%{transform:translateY(3px)}}
+.ffkeys{color:#7d7488;font-size:.72em;margin-right:auto}
+/* phone: tighter command window so four exam-length answers fit without scrolling */
+#game.tall .tlabel{display:none}
+#game.tall .timerrow{margin:.4em 0 .45em}
+#game.tall .ffwin{padding:.5em .65em}
+#game.tall .prompt{font-size:.97em;margin-bottom:.4em;line-height:1.33}
+#game.tall .quote{font-size:.88em;line-height:1.38;margin-bottom:.45em}
+#game.tall .opts{gap:.1em}
+#game.tall .opt{font-size:.9em;line-height:1.27;padding:.36em .45em .36em 1.35em}
+#ffQ.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 1.6em),transparent);mask-image:linear-gradient(#000 calc(100% - 1.6em),transparent)}
+#game.tall .ffkeys{display:none}
 </style>
 </head>
 <body><svg class="isprite" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="ic-heart-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe7a8"/><stop offset=".45" stop-color="#d9a94a"/><stop offset="1" stop-color="#7a5418"/></linearGradient><linearGradient id="ic-heart-ember" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a5a"/><stop offset=".5" stop-color="#c8281c"/><stop offset="1" stop-color="#5a0c08"/></linearGradient><radialGradient id="ic-heart-emberhi" cx=".35" cy=".3" r=".5"><stop offset="0" stop-color="#ffd6b0" stop-opacity=".9"/><stop offset="1" stop-color="#ffd6b0" stop-opacity="0"/></radialGradient><linearGradient id="ic-heartlost-iron" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a5660"/><stop offset="1" stop-color="#1c1a20"/></linearGradient><linearGradient id="ic-lantern-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe7a8"/><stop offset=".45" stop-color="#d9a94a"/><stop offset="1" stop-color="#7a5418"/></linearGradient><radialGradient id="ic-lantern-glow"><stop offset="0" stop-color="#fff4c4"/><stop offset=".4" stop-color="#ffb347"/><stop offset="1" stop-color="#ff6a1a" stop-opacity="0"/></radialGradient><linearGradient id="ic-shield-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe7a8"/><stop offset=".45" stop-color="#d9a94a"/><stop offset="1" stop-color="#7a5418"/></linearGradient><linearGradient id="ic-shield-steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d4d9e0"/><stop offset=".45" stop-color="#7c828c"/><stop offset="1" stop-color="#2a2d34"/></linearGradient><linearGradient id="ic-flame-fire" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#b8260c"/><stop offset=".45" stop-color="#ff7a24"/><stop offset=".8" stop-color="#ffc85a"/><stop offset="1" stop-color="#fff2c0"/></linearGradient><radialGradient id="ic-flame-glow"><stop offset="0" stop-color="#fff4c4"/><stop offset=".4" stop-color="#ffb347"/><stop offset="1" stop-color="#ff6a1a" stop-opacity="0"/></radialGradient><linearGradient id="ic-sigil-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe7a8"/><stop offset=".45" stop-color="#d9a94a"/><stop offset="1" stop-color="#7a5418"/></linearGradient><radialGradient id="ic-sigil-glow"><stop offset="0" stop-color="#fff4c4"/><stop offset=".4" stop-color="#ffb347"/><stop offset="1" stop-color="#ff6a1a" stop-opacity="0"/></radialGradient><linearGradient id="ic-strike-steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d4d9e0"/><stop offset=".45" stop-color="#7c828c"/><stop offset="1" stop-color="#2a2d34"/></linearGradient><linearGradient id="ic-strike-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe7a8"/><stop offset=".45" stop-color="#d9a94a"/><stop offset="1" stop-color="#7a5418"/></linearGradient><linearGradient id="ic-strike-leather" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a1810"/><stop offset=".5" stop-color="#7a3a22"/><stop offset="1" stop-color="#3a1810"/></linearGradient><radialGradient id="ic-spell-rune"><stop offset="0" stop-color="#ffcf8a"/><stop offset=".55" stop-color="#ff7a2a"/><stop offset="1" stop-color="#a22a0c"/></radialGradient><radialGradient id="ic-spell-glow"><stop offset="0" stop-color="#fff4c4"/><stop offset=".4" stop-color="#ffb347"/><stop offset="1" stop-color="#ff6a1a" stop-opacity="0"/></radialGradient><linearGradient id="ic-spell-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe7a8"/><stop offset=".45" stop-color="#d9a94a"/><stop offset="1" stop-color="#7a5418"/></linearGradient><linearGradient id="ic-scroll-parch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2e4c2"/><stop offset="1" stop-color="#b89a68"/></linearGradient><linearGradient id="ic-scroll-leather" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a1810"/><stop offset=".5" stop-color="#7a3a22"/><stop offset="1" stop-color="#3a1810"/></linearGradient><linearGradient id="ic-burst-fire" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#b8260c"/><stop offset=".45" stop-color="#ff7a24"/><stop offset=".8" stop-color="#ffc85a"/><stop offset="1" stop-color="#fff2c0"/></linearGradient><radialGradient id="ic-burst-glow"><stop offset="0" stop-color="#fff4c4"/><stop offset=".4" stop-color="#ffb347"/><stop offset="1" stop-color="#ff6a1a" stop-opacity="0"/></radialGradient><radialGradient id="ic-eye-rune"><stop offset="0" stop-color="#ffcf8a"/><stop offset=".55" stop-color="#ff7a2a"/><stop offset="1" stop-color="#a22a0c"/></radialGradient><radialGradient id="ic-eye-glow"><stop offset="0" stop-color="#fff4c4"/><stop offset=".4" stop-color="#ffb347"/><stop offset="1" stop-color="#ff6a1a" stop-opacity="0"/></radialGradient><linearGradient id="ic-claw-blood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e04a3a"/><stop offset="1" stop-color="#6a0e0a"/></linearGradient><linearGradient id="ic-crown-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe7a8"/><stop offset=".45" stop-color="#d9a94a"/><stop offset="1" stop-color="#7a5418"/></linearGradient><linearGradient id="ic-crown-fire" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#b8260c"/><stop offset=".45" stop-color="#ff7a24"/><stop offset=".8" stop-color="#ffc85a"/><stop offset="1" stop-color="#fff2c0"/></linearGradient><radialGradient id="ic-crown-glow"><stop offset="0" stop-color="#fff4c4"/><stop offset=".4" stop-color="#ffb347"/><stop offset="1" stop-color="#ff6a1a" stop-opacity="0"/></radialGradient><linearGradient id="ic-tome-leather" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a1810"/><stop offset=".5" stop-color="#7a3a22"/><stop offset="1" stop-color="#3a1810"/></linearGradient><linearGradient id="ic-tome-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe7a8"/><stop offset=".45" stop-color="#d9a94a"/><stop offset="1" stop-color="#7a5418"/></linearGradient><linearGradient id="ic-tome-parch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2e4c2"/><stop offset="1" stop-color="#b89a68"/></linearGradient><linearGradient id="ic-hourglass-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe7a8"/><stop offset=".45" stop-color="#d9a94a"/><stop offset="1" stop-color="#7a5418"/></linearGradient><linearGradient id="ic-hourglass-parch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2e4c2"/><stop offset="1" stop-color="#b89a68"/></linearGradient><linearGradient id="ic-wyvern-stone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b0a8a4"/><stop offset=".5" stop-color="#6a6266"/><stop offset="1" stop-color="#2e2a30"/></linearGradient><radialGradient id="ic-wyvern-rune"><stop offset="0" stop-color="#ffcf8a"/><stop offset=".55" stop-color="#ff7a2a"/><stop offset="1" stop-color="#a22a0c"/></radialGradient><linearGradient id="ic-checkg-mint" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8f5d8"/><stop offset=".5" stop-color="#5fd4a0"/><stop offset="1" stop-color="#2a9a6e"/></linearGradient><linearGradient id="ic-doneg-mint" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8f5d8"/><stop offset=".5" stop-color="#5fd4a0"/><stop offset="1" stop-color="#2a9a6e"/></linearGradient><linearGradient id="ic-check-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe7a8"/><stop offset=".45" stop-color="#d9a94a"/><stop offset="1" stop-color="#7a5418"/></linearGradient><radialGradient id="ic-seal-wax" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#e05a4a"/><stop offset=".6" stop-color="#9a1e16"/><stop offset="1" stop-color="#4a0a08"/></radialGradient><linearGradient id="ic-seal-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe7a8"/><stop offset=".45" stop-color="#d9a94a"/><stop offset="1" stop-color="#7a5418"/></linearGradient><linearGradient id="ic-skull-parch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2e4c2"/><stop offset="1" stop-color="#b89a68"/></linearGradient><radialGradient id="ic-skull-rune"><stop offset="0" stop-color="#ffcf8a"/><stop offset=".55" stop-color="#ff7a2a"/><stop offset="1" stop-color="#a22a0c"/></radialGradient></defs><symbol id="ic-heart" viewBox="0 0 24 24"><path d="M12 21.2C5.6 16.6 2.4 13.1 2.4 8.9 2.4 5.9 4.7 3.6 7.6 3.6c1.8 0 3.4.9 4.4 2.3 1-1.4 2.6-2.3 4.4-2.3 2.9 0 5.2 2.3 5.2 5.3 0 4.2-3.2 7.7-9.6 12.3z" fill="url(#ic-heart-ember)"/><path d="M7.4 5.4c-1.9 0-3.2 1.5-3.2 3.4 0 .7.2 1.4.5 2" fill="none" stroke="url(#ic-heart-emberhi)" stroke-width="2" stroke-linecap="round"/><ellipse cx="8" cy="8" rx="3.4" ry="2.6" fill="url(#ic-heart-emberhi)"/></symbol><symbol id="ic-heartlost" viewBox="0 0 24 24"><path d="M12 21.2C5.6 16.6 2.4 13.1 2.4 8.9 2.4 5.9 4.7 3.6 7.6 3.6c1.8 0 3.4.9 4.4 2.3 1-1.4 2.6-2.3 4.4-2.3 2.9 0 5.2 2.3 5.2 5.3 0 4.2-3.2 7.7-9.6 12.3z" fill="url(#ic-heartlost-iron)" opacity=".75"/><path d="M12 5.9l-1.4 3.6 2 2.2-1.6 3.4 1.2 2.6" fill="none" stroke="#0b0a0c" stroke-width="1.3" stroke-linejoin="round"/></symbol><symbol id="ic-lantern" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" fill="url(#ic-lantern-glow)" opacity=".7"/><path d="M10 2.4h4M12 2.4v2" stroke="url(#ic-lantern-gold)" stroke-width="1.6" stroke-linecap="round"/><path d="M7.6 6.4h8.8l-1 1.8H8.6z" fill="url(#ic-lantern-gold)"/><path d="M8.6 8.2h6.8v9H8.6z" fill="#ffd27a"/><path d="M10.4 9.2h3.2v7h-3.2z" fill="#fff4c4"/><path d="M8.6 8.2h1.2v9H8.6zM14.2 8.2h1.2v9h-1.2z" fill="url(#ic-lantern-gold)"/><path d="M7 17.2h10l-1.2 2.4H8.2z" fill="url(#ic-lantern-gold)"/></symbol><symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 2.2l8 2.8v6.4c0 5-3.4 8.6-8 10.6-4.6-2-8-5.6-8-10.6V5z" fill="url(#ic-shield-gold)"/><path d="M12 4.1l6.3 2.2v5.1c0 4-2.6 6.9-6.3 8.6-3.7-1.7-6.3-4.6-6.3-8.6V6.3z" fill="url(#ic-shield-steel)"/><path d="M12 6.5v11M7.6 10.8h8.8" stroke="url(#ic-shield-gold)" stroke-width="1.5"/><path d="M6.6 6.8l4-1.3" stroke="#fff" stroke-opacity=".5" stroke-width=".8" stroke-linecap="round"/></symbol><symbol id="ic-flame" viewBox="0 0 24 24"><ellipse cx="12" cy="17" rx="7" ry="5" fill="url(#ic-flame-glow)" opacity=".6"/><path d="M12 22c-4.2 0-6.6-2.8-6.6-6.2 0-3.8 3.2-5.6 3.4-9.6 2.2 1.4 3 3.6 2.8 5.4 1-1.2 1.6-3.2 1.2-5.8 3.8 2.4 5.8 6 5.8 9.6 0 3.6-2.4 6.6-6.6 6.6z" fill="url(#ic-flame-fire)"/><path d="M12 21c-1.8 0-3-1.2-3-2.8 0-1.8 1.6-2.6 1.8-4.6 1.6 1 3.8 2.6 3.8 4.8 0 1.6-1.1 2.6-2.6 2.6z" fill="#fff2c0"/></symbol><symbol id="ic-sigil" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="url(#ic-sigil-glow)" opacity=".35"/><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z" fill="url(#ic-sigil-gold)"/><path d="M12 6.5l1.3 4.2 4.2 1.3-4.2 1.3L12 17.5l-1.3-4.2L6.5 12l4.2-1.3z" fill="#fff1c2" opacity=".85"/></symbol><symbol id="ic-strike" viewBox="0 0 24 24"><path d="M3 3l3.6.6 10.2 10.2-3 3L3.6 6.6z" fill="url(#ic-strike-steel)"/><path d="M21 3l-3.6.6L7.2 13.8l3 3L20.4 6.6z" fill="url(#ic-strike-steel)"/><path d="M4.8 15.6l3.6 3.6M15.6 19.2l3.6-3.6" stroke="url(#ic-strike-gold)" stroke-width="2.2" stroke-linecap="round"/><path d="M6.2 19l-2.4 2.4M17.8 19l2.4 2.4" stroke="url(#ic-strike-leather)" stroke-width="2.4" stroke-linecap="round"/></symbol><symbol id="ic-spell" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="url(#ic-spell-glow)" opacity=".45"/><circle cx="12" cy="12" r="8" fill="none" stroke="url(#ic-spell-gold)" stroke-width="1.4"/><path d="M12 4.6l6.4 11.1H5.6z" fill="none" stroke="url(#ic-spell-rune)" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12.6" r="2" fill="#fff1c2"/></symbol><symbol id="ic-scroll" viewBox="0 0 24 24"><path d="M6 4h11a2 2 0 012 2v12H8a2 2 0 01-2-2z" fill="url(#ic-scroll-parch)"/><path d="M8.6 8h7.6M8.6 10.8h7.6M8.6 13.6h5" stroke="#6a4a2a" stroke-width="1" stroke-linecap="round"/><rect x="4" y="2.8" width="4" height="4" rx="2" fill="url(#ic-scroll-leather)"/><rect x="16" y="16.6" width="4.4" height="4.4" rx="2.2" fill="url(#ic-scroll-leather)"/><path d="M8 18h10.6a2 2 0 000-3.2" fill="url(#ic-scroll-parch)"/></symbol><symbol id="ic-burst" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="url(#ic-burst-glow)" opacity=".7"/><path d="M12 1.5l2 6.2 5.8-3-3 5.8 6.2 2-6.2 2 3 5.8-5.8-3-2 6.2-2-6.2-5.8 3 3-5.8L1.5 12l6.2-2-3-5.8 5.8 3z" fill="url(#ic-burst-fire)"/><circle cx="12" cy="12" r="3.2" fill="#fff2c0"/></symbol><symbol id="ic-eye" viewBox="0 0 24 24"><path d="M1.6 12c3-5 6.6-7.4 10.4-7.4S19.4 7 22.4 12c-3 5-6.6 7.4-10.4 7.4S4.6 17 1.6 12z" fill="#1a0c0a"/><ellipse cx="12" cy="12" rx="6.4" ry="5.6" fill="url(#ic-eye-rune)"/><ellipse cx="12" cy="12" rx="1.3" ry="4.8" fill="#120604"/><ellipse cx="9.6" cy="9.8" rx="1.3" ry=".9" fill="#fff" opacity=".7"/></symbol><symbol id="ic-claw" viewBox="0 0 24 24"><path d="M5 3c2 5 4 11 3.4 18M11 2.6c1.6 5.4 2.4 11.6 1.4 18.6M17.4 3c1.2 5 1.8 10.4.6 16.4" fill="none" stroke="#120706" stroke-width="3.2" stroke-linecap="round"/><path d="M5 3c2 5 4 11 3.4 18M11 2.6c1.6 5.4 2.4 11.6 1.4 18.6M17.4 3c1.2 5 1.8 10.4.6 16.4" fill="none" stroke="url(#ic-claw-blood)" stroke-width="1.6" stroke-linecap="round"/></symbol><symbol id="ic-crown" viewBox="0 0 24 24"><ellipse cx="12" cy="9" rx="10" ry="7" fill="url(#ic-crown-glow)" opacity=".5"/><path d="M5 9.4c1-2.4 1-4.4.2-6.4 1.6 1 2.6 2.8 2.4 4.8M11 7.6c.8-2.4.6-4.4-.2-6 1.8.8 2.8 2.8 2.6 5M16.4 8c1-2 1.2-3.8.6-5.6 1.6 1 2.4 2.8 2 4.8" fill="url(#ic-crown-fire)"/><path d="M3 9.6l4 3.6 5-5.2 5 5.2 4-3.6-1.6 9.4H4.6z" fill="url(#ic-crown-gold)"/><path d="M4.6 19h14.8v2.2H4.6z" fill="#7a5418"/><circle cx="12" cy="15" r="1.6" fill="#c8281c"/></symbol><symbol id="ic-tome" viewBox="0 0 24 24"><path d="M4 4.4c2.6-.8 5.4-.6 8 .8v15.4c-2.6-1.4-5.4-1.6-8-.8z" fill="url(#ic-tome-leather)"/><path d="M20 4.4c-2.6-.8-5.4-.6-8 .8v15.4c2.6-1.4 5.4-1.6 8-.8z" fill="url(#ic-tome-leather)"/><path d="M5.2 5.2c2.2-.4 4.4-.2 6.4.8v13.2c-2-1-4.2-1.2-6.4-.8z" fill="url(#ic-tome-parch)" opacity=".2"/><path d="M12 5.2v15.4" stroke="url(#ic-tome-gold)" stroke-width="1.2"/><path d="M15.2 9.6l1.6-1.6 1.6 1.6-1.6 1.6z" fill="url(#ic-tome-gold)"/><path d="M5.6 9.6l1.6-1.6 1.6 1.6-1.6 1.6z" fill="url(#ic-tome-gold)"/></symbol><symbol id="ic-hourglass" viewBox="0 0 24 24"><path d="M5 2.6h14M5 21.4h14" stroke="url(#ic-hourglass-gold)" stroke-width="2" stroke-linecap="round"/><path d="M7 3.6h10c0 4.4-3.4 6-3.4 8.4s3.4 4 3.4 8.4H7c0-4.4 3.4-6 3.4-8.4S7 8 7 3.6z" fill="#c9d2e0" opacity=".25"/><path d="M9 7.4h6c-.6 1.8-2.4 2.8-3 4.6-.6-1.8-2.4-2.8-3-4.6zM8.4 19.4c.6-2.2 2.2-3 3.6-3s3 .8 3.6 3z" fill="url(#ic-hourglass-parch)"/></symbol><symbol id="ic-wyvern" viewBox="0 0 24 24"><path d="M2 14c2.6-1.2 4.2-3.6 5-6.6 1.8 1.6 2.6 3.6 2.6 5.6 1.6-2.8 4.6-4.6 8.2-4.6-1.2 1.2-1.6 2.4-1.4 3.8 1.6-.4 3.4.2 5.6 1.8-2.2.2-3.4.8-4.6 2l1.6 3.4-3.6-1.2-1.2 3.4-1.8-3.2c-2.6 1-5.6.6-8-1.2L2 16.4z" fill="url(#ic-wyvern-stone)"/><circle cx="5.4" cy="13.4" r="1" fill="url(#ic-wyvern-rune)"/></symbol><symbol id="ic-checkg" viewBox="0 0 24 24"><path d="M4.6 12.6l4.6 4.4 10.2-10.6" fill="none" stroke="url(#ic-checkg-mint)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-doneg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="url(#ic-doneg-mint)"/><circle cx="12" cy="12" r="8.6" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="1"/><path d="M7.4 12.4l3.2 3.1 6-6.4" fill="none" stroke="#0f2e24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-check" viewBox="0 0 24 24"><path d="M4.6 12.6l4.6 4.4 10.2-10.6" fill="none" stroke="url(#ic-check-gold)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-seal" viewBox="0 0 24 24"><path d="M12 1.8l2 1.6 2.6-.4 1 2.4 2.4 1-.4 2.6 1.6 2-1.6 2 .4 2.6-2.4 1-1 2.4-2.6-.4-2 1.6-2-1.6-2.6.4-1-2.4-2.4-1 .4-2.6-1.6-2 1.6-2-.4-2.6 2.4-1 1-2.4 2.6.4z" fill="url(#ic-seal-wax)"/><circle cx="12" cy="12" r="6" fill="none" stroke="#5a0c08" stroke-width="1" opacity=".7"/><path d="M8.6 12.2l2.4 2.4 4.6-5" fill="none" stroke="url(#ic-seal-gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-skull" viewBox="0 0 24 24"><path d="M12 2.6c-5 0-8 3.4-8 7.6 0 2.6 1.2 4.4 3 5.4v3.4h10v-3.4c1.8-1 3-2.8 3-5.4 0-4.2-3-7.6-8-7.6z" fill="url(#ic-skull-parch)"/><ellipse cx="8.8" cy="11" rx="2.2" ry="2.4" fill="#1a0c0a"/><ellipse cx="15.2" cy="11" rx="2.2" ry="2.4" fill="#1a0c0a"/><circle cx="8.8" cy="11.2" r=".9" fill="url(#ic-skull-rune)"/><circle cx="15.2" cy="11.2" r=".9" fill="url(#ic-skull-rune)"/><path d="M10 19v2.4M12 19v2.4M14 19v2.4" stroke="#6a4a2a" stroke-width="1"/></symbol></svg>
@@ -975,8 +1107,9 @@ details.panel summary{font-family:var(--serif)}
       Phase 2 sets him ablaze. The last question is a Finishing Blow worth double.
     </div></details>
   <div class="ghostnote" id="ghostNote"></div>
+  <details class="panel prog" open><summary>Your progress</summary><div id="progBody"></div></details>
   <details class="panel" style="margin-top:12px;text-align:left"><summary style="cursor:pointer;font-family:Georgia,serif;color:#c9a24a">Bestiary: Ashveil&rsquo;s minions</summary><div class="bestiary" id="bestiary"></div></details>
-  <div class="toggle"><label><input type="checkbox" id="relaxed"> Relaxed mode (no timers, no crits)</label></div>
+  <div class="pace" style="text-align:center;color:#a99cbc;font-size:.85rem;margin:10px 0 4px">On a computer: arrow keys or 1-4 to pick, Enter to confirm, Space to skip, H for a hint.</div><div class="toggle"><label><input type="checkbox" id="relaxed"> Relaxed mode (no timers, no crits)</label></div>
   <div class="row"><button class="btn" id="beginBtn">Face Ashveil</button><a class="btn ghostlink" href="index.html">&larr; Back to lessons</a></div>
   <button class="linkbtn" id="resetGhosts" type="button">Reset minion roster</button>
   <p class="small" style="margin-top:6px">Level 1 boss &middot; Standard &sect;1&ndash;4 &middot; Progress is saved on this device.</p>
@@ -1311,6 +1444,27 @@ function balance(groups,cls){
   });
   return out;
 }
+
+/* ---------------- coverage panel ---------------- */
+function progressData(){
+  var SR=loadSR(),H={};loadRoster().list.forEach(function(x){if(x.s==="haunt")H[seenKey(x.id)]=1;});
+  var keys=[];TERMS.forEach(function(t){keys.push("T|"+t.t);});SPELLS.forEach(function(s,i){keys.push("W|"+i);});SCEN.forEach(function(q){keys.push(q.id);});
+  var per={},tot={m:0,g:0,w:0,u:0,n:0};
+  keys.forEach(function(k){var l=lessonOf(k),r=SR[k],c;
+    if(H[k]||(r&&r.last===0))c="w";else if(r&&r.b>=2)c="m";else if(r)c="g";else c="u";
+    per[l]=per[l]||{m:0,g:0,w:0,u:0,n:0};per[l][c]++;per[l].n++;tot[c]++;tot.n++;});
+  return {per:per,tot:tot};
+}
+function renderProgress(){
+  var d=progressData(),t=d.tot,h="";
+  h+='<div class="ov"><b>'+t.m+' of '+t.n+'</b> questions mastered'+(t.w?' &middot; <b>'+t.w+'</b> need work':'')+(t.g?' &middot; '+t.g+' still learning':'')+(t.u?' &middot; '+t.u+' not seen yet':'')+'</div>';
+  Object.keys(d.per).map(Number).sort(function(a,b){return a-b;}).forEach(function(l){var p=d.per[l];if(l<0)return;
+    function seg(c){return p[c]?'<i class="'+c+'" style="width:'+(100*p[c]/p.n).toFixed(1)+'%"></i>':'';}
+    h+='<div class="lrow"><div class="ln">'+(l+1)+'. '+LESSONS[l]+'</div><div class="lc">'+p.m+'/'+p.n+(p.w?' &middot; '+p.w+' to fix':'')+'</div><div class="bar">'+seg("m")+seg("g")+seg("w")+seg("u")+'</div></div>';});
+  h+='<div class="key"><span class="km">Mastered</span><span class="kg">Learning</span><span class="kw">Needs work</span><span class="ku">Not seen</span></div>';
+  h+='<div class="hint">Mastered means right in two separate fights in a row. Anything you miss comes back next fight until you get it right, and mastered questions still return now and then so they stay fresh.</div>';
+  $("progBody").innerHTML=h;
+}
 /* ---------------- question building ---------------- */
 function byName(n){for(var i=0;i<TERMS.length;i++){if(TERMS[i].t===n)return TERMS[i];}}
 function distract(term,k){
@@ -1562,6 +1716,180 @@ function finish(ok,info){
   render();$("nextBtn").focus({preventScroll:true});
 }
 
+/* ---------------- v27: fixed battle screen ---------------- */
+var FF={speed:1,answered:false,holding:false,msgIn:false,cur:-1,ht:null,wt:null,s:1,focus:300,minv:560};
+try{FF.speed=+(localStorage.getItem("ccmpQuestSpeed")||1)||1;}catch(e){}
+function ffLayout(){
+  var g=$("game");if(!g||g.classList.contains("hidden"))return;
+  var fr=$("ffFrame"),W=fr.clientWidth,H=fr.clientHeight;if(!W||!H)return;
+  var mode=(W/H>=1.15&&W>=640)?(H<560?"side":"wide"):"tall";
+  ["tall","wide","side"].forEach(function(m){g.classList.toggle(m,m===mode);});
+  var fs;if(mode==="tall")fs=W<370?14:15;else if(mode==="wide")fs=Math.max(15,Math.min(23,W*0.0055+H*0.009));else fs=Math.max(13,Math.min(16,H*0.034));
+  g.style.setProperty("--fs",fs.toFixed(1)+"px");
+  var Ws=W,Hs;
+  if(mode==="tall")Hs=Math.round(Math.min(Math.max(H*0.4,215),W*0.95));
+  else if(mode==="wide")Hs=Math.round(H*0.6);
+  else{Ws=Math.round(W*0.52);Hs=H;}
+  g.style.setProperty("--stH",Hs+"px");g.style.setProperty("--stW",Ws+"px");
+  var BW=528,BH=BW*320/720,a=Ws/BW,b=Hs/BH;
+  /* fill the stage, but never show less than FF.minv of the scene's 720 units across, nor crop more than 10% of its height */
+  var s=Math.max(Math.min(a,b),Math.min(Math.max(a,b),Ws*720/(BW*FF.minv),Hs/(BH*0.9)));
+  var sw=BW*s,sh=BH*s,fx=FF.focus/720*sw;
+  /* on a phone, a scene shown at full width gives its spare height back to the command window */
+  if(mode==="tall"&&sh+fs*2.9<Hs){Hs=Math.round(sh+fs*2.9);g.style.setProperty("--stH",Hs+"px");}
+  var tx=sw<=Ws?(Ws-sw)/2:Math.min(0,Math.max(Ws-sw,Ws/2-fx)),ty=Hs-sh;
+  var k=s<1?s:1+(s-1)*0.3;
+  FF.s=s;
+  g.style.setProperty("--s",s.toFixed(4));g.style.setProperty("--tx",tx.toFixed(1)+"px");g.style.setProperty("--ty",ty.toFixed(1)+"px");
+  g.style.setProperty("--ts",(k/s).toFixed(4));g.style.setProperty("--tb",((fs*5.2+6)/s).toFixed(1)+"px");
+  g.style.setProperty("--fl",tx.toFixed(1)+"px");g.style.setProperty("--fr",(tx+sw).toFixed(1)+"px");
+  g.classList.toggle("gaps",sw<Ws-4);
+  /* taunts and captions sit inside the visible part of the scene, at a readable size */
+  var vl=Math.max(0,-tx)/s,vr=Math.min(sw,Ws-tx)/s,vw=vr-vl;
+  g.style.setProperty("--tlx",(vl+10/s).toFixed(1)+"px");g.style.setProperty("--tcx",((vl+vr)/2).toFixed(1)+"px");
+  g.style.setProperty("--tmw",(vw*0.72).toFixed(1)+"px");g.style.setProperty("--tcw",(vw*0.92).toFixed(1)+"px");
+  g.style.setProperty("--tt",((fs*3.1-ty)/s).toFixed(1)+"px");
+}
+function ffCmd(on){$("card").classList.toggle("out",!on);if(on){FF.cur=-1;ffCurDraw();var q=$("ffQ");q.scrollTop=0;ffMore();}}
+function ffMore(){var q=$("ffQ");q.classList.toggle("more",q.scrollHeight-q.scrollTop>q.clientHeight+4);}
+function ffKind(e){
+  if(e.ghost)return["Minion","m"];if(e.ret)return["Return","r"];
+  var c=QBY[e.id];if(c&&c.ph===3)return["Final","f"];
+  if(!$("game").classList.contains("wide"))return["Q","q"];
+  var t=e.id.charAt(0);return[t==="T"?"Strike":(t==="W"?"Spell":"Scenario"),"q"];
+}
+function ffTurns(){
+  var el_=$("ffTurns");if(!el_||!G)return;var q=G.q[G.phase]||[],st=FF.answered?0:1,h='<span>Next</span>',n=0,max=$("game").classList.contains("wide")?6:4;
+  for(var i=st;i<q.length&&n<max;i++,n++){var k=ffKind(q[i]);h+='<span class="tp '+k[1]+'">'+k[0]+'</span>';}
+  if(n<max)h+='<span class="tp p">'+(G.phase===1?"Phase 2":"End")+'</span>';
+  el_.innerHTML=h;
+}
+var _render=render;render=function(){_render();ffTurns();};
+function ffPop(txt,cls){
+  var hs=$("hearts"),hud=$("ffHud");if(!hs||!hud)return;var r=hs.getBoundingClientRect(),hr=hud.getBoundingClientRect();
+  var p=document.createElement("div");p.className="ffpop "+cls;p.textContent=txt;p.style.left=(r.left-hr.left+r.width/2)+"px";p.style.top=(r.top-hr.top-r.height*1.5)+"px";
+  hud.appendChild(p);setTimeout(function(){if(p.parentNode)p.parentNode.removeChild(p);},1200);
+}
+/* damage numbers land on the target: the boss, or the minion while the boss is away; your own damage pops over your hearts */
+floater=function(txt,cls){
+  if(cls==="red"||txt==="BLOCKED"){ffPop(txt,cls==="red"?"bad":"blk");return;}
+  var aw=isAway(),f=el("div","fl "+cls,txt);
+  f.style.left=(aw?40:Math.max(8,FF.focus/7.2-8))+Math.random()*8+"%";f.style.top=(aw?24:18)+Math.random()*10+"%";$("floaters").appendChild(f);
+  setTimeout(function(){if(f.parentNode)f.parentNode.removeChild(f);},1150);
+};
+var _finish=finish;finish=function(ok,info){
+  if(G.locked)return;var r=G.cur,c0=G.crits,spooky=!!(r&&r.entry&&(r.entry.ghost||r.entry.ret));
+  _finish(ok,info);
+  FF.answered=true;ffTurns();
+  var right=r.opts.filter(function(o){return o.ok;})[0];
+  $("fbAns").innerHTML="<b>"+(ok?"Answer":"Correct answer")+":</b> ";$("fbAns").appendChild(document.createTextNode(right?right.text:""));
+  try{$("nextBtn").blur();}catch(e){}
+  if(!ok){var e_=$("edgefx");e_.className="edge bad";void e_.offsetWidth;e_.classList.add("on");try{if(navigator.vibrate)navigator.vibrate([30,40,30]);}catch(err){}}
+  ffCmd(false);
+  var hold;if(ok)hold=(G.crits>c0||spooky)?1000:850;else hold=(G.phase===2&&!isAway())?1900:1300;
+  if(G.dead)hold=Math.max(hold,1500);
+  if(FF.speed===2)hold=Math.round(hold*0.5);if(RM)hold=0;
+  FF.holding=true;$("game").classList.add("holding");clearTimeout(FF.ht);FF.ht=setTimeout(ffShowMsg,hold);
+};
+function ffShowMsg(){clearTimeout(FF.ht);if(!FF.holding)return;FF.holding=false;$("game").classList.remove("holding");
+  $("ffMsgIn").scrollTop=0;$("ffMsg").classList.remove("out");FF.msgIn=true;}
+function ffContinue(){if(!FF.msgIn)return;FF.msgIn=false;$("ffMsg").classList.add("out");nextRound();}
+function ffWaitTurn(){
+  clearInterval(FF.wt);var t0=Date.now(),r=G.cur;
+  FF.wt=setInterval(function(){
+    var g=$("game");
+    if(!G||g.classList.contains("hidden")||g.classList.contains("cinema")||Date.now()-t0>8000){clearInterval(FF.wt);return;}
+    if(G.cur===r&&!G.locked&&!FF.answered&&!$("card").classList.contains("hidden")){clearInterval(FF.wt);ffCmd(true);}
+  },40);
+}
+function ffOpts(){
+  var o=$("opts");if(!o||!G.cur)return;
+  o.classList.toggle("grid2",G.cur.opts.every(function(x){return x.text.length<=18;}));
+  [].forEach.call(o.children,function(b,i){b.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse"&&!b.disabled){FF.cur=i;ffCurDraw();}});});
+}
+function ffCurDraw(){var o=$("opts");if(!o)return;[].forEach.call(o.children,function(b,i){b.classList.toggle("cur",i===FF.cur);});}
+function ffCols(){var o=$("opts");if(!o)return 1;return getComputedStyle(o).gridTemplateColumns.split(" ").length;}
+function ffMove(step){
+  var o=$("opts");if(!o)return;var n=o.children.length,i=FF.cur;
+  if(i<0){i=0;while(i<n&&o.children[i].disabled)i++;FF.cur=i<n?i:-1;ffCurDraw();return;}
+  for(var t=0;t<n;t++){i=(i+step+n)%n;if(!o.children[i].disabled)break;}
+  FF.cur=i;ffCurDraw();
+}
+var _next=nextRound;nextRound=function(){
+  clearTimeout(FF.ht);FF.holding=false;$("game").classList.remove("holding");FF.answered=false;FF.cur=-1;
+  _next();ffOpts();ffTurns();ffWaitTurn();
+};
+var _cs=cutscene;cutscene=function(done){$("game").classList.add("cinema");ffCmd(false);$("ffMsg").classList.add("out");
+  _cs(function(){$("game").classList.remove("cinema");done();});};
+var _eg=endGame;endGame=function(won){clearTimeout(FF.ht);clearInterval(FF.wt);FF.holding=false;FF.msgIn=false;
+  $("game").classList.add("cinema");ffCmd(false);$("ffMsg").classList.add("out");_eg(won);};
+var _show=show;show=function(id){
+  _show(id);var on=id==="game";document.documentElement.classList.toggle("ffon",on);$("game").classList.remove("cinema","holding");
+  if(on){$("card").classList.add("out");$("ffMsg").classList.add("out");FF.msgIn=false;FF.holding=false;ffLayout();requestAnimationFrame(ffLayout);}
+};
+/* the defeat dust is cut from the dragon's on-screen pixels: keep its canvas near the size it was designed for */
+var _dust=dustBoss;dustBoss=function(){
+  var R=$("boss").getBoundingClientRect(),d=window.devicePixelRatio||1,eff=Math.min(d,1100/Math.max(1,R.width)),pd=Object.getOwnPropertyDescriptor(window,"devicePixelRatio");
+  try{Object.defineProperty(window,"devicePixelRatio",{configurable:true,get:function(){return eff;}});}catch(e){}
+  try{_dust();}finally{try{if(pd)Object.defineProperty(window,"devicePixelRatio",pd);else delete window.devicePixelRatio;}catch(e){}}
+};
+function ffSpeed(v){FF.speed=v;try{localStorage.setItem("ccmpQuestSpeed",String(v));}catch(e){}
+  $("game").classList.toggle("x2",v===2);var b=$("ffSpeed");b.textContent="x"+v;b.setAttribute("aria-pressed",String(v===2));
+  b.setAttribute("aria-label","Battle speed x"+v+". Tap to change.");}
+function ffInit(){
+  var g=$("game"),sw=$("shakewrap"),stk=g.querySelector(".sticky"),ar=$("arena"),card=$("card"),pu=g.querySelector(".pu"),tr=$("timerrow"),fb=$("fb");
+  var bn=ar.querySelector(".bossname"),hp=ar.querySelector(".hpbar");
+  g.classList.add("ff");
+  var fr=document.createElement("div");fr.id="ffFrame";g.appendChild(fr);
+  fr.appendChild(sw);sw.appendChild(ar);
+  var fl=document.createElement("div");fl.className="fffade l";var frr=document.createElement("div");frr.className="fffade r";sw.appendChild(fl);sw.appendChild(frr);
+  var hud=document.createElement("div");hud.id="ffHud";
+  hud.innerHTML='<div class="ffTop"><div class="ffRow" id="ffRow1"></div></div><div class="ffBot"><div class="ffMe" id="ffMe"></div><div id="ffTurns"></div></div>';
+  fr.appendChild(hud);
+  var r1=hud.querySelector("#ffRow1");r1.appendChild(bn);r1.appendChild($("gxp"));
+  var sk=document.createElement("span");sk.id="ffSkip";sk.textContent="Tap to skip";r1.appendChild(sk);
+  var sp=document.createElement("button");sp.type="button";sp.id="ffSpeed";r1.appendChild(sp);
+  hud.querySelector(".ffTop").appendChild(hp);
+  var me=hud.querySelector("#ffMe");me.appendChild($("hearts"));me.appendChild($("streak"));
+  if(stk&&stk.parentNode)stk.parentNode.removeChild(stk);
+  /* command window */
+  fr.appendChild(card);card.classList.add("ffwin");
+  var head=document.createElement("div");head.className="ffHead";head.appendChild(card.querySelector(".qtag"));
+  var it=document.createElement("div");it.className="ffItems";it.appendChild($("hintBtn"));it.appendChild($("aegisBtn"));head.appendChild(it);
+  if(pu&&pu.parentNode)pu.parentNode.removeChild(pu);
+  var q=document.createElement("div");q.id="ffQ";q.addEventListener("scroll",ffMore,{passive:true});["qsub","prompt","quote","body"].forEach(function(id){q.appendChild($(id));});
+  card.insertBefore(q,card.firstChild);card.insertBefore(tr,q);card.insertBefore(head,tr);
+  /* battle message window */
+  var mw=document.createElement("div");mw.id="ffMsg";mw.className="ffwin out";mw.setAttribute("role","region");mw.setAttribute("aria-label","Result");fr.appendChild(mw);mw.appendChild(fb);
+  var mi=document.createElement("div");mi.id="ffMsgIn";var ans=document.createElement("div");ans.id="fbAns";
+  mi.appendChild($("fbHead"));mi.appendChild(ans);mi.appendChild($("fbBody"));mi.appendChild($("fbRef"));
+  var ft=document.createElement("div");ft.className="ffFoot";ft.innerHTML='<span class="ffkeys">Enter or Space to continue</span>';ft.appendChild($("nextBtn"));
+  fb.insertBefore(mi,fb.firstChild);fb.appendChild(ft);
+  var ed=document.createElement("div");ed.className="edge";ed.id="edgefx";document.body.appendChild(ed);
+  /* input */
+  $("nextBtn").removeEventListener("click",nextRound);
+  mw.addEventListener("click",function(e){e.preventDefault();ffContinue();});
+  sp.addEventListener("click",function(e){e.stopPropagation();ffSpeed(FF.speed===2?1:2);});
+  document.addEventListener("click",function(e){if(FF.holding&&!(e.target.closest&&e.target.closest("#skipCs,#ffSpeed")))ffShowMsg();},true);
+  document.addEventListener("keydown",function(e){
+    if(g.classList.contains("hidden")||!G)return;var k=e.key;
+    if(FF.msgIn){if(k==="Enter"||k===" "||k==="ArrowRight"){e.preventDefault();e.stopPropagation();ffContinue();}return;}
+    if(FF.holding){if(k==="Enter"||k===" "){e.preventDefault();e.stopPropagation();ffShowMsg();}return;}
+    if(G.locked||!G.cur||card.classList.contains("out"))return;
+    var cols=ffCols();
+    if(k==="ArrowDown"){e.preventDefault();ffMove(cols);}
+    else if(k==="ArrowUp"){e.preventDefault();ffMove(-cols);}
+    else if(k==="ArrowRight"){e.preventDefault();ffMove(1);}
+    else if(k==="ArrowLeft"){e.preventDefault();ffMove(-1);}
+    else if((k==="Enter"||k===" ")&&FF.cur>=0){e.preventDefault();e.stopPropagation();var b=$("opts").children[FF.cur];if(b&&!b.disabled)choose(FF.cur);}
+    else if(k==="h"||k==="H"){$("hintBtn").click();}
+  },true);
+  /* the battle screen never scrolls, even when focus or a click asks it to */
+  [g,fr,sw].forEach(function(n){n.addEventListener("scroll",function(){if(n.scrollTop||n.scrollLeft){n.scrollTop=0;n.scrollLeft=0;}});});
+  window.addEventListener("resize",ffLayout);if(window.visualViewport)window.visualViewport.addEventListener("resize",ffLayout);
+  ffSpeed(FF.speed);
+}
+
 function phaseBreak(){
   if(isAway()){return land(phaseBreak);}
   G.phase=2;render();
@@ -1766,8 +2094,8 @@ function endGame(won){
   },delay);
 }
 $("beginBtn").addEventListener("click",newGame);
-$("againBtn").addEventListener("click",function(){ghostNote();show("intro");});
-$("resetGhosts").addEventListener("click",function(){clearRoster();ghostNote();});
+$("againBtn").addEventListener("click",function(){ghostNote();renderProgress();show("intro");});
+$("resetGhosts").addEventListener("click",function(){clearRoster();ghostNote();renderProgress();});
 /* intro art and bestiary */
 (function(){
   var art_=$("boss").cloneNode(true);art_.removeAttribute("id");
@@ -1783,7 +2111,8 @@ $("resetGhosts").addEventListener("click",function(){clearRoster();ghostNote();}
     });
   });
 })();
-ghostNote();
+ffInit();
+ghostNote();renderProgress();
 })();
 
 </script>

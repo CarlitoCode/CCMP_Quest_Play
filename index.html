@@ -328,7 +328,7 @@ h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:.01em;color:#f6f2f
 <section id="title">
   <button class="sndbtn sndhub" type="button" aria-label="Sound settings"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" fill="currentColor"/><path class="w1" d="M15.2 9.2a4 4 0 0 1 0 5.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="w2" d="M17.6 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="x" d="M15.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
   <div class="sub">CCMP Quest &middot; Level 1</div>
-  <div class="lvtabs" id="lvtabs" role="group" aria-label="Choose a level"><button type="button" data-lv="0">Level 1 &middot; Ashveil</button><button type="button" data-lv="1">Level 2 &middot; The Seer</button></div>
+  <div class="lvtabs" id="lvtabs" role="group" aria-label="Choose a level"><button type="button" data-lv="0">Level 1 &middot; Ashveil</button><button type="button" data-lv="1">Level 2 &middot; The Seer</button><button type="button" data-lv="2">Level 3 &middot; The Tactician</button><button type="button" data-lv="3">Level 4 &middot; The Architect</button></div>
   <div class="bannerframe"><img src="ashveil.jpg" width="1100" height="500" alt="Ashveil, a battle-scarred dragon with torn wings, under a stormy ember sky"></div>
   <h1>Ashveil, Warden of Definitions</h1>
   <p class="small">Standard for Change Management &sect;1&ndash;4: scope, terms, roles and core concepts</p>
@@ -2350,9 +2350,382 @@ var LESSONS2=[
 ];
 
 var LESSONS1=LESSONS;
+/* =========================================================
+   LEVEL 3 LESSONS: §5.2 Formulate the Change Management Strategy
+   (wording follows the Standard, 2nd ed.)
+   ========================================================= */
+var LESSONS3=[
+ {title:"The overarching approach",badge:"Strategist",
+  recap:["The <b>Change Management Strategy</b> is the overarching approach for how an organization moves from its current state to its future state.","It sets out the scale, scope and complexity, and the <b>what, why, who, when</b> and expected outcome of each change management activity, with its RACI and governance.","It states the <b>Case for Change</b> and brings together eight supporting strategies, informed by the <b>&sect;5.1</b> assessments.","It must be <b>validated and approved by the sponsor</b> and appropriate key stakeholder leadership."],
+  steps:[
+   pretest("The assessments from &sect;5.1 are done. <b>What is the Change Management Strategy for?</b>",["An overarching approach for how the organization transitions from its current state to its future state","A detailed task-by-task schedule of every activity","A record of lessons learned after go-live","The project's technical design"],0,"Its purpose is to develop an overarching approach for how an organization transitions from its current state to its future state (&sect;5.2). The detailed plan comes later, in &sect;5.3."),
+   reveal("What the Change Management Strategy covers. Tap each card.",[
+     {t:"Scale and scope",q:"How big is it?",d:"It details the scale, scope and complexity of the change program, and the requirements, options, challenges, constraints, opportunities, success criteria, measurements, RACI and governance for each change management activity.",r:"5.2"},
+     {t:"Five questions",q:"What does it clarify?",d:"What needs to be done, why it needs to be done, who will do it, when it will be done, and the expected outcome.",r:"5.2"},
+     {t:"Costs",q:"Does it include money?",d:"It may include resource and other cost requirements, such as tools or technology used by the change team, marketing and communication materials, or events.",r:"5.2"},
+     {t:"Built on evidence",q:"What informs it?",d:"The diagnostics, assessments and engagement completed in &sect;5.1, so the strategy can be tailored to the organization or to specific areas of it.",r:"5.2"},
+     {t:"Sign-off",q:"Who approves it?",d:"The change sponsor and appropriate key stakeholder leadership must validate and approve it. Others who gave input may also need to approve, and the review process should be defined in the program's governance documents.",r:"5.2"}],
+     "Now the eight supporting strategies."),
+   sort("The Change Management Strategy brings together <b>eight supporting strategies</b>. Sort each: is it one of the eight?",["One of the eight","Not one of them"],[
+     {t:"Resource Strategy",b:"One of the eight",e:"5.2.1."},{t:"Communication Strategy",b:"One of the eight",e:"5.2.2."},
+     {t:"Vendor Selection Strategy",b:"Not one of them",e:"Not part of the Standard's list."},
+     {t:"Sponsorship Strategy",b:"One of the eight",e:"5.2.3."},{t:"Stakeholder Engagement Strategy",b:"One of the eight",e:"5.2.4."},
+     {t:"Readiness Strategy",b:"One of the eight",e:"5.2.5."},{t:"Learning and Development Strategy",b:"One of the eight",e:"5.2.6."},
+     {t:"Pricing Strategy",b:"Not one of them",e:"Not part of the Standard's list."},
+     {t:"Measurement and Benefit Realization Strategy",b:"One of the eight",e:"5.2.7."},{t:"Sustainability Strategy",b:"One of the eight",e:"5.2.8."}],
+     "Eight strategies. Each gets its own lesson soon."),
+   quick("Two checks.",[
+     {p:"Who must validate and approve the Change Management Strategy?",o:["The change sponsor and appropriate key stakeholder leadership","The project manager and the project steering committee","The Change Management Lead and the Change Management Team","The PMO, once the project plan and budget have been baselined"],e:"It must be validated and approved by the change sponsor and appropriate key stakeholder leadership."},
+     {p:"Which is one of the questions the Standard suggests answering when developing the strategy?",o:["Will the implementation be phased in or “big bang”?","Who should chair the change steering committee?","Which vendor offers the best value for training tools?","How many change agents should each department appoint?"],e:"Questions include: incremental or transformational, phased or big bang, linear or nonlinear, how prepared the organization is, and more."},
+     {p:"Another of the Standard's strategy questions asks whether the transition will be:",o:["Linear and sequential, or multifaceted and nonlinear","Led by the sponsor, or led by the change management team","Funded centrally, or funded by each business unit","Managed by the PMO, or managed by the business"],e:"The Standard asks: will the transition be linear and sequential, or will it require a multifaceted, nonlinear, non-sequential approach? (§5.2)"}],
+     "Good. One line to lock it in."),
+   fill("Complete the Standard's wording from memory.","The Change Management Strategy clarifies what needs to be done, why it needs to be done, who will do it, when it will be done, and the expected","&#8203;.","outcome",["outcome","benefit","budget","audience"],"5.2","Strategy is the overarching approach; the plan in &sect;5.3 turns it into activities.","Sealed. You can see the shape of the whole campaign."),
+   function(){reward(0)();}
+  ]},
+ {title:"Read the risks",badge:"Riskwarden",
+  recap:["The strategy must address each organization's constraints to <b>minimize risk</b> and <b>maximize effectiveness</b>.","A <b>strong, well-supported Case for Change</b> lowers risk; a weak one raises it.","<b>Behavior change</b> is harder than learning a new system, so it raises risk.","Changes that affect <b>customers and vendors</b>, or the organization's <b>financial health</b>, raise risk; <b>past success</b> with change lowers it."],
+  steps:[
+   pretest("Which change carries <b>more risk</b>, according to the Standard?",["One whose success depends on people changing their behavior","One that only needs people to learn a new system","They carry the same risk","Neither carries any risk"],0,"Risk is higher when success depends on behavior change, because behavior changes are harder to make than learning a new system or process (&sect;5.2)."),
+   reveal("The Standard lists key areas the strategy must address. Tap each card.",[
+     {t:"Strength of the Case for Change",q:"Strong or weak?",d:"Strong, well supported and consistently communicated lowers risk. A weak case can mean poor communication planning, low visibility or minimal sponsorship, and people won't buy in.",r:"5.2"},
+     {t:"Sponsorship engagement",q:"What if the sponsor drifts?",d:"Clear, visible sponsor support directly affects success. If the sponsor disengages or is distracted, there should be intervention and risk management strategies in place.",r:"5.2"},
+     {t:"New skills",q:"Have they learned before?",d:"Assess how far the change depends on learning a new skill. If stakeholders have learned successfully before, the risk should be lower.",r:"5.2"},
+     {t:"Who it touches",q:"Customers and vendors?",d:"A high level of change for stakeholders, customers and vendors means high risk. Success is at greater risk when customers and vendors are affected.",r:"5.2"},
+     {t:"Money and time",q:"Financial impact?",d:"The more the organization's financial health depends on the change, the higher the risk, and the less time there will be to adopt it.",r:"5.2"},
+     {t:"Alignment and capacity",q:"Does the organization fit?",d:"Misaligned performance management, culture, structure or design can mean poor readiness, slow adoption or reverting to old ways. Capacity covers workload and other initiatives.",r:"5.2"}],
+     "Now judge some situations."),
+   sort("Does each situation <b>raise</b> or <b>lower</b> the risk to the change?",["Raises risk","Lowers risk"],[
+     {t:"The organization delivered its last three changes successfully, with little resistance.",b:"Lowers risk",e:"Past success with change lowers risk."},
+     {t:"Customers will have to change how they place orders.",b:"Raises risk",e:"Change success is at greater risk when customers and vendors are affected."},
+     {t:"The sponsor has stopped attending steering meetings.",b:"Raises risk",e:"Lack of active sponsor engagement raises risk and calls for intervention."},
+     {t:"The Case for Change is strong and consistently communicated.",b:"Lowers risk",e:"A strong, well-supported case lowers risk."},
+     {t:"Staff have learned several new tools successfully in recent years.",b:"Lowers risk",e:"Experience with learning lowers the risk of new-skill changes."},
+     {t:"Quarterly revenue depends on the change landing this year.",b:"Raises risk",e:"Greater financial dependence raises risk and shortens the time to adopt."}],
+     "You're reading risk like the Standard does."),
+   scenario("Midway through planning, the sponsor becomes distracted by another initiative and stops championing the change. What should the strategy already contain?",[
+     {t:"Intervention and risk management strategies to address the lapse in sponsorship.",ok:true,fb:"Right. If the sponsor loses interest or is distracted, there should be intervention and risk management strategies in place."},
+     {t:"Nothing; sponsorship is outside the change strategy.",ok:false,fb:"Sponsorship engagement is one of the key risk areas the strategy must address."},
+     {t:"A plan to cancel the change.",ok:false,fb:"The Standard calls for intervention, not cancellation."},
+     {t:"A new Case for Change.",ok:false,fb:"The case may be fine. The risk is the sponsor's engagement."}],
+     "Exactly."),
+   fill("Complete the Standard's wording from memory.","Risk levels will be higher if change success depends on","changes, because they are harder to make than learning a new system or process.","behavior",["behavior","technology","system","process"],"5.2","Weak case, absent sponsor, behavior change, customers affected, money on the line: all raise risk.","Sealed. You see the dangers before they strike."),
+   function(){reward(1)();}
+  ]},
+ {title:"Resources and communication",badge:"Herald",
+  recap:["The <b>Resource Strategy</b> ensures financial, human, information and physical resources are identified, acquired and used effectively, with a timeline tied to milestones.","The <b>Communication Strategy</b> makes sure the organization and its customers understand the rationale for the change.","Success means each stakeholder can say what is changing, how it affects the organization, and how it affects them: <b>“What's In It for Me”</b>.","It includes channels and frequency, <b>feedback loops</b>, and a <b>governance and review process</b> for sign-off."],
+  steps:[
+   pretest("When has the Case for Change been communicated <b>successfully</b>, according to the Standard?",["When each stakeholder can say what is changing, how it affects the organization, and how it affects them personally","When every employee has received the announcement email","When the sponsor has presented at a town hall","When the intranet page has been published"],0,"Success is when each type and level of stakeholder can articulate what is changing, how it benefits or affects the organization, and how it affects them individually: “What's In It for Me” (&sect;5.2.2)."),
+   reveal("Tap each card.",[
+     {t:"Resource Strategy",q:"Which resources?",d:"Financial, human, information and physical resources, effectively identified, acquired and used. It analyzes current and future needs and includes a timeline aligned with project milestones.",r:"5.2.1"},
+     {t:"Resource inputs",q:"What feeds it?",d:"Change Management Roles and Responsibilities, Change Impact Assessment, Organizational Change Capacity Assessment, Communication Needs Assessment, and Learning Needs Assessment.",r:"5.2.1"},
+     {t:"Messages",q:"What makes a good one?",d:"A simple, clear idea that summarizes the essence of the change, relevant to the audience, with continuity across messages. Storytelling helps.",r:"5.2.2"},
+     {t:"Channels",q:"Formal or informal?",d:"Map how information flows through the organization, noting both formal and informal channels, and use push, pull and interactive communications.",r:"5.2.2"},
+     {t:"Governance",q:"Who signs off?",d:"Roles, responsibilities, accountabilities, resources and timelines for content review and sign-off before publication, especially when customers or third parties are affected.",r:"5.2.2"}],
+     "Now sort what belongs in the Communication Strategy."),
+   sort("Which of these does the Standard list as part of the <b>Communication Strategy</b>?",["Included","Not listed"],[
+     {t:"The business rationale or Case for Change",b:"Included",e:"Listed first."},
+     {t:"Audience segmentation and audience needs",b:"Included",e:"Listed."},
+     {t:"Each employee's salary changes",b:"Not listed",e:"Not part of the strategy."},
+     {t:"Communication channels and messaging frequency",b:"Included",e:"Listed."},
+     {t:"Feedback channels and loops",b:"Included",e:"Listed."},
+     {t:"The full training curriculum",b:"Not listed",e:"That belongs to learning and development."},
+     {t:"Communication governance and review process",b:"Included",e:"Listed."}],
+     "That's the Communication Strategy's skeleton."),
+   quick("Two checks.",[
+     {p:"Which is an input to the Communication Strategy?",o:["Current Communication Channels, Tools, and Methods","Measurement and Benefit Realization Strategy","Organizational Change Capacity Assessment","Stakeholder Engagement Strategy"],e:"Inputs: Project Charter, Change Definition, Vision Statement, Stakeholder Analysis, Change Impact Assessment, Current Communication Channels, Tools, and Methods, and the Readiness Assessment."},
+     {p:"Which kinds of resource does the Resource Strategy cover?",o:["Financial, human, information and physical","Financial, human, technology and facilities","People, budget, time and executive attention","Human, physical, vendor and contract resources"],e:"It ensures financial, human, information and physical resources are effectively identified, acquired and used."},
+     {p:"What keeps resource use on track once the Resource Strategy is in place?",o:["A timeline aligned with milestones, plus continuous monitoring and adjustment","A single annual budget review, with changes approved by the sponsor","A fixed allocation per team, agreed up front, so no reallocation is needed later","A readiness check on go-live day that confirms resources are in place"],e:"The Resource Strategy includes a timeline for resource use aligned with project milestones; continuous monitoring enables timely adjustments and prevents bottlenecks (§5.2.1)."}],
+     "Nicely done. One word left."),
+   fill("Complete the Standard's wording from memory.","Business rationale communications should help each stakeholder see how the change affects him or her individually, often referred to as “What's In It for","&#8203;”.","Me",["Me","Us","Them","Leaders"],"5.2.2","Resources make it possible; communication makes it understood.","Sealed. Your messages will land."),
+   function(){reward(2)();}
+  ]},
+ {title:"Sponsors and stakeholders",badge:"Coalition Builder",
+  recap:["The <b>Sponsorship Strategy</b> prepares and leverages sponsors to promote, gain support for and drive adoption. The <b>Change Management Lead</b> is responsible for developing it.","Stakeholders look to sponsors to learn about the change; sponsors provide <b>resources and budget</b>, remove barriers and hold people accountable.","It identifies <b>sponsorship gaps</b> early and builds a <b>coalition of sponsorship</b>.","The <b>Stakeholder Engagement Strategy</b> engages those impacted and those who can influence success; it may not be needed for every change."],
+  steps:[
+   pretest("<b>Who should be assigned to develop the Sponsorship Strategy?</b>",["The Change Management Lead, with input from people who know the sponsors","The sponsor themself","The project manager alone","The communications team"],0,"Responsibility for developing the Sponsorship Strategy should be assigned to the Change Management Lead and include input from others with knowledge of and experience with the sponsors (&sect;5.2.3)."),
+   sort("Is each statement one of the Standard's reasons <b>why sponsors are critical</b>?",["A reason given","Not a reason given"],[
+     {t:"Stakeholders want to learn about the change and its reasons from the sponsors.",b:"A reason given",e:"Listed."},
+     {t:"Sponsors write the detailed training materials.",b:"Not a reason given",e:"Not a sponsor role in the Standard."},
+     {t:"Sponsors provide the resources and budget, set expectations and hold people accountable.",b:"A reason given",e:"Listed."},
+     {t:"Sponsors break down barriers and remove obstacles.",b:"A reason given",e:"Listed."},
+     {t:"Sponsors replace the need for a change team.",b:"Not a reason given",e:"Not in the Standard."},
+     {t:"Sponsors provide consistent high-level messaging during the change.",b:"A reason given",e:"Listed."}],
+     "Sponsors set the importance of the change."),
+   reveal("Tap each card.",[
+     {t:"Sponsorship gaps",q:"When to address them?",d:"Identify the sponsorship gaps that must be closed for adoption, and develop a high-level approach to address them as early as possible.",r:"5.2.3"},
+     {t:"Coalition",q:"One sponsor or many?",d:"The approach includes activities to build a coalition of sponsorship that will drive and support the strategy.",r:"5.2.3"},
+     {t:"Sponsorship risks",q:"What can go wrong?",d:"Lack of sponsor commitment and support, sponsorship competency gaps, and past sponsorship challenges.",r:"5.2.3"},
+     {t:"Engagement varies",q:"How much involvement?",d:"It varies with time, resources, negotiable elements in the future state, the strategy's style (directive versus collaborative), and stakeholder role.",r:"5.2.4"},
+     {t:"Not always needed",q:"Every change?",d:"A Stakeholder Engagement Strategy may not suit every effort, but in complex, large-scale changes it aligns and integrates engagement plans, activities and metrics.",r:"5.2.4"}],
+     "Now the inputs that link these strategies."),
+   quick("Three checks on how the strategies connect.",[
+     {p:"Which two strategies are inputs to the Stakeholder Engagement Strategy?",o:["The Communication Strategy and the Sponsorship Strategy","The Readiness Strategy and the Resource Strategy together","The Resource Strategy and the Communication Strategy","The Sponsorship Strategy and the Readiness Strategy"],e:"Its inputs include the Communication Strategy and the Sponsorship Strategy, plus the Change Impact Assessment, Culture Assessment, Change Risks Assessment and success criteria."},
+     {p:"Which assessment from &sect;5.1 is an input to the Sponsorship Strategy?",o:["Sponsor Assessment","Culture Assessment","Change Impact Assessment","Competency Assessment"],e:"Inputs: success criteria and future-state benefits, Sponsor Assessment, Stakeholder Analysis, Readiness Assessment and Change Risks Assessment."},
+     {p:"Which is one of the Standard's reasons why sponsors are critical to change success?",o:["They can help identify and mitigate risks associated with resistance","They design the training so that it reflects business priorities","They replace the Change Management Lead on high-profile changes","They approve each communication before it reaches stakeholders"],e:"Sponsors can support identifying and mitigating risks associated with resistance; they also build support at all levels, provide resources, remove obstacles and give consistent messaging (§5.2.3)."},
+     {p:"The Stakeholder Engagement Strategy focuses on:",o:["What stakeholders need to know about the change and what they need to do","What stakeholders need to hear from the sponsor, and when they will hear it","Which stakeholders are most likely to resist, and how to reduce their influence","How stakeholders will be trained, and how their learning will be evaluated"],e:"It focuses on what stakeholders and stakeholder groups need to know about the change and what they need to do."}],
+     "Strong. One more."),
+   fill("Complete the Standard's wording from memory.","The high-level approach includes the activities to build a","of sponsorship that will drive and support the Sponsorship Strategy.","coalition",["coalition","network","committee","community"],"5.2.3","One sponsor rarely carries a change alone. Build the coalition, close the gaps, engage the people.","Sealed. Your allies are gathered."),
+   function(){reward(3)();}
+  ]},
+ {title:"Ready, and able to learn",badge:"Quartermaster",
+  recap:["The <b>Readiness Strategy</b> covers what must be done <b>before</b> the change is implemented: readiness criteria, governance and accountability.","<b>Readiness criteria</b> are the benchmarks that show whether the organization is prepared to adopt the change.","The <b>Learning and Development Strategy</b> defines the knowledge, skills and competencies needed, who needs training, the content, the delivery method and how effectiveness will be measured.","Training should happen <b>close enough to the change</b> that people remember it and can apply it."],
+  steps:[
+   pretest("When should training happen, according to the Standard?",["Close enough to the change that people remember what they learned and can apply it","As early as possible, months before the change","Only after go-live","Whenever trainers are available"],0,"Learning and development should be close enough to the actual change that stakeholders remember what they learned and can apply the new skills (&sect;5.2.6)."),
+   reveal("Tap each card.",[
+     {t:"Readiness Strategy",q:"What does it focus on?",d:"The actions and activities to complete in advance of the change. It includes the readiness criteria, the governance structure and accountability for readiness activities.",r:"5.2.5"},
+     {t:"Readiness inputs",q:"What feeds it?",d:"Change Impact Assessment, Readiness Assessment, and three strategies: Resource, Communication and Stakeholder Engagement.",r:"5.2.5"},
+     {t:"L&D components",q:"What does it identify?",d:"The skills and competencies needed, who needs training to close the gap, the content, the delivery method, and how to measure effectiveness.",r:"5.2.6"},
+     {t:"Evaluation",q:"Why set objectives first?",d:"Learning objectives define the content and let the practitioner measure adoption after training is complete.",r:"5.2.6"},
+     {t:"Considerations",q:"What else to plan for?",d:"Tool licence costs, training environments, data privacy in training data, piloting training, sign-off governance, and handing training over to business as usual.",r:"5.2.6"}],
+     "Now the learning methods."),
+   sort("Is each one a learning and development method the Standard lists?",["Listed","Not listed"],[
+     {t:"Instructor-led, face-to-face or virtual",b:"Listed",e:"Listed."},{t:"Mentoring and coaching",b:"Listed",e:"Listed."},
+     {t:"Simulations",b:"Listed",e:"Listed."},{t:"Performance reviews",b:"Not listed",e:"Not a learning method in the list."},
+     {t:"Gamification",b:"Listed",e:"Listed, like this game."},{t:"On-the-job",b:"Listed",e:"Listed."},
+     {t:"Mandatory overtime",b:"Not listed",e:"Not a learning method."}],
+     "Gamification made the list. You're using it right now."),
+   quick("Three checks.",[
+     {p:"What are readiness criteria?",o:["Essential benchmarks that determine if the organization is prepared to adopt the change","Measures that show whether the expected benefits of the change are being realized over time","Conditions the sponsor must meet before the change strategy can be approved","Targets for the training each stakeholder group must finish before go-live"],e:"Readiness criteria are essential benchmarks that determine whether the organization is prepared to adopt the change."},
+     {p:"Which could be a deliverable named in the Learning and Development Strategy?",o:["A Learning and Development Plan, curriculum, materials and an evaluation","The Learning Needs Assessment and a skills gap analysis for each learning group","The Case for Change and the key messages for each learning group","Readiness criteria and the governance for go-live decisions"],e:"Deliverables may include a Learning and Development Plan, curriculum, materials (e.g. user manual, quick reference guide) and an evaluation (§5.2.6)."},
+     {p:"Which two strategies are inputs to the Learning and Development Strategy?",o:["The Communication Strategy and the Stakeholder Engagement Strategy","The Sponsorship Strategy and the Readiness Strategy","The Resource Strategy and the Readiness Strategy","The Communication Strategy and the Sponsorship Strategy together"],e:"Inputs: Stakeholder Analysis, Learning Needs Assessment, Communication Strategy, Stakeholder Engagement Strategy, Learning Environment & Technology, and Learning Evaluation Techniques."},
+     {p:"The learning method chosen depends on:",o:["The type of change and the culture of the organization","The training budget and the number of trainers available","The number of people and their locations","The sponsor's preference and the timeline"],e:"The method depends on the type of change and the culture of the organization."}],
+     "Good. Last word."),
+   fill("Complete the Standard's wording from memory.","The readiness criteria are essential","that determine if the organization is prepared to adopt the change.","benchmarks",["benchmarks","milestones","measures","targets"],"5.2.5","Readiness gets them prepared; learning makes them able.","Sealed. Your forces are equipped."),
+   function(){reward(4)();}
+  ]},
+ {title:"Measure what matters",badge:"Augur",
+  recap:["The <b>Measurement and Benefit Realization Strategy</b> defines success criteria and measures to see if the change is achieving its benefits, and to adapt as needed.","Begin measuring <b>as early as possible</b>, so you can course-correct.","It also measures the <b>change effort itself</b>, such as communication and learning, through surveys and feedback.","Its components include owners for each measure, data collection and reporting, a plan for slippage, and alignment with <b>reward strategies</b>."],
+  steps:[
+   pretest("When should measurement begin, according to the Standard?",["As early as possible in the lifecycle of the effort","After go-live","Only at project close","When the sponsor asks for a report"],0,"Begin measuring as early as possible, to gauge the strategy's effectiveness, keep implementation on track, allow course correction and make sure benefits are realized (&sect;5.2.7)."),
+   sort("Is each one a component of the Measurement and Benefit Realization Strategy?",["Component","Not a component"],[
+     {t:"Assigning owners for each measure and target",b:"Component",e:"Listed."},
+     {t:"Deciding when and how data is collected, and the reporting frequency",b:"Component",e:"Listed."},
+     {t:"An approach to address slippage or slow attainment of measures",b:"Component",e:"Listed."},
+     {t:"Choosing the training venue",b:"Not a component",e:"That's learning logistics."},
+     {t:"Aligning with reward strategies",b:"Component",e:"Listed."},
+     {t:"Communicating performance targets to the organization",b:"Component",e:"Listed."},
+     {t:"Writing the Case for Change",b:"Not a component",e:"That's &sect;5.1.2."}],
+     "Owners, data, slippage, rewards, timelines, communication."),
+   reveal("Tap each card.",[
+     {t:"Targets",q:"How specific?",d:"Use the change objectives and goals to set targets that are specific and quantifiable, so the organization knows what is expected.",r:"5.2.7"},
+     {t:"Measuring the effort itself",q:"Is our approach working?",d:"Assess the strategy driving the change, commonly communication and learning, using stakeholder surveys and feedback from line managers, change agents and focus groups.",r:"5.2.7"},
+     {t:"Mechanisms",q:"How do you track targets?",d:"Install the process, data collection and reporting requirements for each measure.",r:"5.2.7"},
+     {t:"Outputs",q:"What comes out?",d:"The Measurement and Benefit Realization Strategy, and Revised Performance and Rewards Targets.",r:"5.2.7"}],
+     "Now apply it."),
+   scenario("Three months in, adoption of a key measure is lagging behind target. What should the strategy already include?",[
+     {t:"An approach to address slippage or slow attainment of the measure, with timelines.",ok:true,fb:"Right. The strategy includes an approach to address slippage and timelines for addressing issues with the targets."},
+     {t:"Nothing; measures are only reviewed at close.",ok:false,fb:"Measurement starts early so you can course-correct."},
+     {t:"A plan to lower the target until it is met.",ok:false,fb:"The Standard calls for addressing slippage, not moving the goalposts."},
+     {t:"A new Sponsorship Strategy.",ok:false,fb:"Sponsorship may help, but the strategy should already have a slippage approach."}],
+     "Exactly the Standard's answer."),
+   fill("Complete the Standard's wording from memory.","It is important to begin measuring as early as possible in the","of the effort.","lifecycle",["lifecycle","planning","rollout","design"],"5.2.7","Measure early, measure the benefits, and measure your own approach.","Sealed. You can read the signs."),
+   function(){reward(5)();}
+  ]},
+ {title:"Make it stick",badge:"Keeper of the Flame",
+  recap:["The <b>Sustainability Strategy</b> describes how the change becomes part of the organization's <b>normal functioning</b>.","It embeds the change through communication, metrics, performance management, <b>rewards and recognition</b>, learning, sustained ownership and continuous improvement.","It defines <b>sustainability evaluation criteria</b>, such as KPIs, cultural indicators, desired behaviors and temperature checks.","<b>Lessons learned</b> from each phase are a key input; it also maintains the networks and communities of practice."],
+  steps:[
+   pretest("What is the purpose of the Sustainability Strategy?",["To describe how the change will become part of the organization's normal functioning","To decide the go-live date","To list every stakeholder","To set the training budget"],0,"Its purpose is to describe how the change will become part of the organization's normal functioning (&sect;5.2.8)."),
+   sort("Does the Standard say the Sustainability Strategy should cover each item?",["Should cover","Not listed"],[
+     {t:"Ongoing communication of the change",b:"Should cover",e:"Listed."},{t:"Metrics tracking",b:"Should cover",e:"Listed."},
+     {t:"Rewards and recognition linked to the behaviors the change requires",b:"Should cover",e:"Listed."},
+     {t:"Vendor contract renewals",b:"Not listed",e:"Not in the list."},
+     {t:"Sustained ownership, ensuring experience and knowledge transfer",b:"Should cover",e:"Listed."},
+     {t:"Continuous improvement",b:"Should cover",e:"Listed."},
+     {t:"Choosing the go-live date",b:"Not listed",e:"Not a sustainability item."}],
+     "That's how a change outlives the project."),
+   reveal("Tap each card.",[
+     {t:"Evaluation criteria",q:"How do we know it stuck?",d:"Performance metrics, cultural indicators, desired employee and customer behaviors, KPIs, scorecards, transactional volumes, exception rates, customer satisfaction scores and employee temperature checks.",r:"5.2.8"},
+     {t:"Structure",q:"Who sustains it?",d:"It defines the scope, scale, roles, responsibilities, resources, accountability and governance for the sustainment program.",r:"5.2.8"},
+     {t:"Networks",q:"What about the change network?",d:"A roadmap for maintaining the formal or informal networks and communities of practice that supported the change, and long-term knowledge management.",r:"5.2.8"},
+     {t:"Key input",q:"What feeds it most?",d:"Lessons learned from each phase of the change program, along with inputs such as the Business Case, Sponsorship Strategy and Change Risks Assessment.",r:"5.2.8"}],
+     "Final checks."),
+   quick("Three checks.",[
+     {p:"Which is a key input to the Sustainability Strategy, according to the Standard?",o:["Lessons learned from each phase of the change program","Training attendance records from each learning group","The final project status report and closure checklist","The communication calendar for the year after go-live"],e:"Key inputs to the Sustainability Strategy are the lessons learned from each phase of the change program."},
+     {p:"Which assessment from &sect;5.1 is an input to the Sustainability Strategy?",o:["External Environment Impact Assessment","Organizational Change Capacity Assessment","Communication Needs Assessment","Learning Needs Assessment"],e:"Inputs include the External Environment Impact Assessment and the Change Risks Assessment, among others."},
+     {p:"In the Sustainability Strategy, rewards and recognition should be linked to:",o:["The behaviors required by the change","The benefits realized in each quarter","Attendance at training and town halls","Each team's adoption rate at go-live"],e:"It links rewards and recognition to behaviors required by the change."}],
+     "Strong finish."),
+   fill("Complete the Standard's wording from memory.","The Sustainability Strategy defines the high-level approach for embedding or","the change to achieve the expected benefits.","institutionalizing",["institutionalizing","reinforcing","communicating","monitoring"],"5.2.8","Strategy complete: resources, communication, sponsors, stakeholders, readiness, learning, measurement and sustainability.","Sealed. The whole strategy is in your hands."),
+   function(){reward(6)();}
+  ]}
+];
+
+/* =========================================================
+   LEVEL 4 LESSONS: §5.3 Develop the Change Management Plan
+   (wording follows the Standard, 2nd ed.)
+   ========================================================= */
+var LESSONS4=[
+ {title:"From why to how",badge:"Draughtsman",
+  recap:["The <b>Change Management Plan</b> documents the actions, timelines and resources needed to deliver the change.","The strategy gives the <b>why</b> and the <b>what</b>; the plan gives the <b>how</b>.","It is a series of <b>component plans</b>, one for each strategy, and its level of detail reflects the <b>complexity and risk</b> of the change.","It is shared and reviewed with key stakeholders, and <b>continually monitored and updated</b>."],
+  steps:[
+   pretest("The strategy is approved. <b>What does the Change Management Plan add?</b>",["The how: the actions, timelines and resources needed to deliver the change","The why: the case for change and the expected benefits","The what: the eight strategies and their focus areas","The approval: sign-off from the sponsor and key leaders"],0,"The Change Management Strategy provides the “why” and the “what”; the Change Management Plan provides the “how” (&sect;5.3)."),
+   reveal("What the plan must consider. Tap each card.",[
+     {t:"Purpose",q:"What is it for?",d:"To document the actions, timelines and resources needed to deliver the change. It is a series of component plans that define the scope of the change effort and how it will be undertaken, controlled and monitored.",r:"5.3"},
+     {t:"Considerations",q:"What should it reflect?",d:"The goals and outcomes from &sect;5.1, the steps and who does them, how the change will be implemented, transitioned and sustained, the dependencies between activities, and assumptions, issues and risks.",r:"5.3"},
+     {t:"Comprehensive plan",q:"What does it detail?",d:"Required actions and baseline measures for the change effort's scope, expected benefits, role requirements, resources, activity schedule, risk and measurement.",r:"5.3.1"},
+     {t:"Level of detail",q:"How detailed?",d:"The level of detail should reflect the complexity and risk of the change effort.",r:"5.3.1"},
+     {t:"A living plan",q:"Once written, is it fixed?",d:"No. It is shared and reviewed with key stakeholders and should be continually monitored and updated as needed.",r:"5.3.1"}],
+     "Now the component plans."),
+   match("Match each <b>component plan</b> to what it does.",[
+     {t:"Resource Plan",d:"Defines the people, skills, location and equipment needed to accomplish the tasks"},
+     {t:"Sponsorship Plan",d:"Develops and strengthens the competencies needed to lead or sponsor the change"},
+     {t:"Readiness Plan",d:"Sets the readiness criteria, measures and readiness management approach"},
+     {t:"Sustainability Plan",d:"Maintains the new processes once the change is business as usual"}],
+     "Four of the eight. The rest get their own lessons."),
+   quick("Two checks.",[
+     {p:"A small, low-risk procedure change and a company-wide transformation both need a Change Management Plan. How should the two plans differ?",o:["In level of detail, which should reflect the complexity and risk of each change","In format, since small changes use a checklist and larger ones need a full written plan","In ownership, since small changes are planned by line managers alone","In timing, since small changes are planned only after implementation"],e:"The level of detail of the Change Management Plan should reflect the complexity and risk of the change effort (&sect;5.3.1)."},
+     {p:"Three months into delivery, the project's scope changes. What does the Standard say about the Change Management Plan?",o:["It should be continually monitored and updated as needed","It should stay fixed so that progress can be measured against it","It should be replaced by a new plan approved by the sponsor","It should be updated only at the next formal stage gate review"],e:"The plan is shared and reviewed with key stakeholders and should be continually monitored and updated as needed (&sect;5.3.1)."}],
+     "Good. One line to lock it in."),
+   fill("Complete the Standard's wording from memory.","The Change Management Strategy provides the “why” and the “what,” and the Change Management Plan provides the","&#8203;.","“how”",["“how”","“when”","“who”","“where”"],"5.3","Strategy first, then the plan. The plan is a set of component plans scaled to the change.","Sealed. The blueprint takes shape."),
+   function(){reward(0)();}
+  ]},
+ {title:"The Resource Plan",badge:"Quartermaster-General",
+  recap:["The <b>Resource Plan</b> defines the financial, human, information and physical resources needed, how to acquire them, and a timeline for their use.","Financial: costs are <b>budgeted for and approved in the overall project plan</b>.","Human: define skills and numbers, run a <b>gap analysis</b>, then create a <b>staffing plan</b>.","Information covers data, reports and survey results; physical covers systems, facilities and equipment."],
+  steps:[
+   pretest("Where should the costs of the change management effort be budgeted and approved?",["In the overall project plan","In a separate change management budget","In the sponsor's departmental budget","In each business unit's operating budget"],0,"The Resource Plan ensures the costs of all resources supporting the change effort are appropriately budgeted for and approved in the overall project plan (&sect;5.3.1.1)."),
+   reveal("The four kinds of resource. Tap each card.",[
+     {t:"Financial",q:"Where do costs go?",d:"The costs of all resources supporting the change effort are budgeted for and approved in the overall project plan.",r:"5.3.1.1"},
+     {t:"Human",q:"Who is needed?",d:"The type of labor needed, with roles and responsibilities for each, from the sponsor and change leads to the Change Management Team. One person may hold several roles.",r:"5.3.1.1"},
+     {t:"Information",q:"What data?",d:"The raw data or information needed, and how it will be handled and processed. Examples: data records, reports and survey results.",r:"5.3.1.1"},
+     {t:"Physical",q:"What equipment and space?",d:"Systems hardware, software and technical infrastructure, plus facilities, workspace and furniture, from internal resources or external vendors.",r:"5.3.1.1"}],
+     "Now the steps for human resources."),
+   order("Put the steps for planning human resources in order.",["Define the skills and capabilities, and the number of people needed for each role","Perform a gap analysis: can stakeholders fill the roles, or are third parties needed?","Create a staffing plan that assigns roles and individuals to specific tasks"],"Define, analyze the gap, then staff.","Skills and numbers first, then the gap analysis, then the staffing plan."),
+   quick("Two checks.",[
+     {p:"A gap analysis shows nobody in the organization has the skills to run the change impact workshops. What does the Standard suggest?",o:["Use third-party service providers, such as consultants, to fill the gap","Drop the workshops and replace them with an online impact survey","Assign the workshops to the sponsor, who is accountable for the change and its benefits","Delay the plan until internal staff can be trained to run them"],e:"The gap analysis determines whether the skills exist in the organization or whether third-party service providers (e.g., consultants) will be required (&sect;5.3.1.1)."},
+     {p:"Which is an input to the Resource Plan?",o:["Procurement Guidelines and Policies","Stakeholder Engagement Strategy","Organizational Change Readiness Assessment","Measurement and Benefit Realization Plan"],e:"Inputs: Change Management Roles and Responsibilities, Resource Strategy, Communication Strategy, Learning and Development Strategy, and Procurement Guidelines and Policies (&sect;5.3.1.1)."}],
+     "Nicely done."),
+   fill("Complete the Standard's wording from memory.","The final step is to create a","plan that assigns roles and individuals to specific change management tasks.","staffing",["staffing","resource","training","project"],"5.3.1.1","Budget it in the project plan, close the skills gap, staff the tasks.","Sealed. Your stores are full."),
+   function(){reward(1)();}
+  ]},
+ {title:"The Communication Plan",badge:"Herald of the Plan",
+  recap:["The <b>Communication Plan</b> defines audiences, information and feedback requirements, and the specific communication activities and events.","Audiences include those <b>directly impacted</b> and those <b>not impacted but who should be aware</b>.","<b>Strategic</b> messages come from organizational leadership; the sponsor speaks on topics that <b>define the change</b>.","Most changes need <b>multiple channels</b>, <b>relatively high frequency</b> and <b>two-way</b> conversation."],
+  steps:[
+   pretest("Who should send <b>strategic</b> communications about the change?",["Organizational leadership or other key leaders","The Change Management Team","Each employee's direct manager","The communications department"],0,"Strategic communications should come from organizational leadership or other key leaders to ensure maximum impact; others may send tactical messages (&sect;5.3.1.2)."),
+   reveal("The Communication Plan's components. Tap each card.",[
+     {t:"Target audiences",q:"Who hears it?",d:"Segmented by demographics, outcomes and roles. They include stakeholders directly impacted and those not impacted who should be aware of the change.",r:"5.3.1.2"},
+     {t:"Outcomes",q:"What should they do?",d:"What the audience should know, think and do because of the communication. Some messages inform; others drive behavior.",r:"5.3.1.2"},
+     {t:"Sender",q:"Who sends it?",d:"Strategic messages from organizational leadership; the sponsor on topics that define the change. Other leaders or the change team may send tactical messages.",r:"5.3.1.2"},
+     {t:"Channels and frequency",q:"How, and how often?",d:"Channels chosen for effectiveness with each audience. Most changes need multiple channels and a relatively high frequency, with room for two-way conversation.",r:"5.3.1.2"},
+     {t:"Timing",q:"Why schedule it?",d:"To keep communications timely and prevent overlap. Reviewing non-project communications against the plan can avoid saturation.",r:"5.3.1.2"},
+     {t:"Monitoring and feedback",q:"Is it working?",d:"Feedback mechanisms such as surveys, focus groups and help desk tickets assess effectiveness, and the plan is adjusted as needed.",r:"5.3.1.2"}],
+     "Now sort the messages."),
+   sort("Is each message <b>strategic</b> or <b>tactical</b>, as the Standard uses the terms?",["Strategic","Tactical"],[
+     {t:"Why the change is happening and how it aligns with strategy",b:"Strategic",e:"Strategic: the case for change and alignment."},
+     {t:"A weekly status report on rollout progress",b:"Tactical",e:"Status reports are tactical."},
+     {t:"The risks or consequences of a failed effort",b:"Strategic",e:"Strategic."},
+     {t:"A “how-to” guide for the new system",b:"Tactical",e:"How-to guides are tactical."},
+     {t:"The intended outcomes and benefits of the change",b:"Strategic",e:"Strategic."}],
+     "Strategic explains the change; tactical helps people do it."),
+   quick("Two checks.",[
+     {p:"Finance staff are not affected by a new HR system, but they will get calls about it from employees. Should they be a target audience?",o:["Yes; audiences include those not impacted who should be aware of the change","No; target audiences are the stakeholders directly impacted by the change","Only if the sponsor decides they need to approve the communications","Only after go-live, once the calls about the new system have actually started coming in"],e:"The audiences should encompass stakeholders directly impacted by the change, along with those not impacted but who should be aware of it (&sect;5.3.1.2)."},
+     {p:"Three other departments plan big announcements in the same week as your launch message. What part of the plan helps you avoid saturation?",o:["Timing: reviewing non-project communications against the change plan","Frequency: repeating the key message more often in every channel you use","Sender: moving the message to a more senior leader for impact","Channels: switching the launch message to a new digital channel"],e:"Timing defines the schedule, prevents overlap, and reviewing non-project communications against the plan can avoid saturation (&sect;5.3.1.2)."}],
+     "Exactly. One more word."),
+   fill("Complete the Standard's wording from memory.","Outcomes define what the audience should know, think, and","because of communication actions.","do",["do","say","feel","share"],"5.3.1.2","Audiences, outcomes, sender, messages, channels, frequency, timing, costs, reviewers, feedback.","Sealed. Your heralds are briefed."),
+   function(){reward(2)();}
+  ]},
+ {title:"Sponsors and stakeholders",badge:"Marshal",
+  recap:["The <b>Sponsorship Plan</b> defines how to identify, develop and strengthen the competencies needed to lead or sponsor the change.","If a sponsor resists any responsibility, address it <b>in the early stages</b>.","The <b>Stakeholder Engagement Plan</b> sets out activities and metrics to close the gaps found in the <b>Stakeholder Analysis</b>.","Engagement plans are <b>iterative</b>, use <b>clear metrics</b>, and should <b>align with the sponsorship plans</b>."],
+  steps:[
+   pretest("A sponsor pushes back on one of her responsibilities in the plan. <b>When should this be addressed?</b>",["In the early stages of the change","Once it starts to affect adoption","At the next steering committee review","After the plan has been approved"],0,"If a sponsor is resistant to any of the responsibilities, these issues must be addressed in the early stages (&sect;5.3.1.3)."),
+   reveal("Tap each card.",[
+     {t:"Sponsorship Plan components",q:"What does it contain?",d:"A definition of the specific responsibilities of leaders and sponsors, their agreement to those responsibilities (including how they will work with others), and a learning and development plan for them.",r:"5.3.1.3"},
+     {t:"Engagement closes gaps",q:"What does it address?",d:"The outcomes of a Stakeholder Analysis, which identifies gaps between each stakeholder's current state and the future state. The plan provides activities to close them.",r:"5.3.1.4"},
+     {t:"Common tactics",q:"Which activities?",d:"Formal, two-way and informal communication; learning, development, training and discovery; and rewards, recognition, reinforcement and consequences.",r:"5.3.1.4"},
+     {t:"Iterative",q:"Set once?",d:"No. Stakeholder Analysis and Engagement Plans are iterative, updated as needed and adjusted based on metrics measuring the activities' effectiveness.",r:"5.3.1.4"},
+     {t:"One voice",q:"Why align with sponsorship?",d:"A clearer, more holistic message is received when sponsors and influential stakeholders deliver consistent messages.",r:"5.3.1.4"}],
+     "Now sort them."),
+   sort("Which plan does each item belong to?",["Sponsorship Plan","Stakeholder Engagement Plan"],[
+     {t:"Agreement by leaders on their responsibilities",b:"Sponsorship Plan",e:"A Sponsorship Plan component."},
+     {t:"Activities to close gaps found in the Stakeholder Analysis",b:"Stakeholder Engagement Plan",e:"That is the engagement plan's core."},
+     {t:"A learning and development plan for leaders",b:"Sponsorship Plan",e:"A Sponsorship Plan component."},
+     {t:"Rewards, recognition, reinforcement and consequences",b:"Stakeholder Engagement Plan",e:"Common engagement tactics."},
+     {t:"Tools and templates that help managers personalize key messages",b:"Stakeholder Engagement Plan",e:"Engagement activities can include tools, templates and key messages."}],
+     "Two plans, one voice."),
+   quick("Two checks.",[
+     {p:"Engagement activities are running, but the metrics show one group's gap is not closing. What should happen to the Stakeholder Engagement Plan?",o:["Adjust it based on the metrics; engagement plans are iterative","Keep it as approved and report the gap at project close","Replace it with a sponsorship activity aimed at that group's leaders","Escalate the group to the sponsor for a decision"],e:"Stakeholder Engagement Plans are updated as needed and adjusted based on metrics measuring the effectiveness of the activities (&sect;5.3.1.4)."},
+     {p:"Why should Stakeholder Engagement Plan activities align with the sponsorship plans?",o:["Consistent messages from sponsors and influencers give a clearer message","Sponsors must approve each engagement activity before it can begin with any group","Aligned plans can share one budget, which lowers the cost of the change","Sponsorship activities replace engagement once the change goes live"],e:"A clearer and more holistic message is received when change sponsors and influential stakeholders deliver consistent messages (&sect;5.3.1.4)."}],
+     "Strong. Last word."),
+   fill("Complete the Standard's wording from memory.","As with many of the components of a well-managed change, Stakeholder Analysis and Stakeholder Engagement Plans are","&#8203;.","iterative",["iterative","confidential","sequential","mandatory"],"5.3.1.4","Develop the sponsors; close the stakeholders' gaps; keep both plans in step.","Sealed. Your marshals ride with you."),
+   function(){reward(3)();}
+  ]},
+ {title:"Ready, and able to learn",badge:"Drillmaster",
+  recap:["The <b>Readiness Plan</b> defines specific readiness criteria <b>for each stakeholder group</b>, using metrics to measure and report progress, and identifies change risks to adoption.","The <b>Learning and Development Plan</b> identifies knowledge gaps and training needs and provides a course of action to prepare end users.","Its components: <b>learning groups</b>, curriculum, <b>skills inventory and gap analysis</b> for each group, <b>ongoing learning tools</b>, a delivery plan and an <b>evaluation and optimization plan</b>.","Learning design and delivery should be <b>continually assessed and adjusted</b>."],
+  steps:[
+   pretest("How does the <b>Readiness Plan</b> set its readiness criteria?",["Specifically for each stakeholder group","Once, for the whole organization","For leaders first, then everyone else","Only for groups that resisted the change"],0,"The Readiness Plan defines specific readiness criteria for each stakeholder group throughout the change, using metrics to measure and report progress (&sect;5.3.1.5)."),
+   reveal("Tap each card.",[
+     {t:"Readiness Plan",q:"What does it add to the strategy?",d:"Specific readiness criteria for each stakeholder group throughout the change, metrics to measure and report progress, and potential change risks that may affect adoption.",r:"5.3.1.5"},
+     {t:"L&D Plan purpose",q:"What is it for?",d:"To identify knowledge gaps and training needs of those affected, then provide a course of action so end users have the knowledge and skills to adopt the change.",r:"5.3.1.6"},
+     {t:"Ongoing learning tools",q:"Beyond the classroom?",d:"Job aids, quick tips, Frequently Asked Questions and refresher guides.",r:"5.3.1.6"},
+     {t:"Keep adjusting",q:"Fixed curriculum?",d:"Design and delivery are continually assessed and adjusted. The plan should identify additional training as new phases or processes are introduced.",r:"5.3.1.6"}],
+     "Now sort the components."),
+   sort("Is each item a component of the <b>Learning and Development Plan</b>?",["Component","Not a component"],[
+     {t:"Learning groups",b:"Component",e:"Listed."},{t:"Skills inventory and gap analysis for each learning group",b:"Component",e:"Listed."},
+     {t:"Ongoing learning tools, such as job aids and FAQs",b:"Component",e:"Listed."},{t:"Learning evaluation and optimization plan",b:"Component",e:"Listed."},
+     {t:"Readiness criteria for each stakeholder group",b:"Not a component",e:"That belongs to the Readiness Plan."},
+     {t:"Sponsor responsibilities and agreements",b:"Not a component",e:"That belongs to the Sponsorship Plan."}],
+     "Six-part L&D Plan: groups, curriculum, gap analysis, tools, delivery, evaluation."),
+   quick("Two checks.",[
+     {p:"Phase 2 of the rollout introduces a new approval process. What should the Learning and Development Plan do?",o:["Identify additional training and learning resources for the new phase","Keep the original curriculum, since it was approved for the whole change","Cover the new process through communications rather than training","Wait for the lessons learned review before changing any training"],e:"The plan should identify additional training and other learning resources as new phases or processes are introduced (&sect;5.3.1.6)."},
+     {p:"Which is an input to the Readiness Plan?",o:["Sustainability Strategy","Stakeholder Engagement Strategy","Communication Plan","Sponsor Assessment"],e:"Inputs: Readiness Strategy, Learning and Development Strategy, Measurement and Benefit Realization Strategy, and Sustainability Strategy (&sect;5.3.1.5)."}],
+     "Good."),
+   fill("Complete the Standard's wording from memory.","The Readiness Plan defines specific readiness criteria for each","throughout the change, using metrics to measure and report progress.","stakeholder group",["stakeholder group","business unit","project phase","leadership level"],"5.3.1.5","Ready by group, trained by group, adjusted as you go.","Sealed. Your forces drill."),
+   function(){reward(4)();}
+  ]},
+ {title:"Measure and sustain",badge:"Keeper of the Ledger",
+  recap:["The <b>Measurement and Benefit Realization Plan</b> monitors the project's KPIs and expected benefits, as stated in the <b>Project Charter and Strategy Plan</b>, and shows when <b>mitigation strategies</b> are needed.","It includes <b>current baseline performance</b> and valid, reliable data; its components are a <b>schedule of measurement activities</b> and a <b>report template</b>.","The <b>Sustainability Plan</b> defines the mechanisms to anchor and embed the change once it is implemented <b>and determined to be effective</b>.","Its communication includes <b>rites of parting</b> (saying goodbye to the old ways) and <b>rites of enhancement</b> (acknowledging quick wins)."],
+  steps:[
+   pretest("Why does the Measurement and Benefit Realization Plan need <b>current baseline performance</b>?",["To track how key indicators change throughout the effort","To prove the business case was right from the start","To set each employee's individual performance targets","To decide which stakeholder groups to train first"],0,"The plan should include current baseline performance on key objectives and goals and track how those key indicators are affected throughout the change effort (&sect;5.3.1.7)."),
+   reveal("Tap each card.",[
+     {t:"M&BR Plan purpose",q:"What does it track?",d:"Progress of the project's key performance indicators and expected benefits, as stated in the Project Charter and Strategy Plan, and when mitigation strategies are needed.",r:"5.3.1.7"},
+     {t:"M&BR components",q:"What does it contain?",d:"A schedule of measurement activities (type, frequency, how conducted and by whom) and a report template for results at defined intervals to the people who own the metrics.",r:"5.3.1.7"},
+     {t:"Sustainability Plan",q:"When does it apply?",d:"It defines the mechanisms to anchor and embed the change once it is implemented and determined to be effective.",r:"5.3.1.8"},
+     {t:"Rites",q:"Parting and enhancement?",d:"Rites of parting say goodbye to the old ways of doing things; rites of enhancement acknowledge quick wins and continued adoption.",r:"5.3.1.8"},
+     {t:"Seven components",q:"What must it include?",d:"Communication, metrics tracking, performance management, rewards and recognition (intrinsic and extrinsic), learning and development, sustaining ownership, and continuous improvement.",r:"5.3.1.8"}],
+     "Now match them up."),
+   match("Match each <b>Sustainability Plan</b> component to its description.",[
+     {t:"Performance management",d:"Observing and objectively measuring desired behaviors, including appraisals, promotions and transfers"},
+     {t:"Rewards and recognition",d:"Intrinsic and extrinsic incentives to reinforce desired behaviors and attitudes"},
+     {t:"Sustaining ownership",d:"Ongoing transfer of experience and knowledge"},
+     {t:"Continuous improvement",d:"Responding to changing requirements and improving based on feedback and metrics"}],
+     "Four of the seven, matched."),
+   quick("Two checks.",[
+     {p:"Adoption is falling short of target in one region. Which plan should already say when mitigation strategies are needed?",o:["The Measurement and Benefit Realization Plan","The Sustainability Plan and its metrics tracking","The Readiness Plan and its readiness metrics","The Stakeholder Engagement Plan"],e:"The Measurement and Benefit Realization Plan provides a means of identifying when mitigation strategies need to be implemented if the effort is falling short of its goals (&sect;5.3.1.7)."},
+     {p:"The team holds a small ceremony to retire the old paper forms for good. In the Sustainability Plan, this is:",o:["A rite of parting","A rite of enhancement","A recognition reward","A continuous improvement step"],e:"Rites of parting say goodbye to the old ways of doing things; rites of enhancement acknowledge quick wins and continued adoption (&sect;5.3.1.8)."}],
+     "Sharp. Last one."),
+   fill("Complete the Standard's wording from memory.","The Sustainability Plan defines the mechanisms that will be used to anchor and embed the change once it is implemented and is determined to be","&#8203;.","effective",["effective","approved","complete","adopted"],"5.3.1.8","Measure against a baseline; embed what works.","Sealed. The ledger is kept."),
+   function(){reward(5)();}
+  ]},
+ {title:"Integrate, approve, listen",badge:"Grand Planner",
+  recap:["<b>Integrate</b> the change management and project plans; define their relationship <b>early, when the governance structure is established</b>.","Change management efforts should begin in the <b>project initiation phase</b>; the Communication Plan, risk plans and resource plans are common tools to share.","<b>Review and approve</b> the plans with project leadership so they are incorporated into the Project Plan, avoiding duplication and aligning work plans.","<b>Feedback mechanisms</b> collect formal and informal feedback at scheduled intervals and share it with project leadership."],
+  steps:[
+   pretest("When should the relationship between project management and change management be defined?",["Early in the project, when the governance structure is established","Once the project plan has been baselined and approved","At go-live, when both teams can see how the work overlaps","After the first conflict between the two teams comes up"],0,"It is recommended that the relationship be defined early in the project, when the governance structure is established (&sect;5.3.2)."),
+   reveal("Tap each card.",[
+     {t:"Two common structures",q:"How do the teams relate?",d:"Project and change management professionals working as peers who align their activities, or change management as part of the project team with its own workstream.",r:"5.3.2"},
+     {t:"Start early",q:"When does change management begin?",d:"Change management efforts should begin in the project initiation phase, following a methodology that aligns with the project methodology.",r:"5.3.2"},
+     {t:"Shared tools",q:"What can both use?",d:"The Communication Plan, risk assessment and mitigation plans, and resource plans are common tools to leverage across both disciplines.",r:"5.3.2"},
+     {t:"Review and approve",q:"Why with project leadership?",d:"So the plans are incorporated into the Project Plan and coordinated with project activities, avoiding duplication, aligning work plans and increasing stakeholder awareness.",r:"5.3.3"},
+     {t:"Feedback mechanisms",q:"How do you know it's working?",d:"Collect data on progress against objectives and milestones. Informal sources include conversations, emails and forums; formal mechanisms are scheduled at intervals for comparison and shared with project leadership.",r:"5.3.4"}],
+     "Now sort the evidence."),
+   sort("Is each a <b>formal</b> or an <b>informal</b> source of feedback?",["Formal","Informal"],[
+     {t:"A pulse survey scheduled every two weeks",b:"Formal",e:"Scheduled at intervals for comparison: formal."},
+     {t:"A hallway conversation with a team lead",b:"Informal",e:"Conversations are informal sources."},
+     {t:"Replies to the launch email",b:"Informal",e:"Email responses are informal sources."},
+     {t:"A monthly adoption report against milestones",b:"Formal",e:"Formal."},
+     {t:"Comments in an information-sharing forum",b:"Informal",e:"Information-sharing forums are informal sources."}],
+     "Both count. Formal feedback is what you can compare over time."),
+   quick("Two checks.",[
+     {p:"When should responsibility for tracking and mitigating stakeholder-related risks, such as resistance, be decided?",o:["Early in the project","When resistance first appears","At the go-live readiness review","Once the plan has been approved"],e:"Responsibility for tracking and mitigating risks, especially stakeholder-related risks, should be determined early in the project (&sect;5.3.2)."},
+     {p:"What should happen to the feedback collected on the Change Management Plans?",o:["Share it with project leadership and use it to plan future change activities","Keep it within the change team until the lessons learned review at project closure","Send it to the sponsor alone, since the sponsor approves any plan changes","Store it for the final benefits report, without changing the current plans"],e:"Collected information should be shared with the project leadership team and incorporated into the planning of future change management activities (&sect;5.3.4)."}],
+     "Excellent. Final word."),
+   fill("Complete the Standard's wording from memory.","Change Management efforts should begin in the project","phase.","initiation",["initiation","planning","execution","closing"],"5.3.2","Integrate early, approve together, listen continuously.","Sealed. The plan is complete, approved and alive."),
+   function(){reward(6)();}
+  ]}
+];
+
 var LV=[
  {lessons:LESSONS1,done:"ccmpQuestDoneV2",best:"ccmpQuestBestL1",page:"boss.html",sub:"CCMP Quest &middot; Level 1",img:"ashveil.jpg",alt:"Ashveil, a battle-scarred dragon with torn wings, under a stormy ember sky",h1:"Ashveil, Warden of Definitions",p:"Standard for Change Management &sect;1&ndash;4: scope, terms, roles and core concepts",boss:"Ashveil",face:"Face Ashveil"},
- {lessons:LESSONS2,done:"ccmpQuestDoneL2",best:"ccmpQuestBestL2",page:"seer.html",sub:"CCMP Quest &middot; Level 2",img:"seer.jpg",alt:"The Seer, a hooded figure with one great eye, under a pale moon",h1:"The Seer, Keeper of Readiness",p:"Standard for Change Management &sect;5.1: evaluate change impact and organizational readiness",boss:"the Seer",face:"Face the Seer"}];
+ {lessons:LESSONS2,done:"ccmpQuestDoneL2",best:"ccmpQuestBestL2",page:"seer.html",sub:"CCMP Quest &middot; Level 2",img:"seer.jpg",alt:"The Seer, a hooded figure with one great eye, under a pale moon",h1:"The Seer, Keeper of Readiness",p:"Standard for Change Management &sect;5.1: evaluate change impact and organizational readiness",boss:"the Seer",face:"Face the Seer"},
+ {lessons:LESSONS3,done:"ccmpQuestDoneL3",best:"ccmpQuestBestL3",page:"tactician.html",sub:"CCMP Quest &middot; Level 3",img:"tactician.jpg",alt:"The Grand Tactician, a heavily armoured warlord in a closed crowned helm, at his war-table among eight banners",h1:"The Grand Tactician, Lord of the Campaign",p:"Standard for Change Management &sect;5.2: formulate the change management strategy",boss:"the Grand Tactician",bossName:"The Grand Tactician",face:"Face the Grand Tactician"},
+ {lessons:LESSONS4,done:"ccmpQuestDoneL4",best:"ccmpQuestBestL4",page:"architect.html",sub:"CCMP Quest &middot; Level 4",img:"architect.jpg",alt:"The Architect, a hooded builder-lich at a stone drafting altar among eight half-built pillars",h1:"The Architect, Master of the Plan",p:"Standard for Change Management &sect;5.3: develop the change management plan",boss:"the Architect",bossName:"The Architect",face:"Face the Architect"}];
 var CUR=0;
 function setLevel(k,quiet){
   CUR=k;var L=LV[k];LESSONS=L.lessons;LS_DONE=L.done;LS_BEST=L.best;
@@ -2381,7 +2754,7 @@ function showTitle(){
   if(!all&&box.children[nextI])box.children[nextI].classList.add("next");
   var bn=el("button","lcard bossnode"+(all?" next":""));bn.type="button";bn.innerHTML='<span class="n">!</span><span class="t">'+LV[CUR].face+'<div class="b">Boss fight &middot; tests all seven lessons</div></span>';
   bn.addEventListener("click",goBoss);box.appendChild(bn);
-  $("hubSay").innerHTML=all?"Every lesson is sealed. <b>"+(CUR?"The Seer":"Ashveil")+" awaits.</b>":(n?"Welcome back. Your next lesson is <b>"+LESSONS[nextI].title+"</b>.":"Seven lessons lie between you and "+LV[CUR].boss+". <b>Start with the first.</b>");
+  $("hubSay").innerHTML=all?"Every lesson is sealed. <b>"+(LV[CUR].bossName||(CUR?"The Seer":"Ashveil"))+" awaits.</b>":(n?"Welcome back. Your next lesson is <b>"+LESSONS[nextI].title+"</b>.":"Seven lessons lie between you and "+LV[CUR].boss+". <b>Start with the first.</b>");
   $("learnBtn").textContent=all?"Review lesson 1":(n>0?"Continue training":"Start training");
   $("learnBtn").className=all?"btn ghost":"btn";
   $("startBtn").textContent=all?"Enter the dungeon":"Skip to the boss fight";
@@ -2393,7 +2766,7 @@ function showTitle(){
 function goBoss(){location.href=LV[CUR].page;}
 $("startBtn").addEventListener("click",goBoss);
 [].forEach.call(document.querySelectorAll("#lvtabs button"),function(b){b.addEventListener("click",function(){setLevel(+b.getAttribute("data-lv"));});});
-(function(){var q=/[?&]lv=2/.test(location.search),k=0;try{k=+localStorage.getItem("ccmpQuestLevel")||0;}catch(e){}setLevel(q?1:(k===1?1:0),true);})();
+(function(){var m=/[?&]lv=(\d)/.exec(location.search),k=0;try{k=+localStorage.getItem("ccmpQuestLevel")||0;}catch(e){}if(m)k=(+m[1])-1;if(!(k>=0&&k<LV.length))k=0;setLevel(k,true);})();
 $("endMenuBtn").addEventListener("click",showTitle);
 
 /* =========================================================
