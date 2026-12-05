@@ -1813,7 +1813,7 @@ function finish(ok,info){
     if(e.ghost)G.results.push({id:r.id,st:st,n:e.n||0,ok:false});
     var timeoutHit=!!info.timeout;
     if(G.aegis>0){G.aegis--;msg=(timeoutHit?"Too slow! ":"Wrong! ")+"Your Aegis absorbed the blow.";floater("BLOCKED","gold");taunt("aegis");}
-    else{G.hearts--;msg=(timeoutHit?"Too slow! The Seer breathes fire. ":"The Seer's gaze strikes. ")+"\u22121 heart. This will return.";floater("-1 \u2665","red");shakeScreen();fx("vigRed");taunt(e.ghost?"ghostMiss":(timeoutHit?"timeout":"miss"));if(G.hearts<=0)G.dead=true;}
+    else{G.hearts--;msg=(timeoutHit?"Too slow! The Seer's stare lands first. ":"The Seer's gaze strikes. ")+"\u22121 heart. This will return.";floater("-1 \u2665","red");shakeScreen();fx("vigRed");taunt(e.ghost?"ghostMiss":(timeoutHit?"timeout":"miss"));if(G.hearts<=0)G.dead=true;}
     head.className="head bad";bossAnim("lunge");seerAttack();
     if(spooky)minionFx("hurt");
   }
