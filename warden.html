@@ -1577,11 +1577,11 @@ function buildQ(id,st){
     else{
       var pref=(KEYIN[t.t]||t.i),ans=pref[Math.floor(Math.random()*pref.length)],pool=[];
       TERMS.forEach(function(o){(o.i||[]).forEach(function(x){if(t.i.indexOf(x)<0&&pool.indexOf(x)<0&&x!==t.o)pool.push(x);});});
-      pool.sort(function(){return Math.random()-.5;});
+      (typeof INPOOL!=="undefined"?INPOOL:[]).forEach(function(x){if(t.i.indexOf(x)<0&&pool.indexOf(x)<0)pool.push(x);});pool.sort(function(){return Math.random()-.5;});
       q.stem="Which is an input to “"+t.t+"”?";q.opts=mkOpts(ans,pool.slice(0,3));
       q.why=t.t+" (§"+t.r+") inputs: "+t.i.join("; ")+".";return q;
     }
-    q.why=t.t+" (§"+t.r+"): "+t.d+". Output: "+t.o+".";return q;
+    q.why=t.t+" (§"+t.r+"): "+t.d+"."+(t.o?" Output: "+t.o+".":"");return q;
   }
   if(p[0]==="W"){
     var s=SPELLS[+p[1]];
