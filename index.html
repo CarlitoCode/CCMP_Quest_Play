@@ -328,7 +328,7 @@ h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:.01em;color:#f6f2f
 <section id="title">
   <button class="sndbtn sndhub" type="button" aria-label="Sound settings"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" fill="currentColor"/><path class="w1" d="M15.2 9.2a4 4 0 0 1 0 5.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="w2" d="M17.6 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="x" d="M15.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
   <div class="sub">CCMP Quest &middot; Level 1</div>
-  <div class="lvtabs" id="lvtabs" role="group" aria-label="Choose a level"><button type="button" data-lv="0">Level 1 &middot; Ashveil</button><button type="button" data-lv="1">Level 2 &middot; The Seer</button><button type="button" data-lv="2">Level 3 &middot; The Tactician</button><button type="button" data-lv="3">Level 4 &middot; The Architect</button><button type="button" data-lv="4">Level 5 &middot; The Warden</button><button type="button" data-lv="5">Level 6 &middot; The Ferryman</button></div>
+  <div class="lvtabs" id="lvtabs" role="group" aria-label="Choose a level"><button type="button" data-lv="0">Level 1 &middot; Ashveil</button><button type="button" data-lv="1">Level 2 &middot; The Seer</button><button type="button" data-lv="2">Level 3 &middot; The Tactician</button><button type="button" data-lv="3">Level 4 &middot; The Architect</button><button type="button" data-lv="4">Level 5 &middot; The Warden</button><button type="button" data-lv="5">Level 6 &middot; The Ferryman</button><button type="button" data-lv="6">Level 7 &middot; The Oathbreaker</button></div>
   <div class="bannerframe"><img src="ashveil.jpg" width="1100" height="500" alt="Ashveil, a battle-scarred dragon with torn wings, under a stormy ember sky"></div>
   <h1>Ashveil, Warden of Definitions</h1>
   <p class="small">Standard for Change Management &sect;1&ndash;4: scope, terms, roles and core concepts</p>
@@ -1691,7 +1691,7 @@ function reveal(sayH,cards,doneSay){
       var b=el("button","rv");b.type="button";
       b.innerHTML='<div class="front"><div><div class="term"></div><div class="tease"></div></div><div class="tap">tap to reveal</div></div><div class="back"><div class="def"></div><div class="ref"></div></div>';
       b.querySelector(".term").textContent=c.t;b.querySelector(".tease").textContent=c.q;
-      b.querySelector(".def").textContent=c.d;b.querySelector(".ref").textContent="Standard §"+c.r;
+      b.querySelector(".def").textContent=c.d;b.querySelector(".ref").textContent=(/^Ethics/.test(c.r)?"Code of Ethics"+(c.r.length>6?" §"+c.r.slice(7):""):"Standard §"+c.r);
       b.addEventListener("click",function(){
         if(b.classList.contains("open"))return;
         b.classList.add("open");addXp(5);open++;
@@ -1811,7 +1811,7 @@ function fill(sayH,before,after,answer,chips,ref,hook,doneSay){
       b.addEventListener("click",function(){
         if(w===answer){
           $("bl").textContent=w;disableAll($("ch"));b.classList.add("right");sparkle(b);addXp(20);
-          $("n").innerHTML='<div class="hook">'+hook+'</div><div class="note good" style="margin-top:10px">Standard §'+ref+'<div class="ref">+20 ✦</div></div>';
+          $("n").innerHTML='<div class="hook">'+hook+'</div><div class="note good" style="margin-top:10px">'+(/^Ethics/.test(ref)?'Code of Ethics'+(ref.length>6?' §'+ref.slice(7):''):'Standard §'+ref)+'<div class="ref">+20 ✦</div></div>';
           say(doneSay);setReady(true);
         } else {b.classList.add("wrong");b.disabled=true;shake(b);}
       });
@@ -3021,13 +3021,157 @@ var LESSONS6=[
   ]}
 ];
 
+/* =========================================================
+   LEVEL 7 LESSONS: ACMP Change Management Code of Ethics
+   (wording follows Part II of the Standard, 2nd ed.)
+   ========================================================= */
+var LESSONS7=[
+ {title:"Why a code",badge:"Oathtaker",
+  recap:["A profession needs three things: <b>professional standards</b>, a <b>certification process</b>, and <b>guidelines that govern the profession</b>.","The Code articulates the <b>minimum expectations</b> for professional conduct, and a common understanding of how to identify and resolve <b>ethical dilemmas</b>.","It applies to <b>ACMP Members</b> and <b>ACMP Certificate Holders and Applicants</b>.","Five duties: <b>Honesty, Responsibility, Fairness, Respect, and Advancing the Discipline and Supporting Practitioners</b>.","Each section has <b>mandatory tenets</b>; practitioners who do not follow them may be subject to disciplinary procedures."],
+  steps:[
+   pretest("<b>Who does the ACMP Code of Ethics apply to?</b>",["ACMP Members, and ACMP Certificate Holders and Applicants","Every change practitioner, whether or not they belong to ACMP","ACMP Members only, since certification has its own separate code","Certificate holders only, once they have passed the CCMP exam"],0,"The Code applies to ACMP Members, and ACMP Certificate Holders and Applicants (Code of Ethics, section 2)."),
+   reveal("What the Code is. Tap each card.",[
+     {t:"A profession",q:"What makes one?",d:"Three required components: a unique set of professional standards, a certification process, and guidelines which govern the profession as a whole.",r:"Ethics"},
+     {t:"Purpose",q:"What is the Code for?",d:"To guide the professional conduct of members of the association, and holders and applicants of ACMP-sponsored certifications.",r:"Ethics 1"},
+     {t:"Minimum expectations",q:"A ceiling or a floor?",d:"A floor. It outlines the minimum professional expectations for change practitioners, and complements the more specific behaviors in the Standard.",r:"Ethics 2"},
+     {t:"Mandatory tenets",q:"Optional advice?",d:"No. Each section includes mandatory tenets that set firm requirements and in some cases limit or prohibit behaviors. Practitioners who do not follow them may be subject to disciplinary procedures.",r:"Ethics 3"},
+     {t:"Examples",q:"Are the examples rules?",d:"No. Descriptions and examples are not intended to be prescriptive; they give practical illustrations of change management professionalism.",r:"Ethics 3"}],
+     "Now the five duties."),
+   order("Put the five duties in the order the Code lists them.",["Honesty","Responsibility","Fairness","Respect","Advancing the Discipline and Supporting Practitioners"],"Honesty, Responsibility, Fairness, Respect, Advancing.","Five duties. One candle each on the Oathbreaker's altar."),
+   quick("Two checks.",[
+     {p:"What does the Code say practitioners accept for their decisions and actions in professional practice?",o:["Personal responsibility","Shared team responsibility","The sponsor's responsibility","The employer's responsibility"],e:"Change practitioners accept personal responsibility for their decisions and actions in professional practice (Code of Ethics, Mandatory Conduct)."},
+     {p:"What may happen to practitioners who do not conduct themselves in line with the Code's mandatory tenets?",o:["They may be subject to disciplinary procedures","They must retake the certification exam within a year","They are removed from ACMP membership at once","They receive a written warning and nothing more"],e:"Practitioners who do not conduct themselves in accordance with these tenets may be subject to disciplinary procedures (Code of Ethics, Mandatory Conduct)."}],
+     "Good. One line to lock it in."),
+   fill("Complete the Code's wording from memory.","The Code articulates the","expectations for professional conduct for change management practitioners.","minimum",["minimum","highest","shared","core"],"Ethics","A floor, not a ceiling: five duties, with mandatory tenets.","Sealed. The first oath is sworn."),
+   function(){reward(0)();}
+  ]},
+ {title:"Honesty",badge:"Truthbearer",
+  recap:["Honesty means <b>understanding the truth and acting truthfully</b>, in communications and in conduct.","In communications: accurate and truthful information, <b>in a timely manner</b>; an environment where others <b>feel safe to tell the truth</b>; relationships built on <b>mutual trust</b>.","In conduct and behavior: consistently demonstrating <b>integrity</b> and <b>trustworthiness</b>.","Acting consistently in behavior and word, <b>assuming full responsibility</b> for our own actions."],
+  steps:[
+   pretest("A practitioner knows adoption has stalled but waits a month to report it, until the numbers improve. <b>Which part of the Duty of Honesty does this breach?</b>",["Providing accurate and truthful information in a timely manner","Treating all people equitably based on merit and ability","Protecting confidential information entrusted to us","Negotiating in good faith with each of the project's vendors"],0,"Honesty in communications includes providing accurate and truthful information in a timely manner (Code of Ethics 4.1.1, 4.1.2)."),
+   reveal("Honesty in two dimensions. Tap each card.",[
+     {t:"Accurate and timely",q:"What must information be?",d:"Understood to be accurate and truthful at the time of communication, and provided in a timely manner.",r:"Ethics 4.1.1"},
+     {t:"Safe to speak",q:"What environment?",d:"One in which others feel safe to tell the truth.",r:"Ethics 4.1.3"},
+     {t:"Trust",q:"What are relationships based on?",d:"Mutual trust. All professional exchanges are conducted respectfully, without regard to any differences.",r:"Ethics 4.1.4"},
+     {t:"Integrity",q:"And in conduct?",d:"Conducting ourselves always in a manner that consistently demonstrates integrity, preserving the integrity of self, the client or employer, and other staff.",r:"Ethics 4.1.6"},
+     {t:"Word and deed",q:"What must match?",d:"Behavior and word, acting consistently in representing our professional ethics and assuming full responsibility for our own actions.",r:"Ethics 4.1.9"}],
+     "Check yourself."),
+   sort("Honesty in <b>communications</b>, or in <b>conduct and behavior</b>?",["Communications","Conduct and behavior"],[
+     {t:"Enabling an environment where others feel safe to tell the truth",b:"Communications",e:"Listed under Honesty in Communications (4.1.3)."},
+     {t:"Consistently demonstrating our integrity",b:"Conduct and behavior",e:"4.1.6."},
+     {t:"Establishing relationships based on mutual trust",b:"Communications",e:"4.1.4."},
+     {t:"Demonstrating our consistent trustworthiness",b:"Conduct and behavior",e:"4.1.8."}],
+     "Two dimensions, one duty."),
+   quick("Two checks.",[
+     {p:"Team members stop raising risks because the last person who did was criticized in front of the sponsor. Which Honesty tenet is the practitioner now failing?",o:["Enabling an environment in which others feel safe to tell the truth","Upholding all of the applicable laws, rules and regulations that apply","Making opportunities equally available to all qualified candidates","Respecting the property rights of others in the organization"],e:"Honesty includes enabling an environment in which others feel safe to tell the truth (Code of Ethics 4.1.3)."},
+     {p:"Which pair does the Duty of Honesty cover?",o:["Communications, and conduct and behavior","Decisions, and the consequences of decisions","Access to information, and access to opportunity","Dignity of people, and property rights"],e:"Honesty is shown through understanding the truth and acting truthfully in our communications and in our professional conduct and behavior (Code of Ethics 4.1)."}],
+     "Well answered."),
+   fill("Complete the Code's wording from memory.","Enabling an environment in which others feel","to tell the truth.","safe",["safe","free","proud","obliged"],"Ethics 4.1.3","Tell the truth, on time; make it safe for others to do the same.","Sealed. The candle of Honesty is lit."),
+   function(){reward(1)();}
+  ]},
+ {title:"Responsibility",badge:"Bearer of the Weight",
+  recap:["Responsibility is <b>full ownership</b> of the decisions we make or fail to make, the actions we take or fail to take, and the consequences.","Accept only assignments consistent with our <b>background, experience, skills and qualifications</b>; tell key stakeholders if a stretch assignment exceeds them.","Own our <b>errors or omissions</b>, correct them promptly, and <b>promptly communicate</b> errors found, ours or others', to the appropriate body.","<b>Protect confidential information</b>; consider society, public safety and the environment; uphold laws and ACMP policies, and hold each other accountable."],
+  steps:[
+   pretest("A practitioner finds a colleague's error in a readiness report that the steering committee relies on. <b>What does the Duty of Responsibility expect?</b>",["Promptly communicate the error to the appropriate body","Correct the report quietly so the colleague is not embarrassed","Leave it, since only errors we cause ourselves must be reported","Wait for the lessons learned review to raise it with the team"],0,"Responsibility includes promptly communicating to the appropriate body any errors or omissions discovered that are caused by ourselves or others (Code of Ethics 4.2.5)."),
+   reveal("What responsibility means. Tap each card.",[
+     {t:"Ownership",q:"Of what?",d:"The decisions we make or fail to make, the actions we take or fail to take, and the consequences that result.",r:"Ethics 4.2"},
+     {t:"Right assignments",q:"Which should we accept?",d:"Only those consistent with our background, experience, skills and qualifications. For stretch assignments beyond our qualifications, key stakeholders must be completely informed so they can decide.",r:"Ethics 4.2.2, 4.2.7"},
+     {t:"Errors",q:"What do we do with them?",d:"Take ownership of our errors or omissions and the consequences, correct them promptly, and make sure the appropriate body is told. Report errors caused by others too.",r:"Ethics 4.2.4, 4.2.5"},
+     {t:"Confidentiality",q:"What must we protect?",d:"Proprietary or confidential information that has been entrusted to us.",r:"Ethics 4.2.6"},
+     {t:"The wider world",q:"Whose interests?",d:"Decisions and actions take into account the interests of society, public safety and the environment. We uphold laws and ACMP policies, and hold each other accountable.",r:"Ethics 4.2.1, 4.2.9"}],
+     "Two checks."),
+   quick("Two checks.",[
+     {p:"A practitioner is offered a lead role on a merger, which is beyond her experience. She wants the stretch. What does the Code require?",o:["Make sure key stakeholders are completely informed so they can decide on her suitability","Decline it, since practitioners may only take roles they are already qualified for","Accept it quietly, then take a course so that the gap closes during the project","Accept it, and ask a senior colleague to review all her work without telling the client"],e:"If development or stretch assignments exceed our qualifications or skills, key stakeholders must be completely informed so they can make informed decisions about our suitability (Code of Ethics 4.2.7)."},
+     {p:"A consultancy wins work that none of its staff are qualified to perform. Which Responsibility tenet does this breach?",o:["Contracting only for work the organization is qualified to perform","Providing equal access to information to those authorized to have it","Treating others with dignity and respecting diverse perspectives","Engaging only in activities that enhance the profession's credibility"],e:"Responsibility includes contracting for work that our organization is qualified to perform and assigning only qualified individuals to perform it (Code of Ethics 4.2.8)."}],
+     "Excellent."),
+   fill("Complete the Code's wording from memory.","Protecting proprietary or","information that has been entrusted to us.","confidential",["confidential","financial","personal","strategic"],"Ethics 4.2.6","Own the decision, the action and the consequence; report errors; guard what you are trusted with.","Sealed. The candle of Responsibility is lit."),
+   function(){reward(2)();}
+  ]},
+ {title:"Fairness",badge:"Keeper of the Scales",
+  recap:["Fairness is consistency and a commitment to <b>impartiality, objectivity, openness, due process and proportionality</b>.","Treat people <b>equitably on merit and ability</b>; make decisions <b>transparently</b>, without favoritism or prejudice.","Give <b>equal access to information</b> to those authorized to have it, and make opportunities equally available to all qualified candidates.","<b>Conflicts of interest</b>: disclose them proactively and fully, and stay out of the decision until you have made full disclosure to the affected stakeholders."],
+  steps:[
+   pretest("A practitioner is asked to help choose a training vendor. Her brother-in-law owns one of the bidders. <b>What does the Duty of Fairness require?</b>",["Fully disclose the conflict and stay out of the decision until she has","Take part, but score her relative's bid more strictly than all the others","Withdraw from the project entirely without saying why","Take part, since she is confident she can stay objective"],0,"Fairness requires proactively and fully disclosing any real or potential conflicts of interest, and refraining from the decision until full disclosure has been made to the affected stakeholders (Code of Ethics 4.3.6, 4.3.8)."),
+   reveal("What fairness asks. Tap each card.",[
+     {t:"Five commitments",q:"Fairness means?",d:"Representing ourselves with consistency through impartiality, objectivity, openness, due process and proportionality.",r:"Ethics 4.3"},
+     {t:"Merit",q:"How are people treated?",d:"Equitably, based on merit and ability. Opportunities are made equally available to all qualified candidates.",r:"Ethics 4.3.1, 4.3.5"},
+     {t:"Transparent decisions",q:"How are decisions made?",d:"Transparently, using appropriate criteria, without undue favoritism or improper prejudice, and free from competing self-interest.",r:"Ethics 4.3.2, 4.3.3"},
+     {t:"Information",q:"Who gets it?",d:"Equal access for those who are authorized to have that information.",r:"Ethics 4.3.4"},
+     {t:"Conflicts of interest",q:"Real or potential?",d:"Both must be proactively and fully disclosed to the appropriate stakeholders. Do not take part in, or try to influence, the decision until full disclosure has been made.",r:"Ethics 4.3.6, 4.3.8"}],
+     "Now sort them."),
+   sort("Which duty does each tenet belong to?",["Fairness","Responsibility"],[
+     {t:"Disclosing real or potential conflicts of interest",b:"Fairness",e:"4.3.6."},
+     {t:"Protecting confidential information entrusted to us",b:"Responsibility",e:"4.2.6."},
+     {t:"Providing equal access to information to those authorized",b:"Fairness",e:"4.3.4."},
+     {t:"Accepting only assignments that match our qualifications",b:"Responsibility",e:"4.2.2."},
+     {t:"Making opportunities equally available to all qualified candidates",b:"Fairness",e:"4.3.5."}],
+     "Information access is Fairness; protecting confidences is Responsibility."),
+   quick("Two checks.",[
+     {p:"Some team leads get the rollout schedule a week before others who are equally authorized to see it. Which tenet does this breach?",o:["Providing equal access to information to those who are authorized","Protecting proprietary or confidential information entrusted to us","Promptly communicating any errors or omissions to the right body","Respecting the property rights of others in the organization"],e:"Fairness includes providing equal access to information to those who are authorized to have that information (Code of Ethics 4.3.4)."},
+     {p:"Which set describes the commitments behind the Duty of Fairness?",o:["Impartiality, objectivity, openness, due process and proportionality","Accuracy, timeliness, integrity, trustworthiness and accountability","Dignity, compassion, sensitivity, good faith and civility","Ownership, competence, legality, safety and confidentiality"],e:"Fairness evinces a commitment to impartiality, objectivity, openness, due process and proportionality (Code of Ethics 4.3)."}],
+     "Good. Final word."),
+   fill("Complete the Code's wording from memory.","Treating all people equitably based on merit and","&#8203;.","ability",["ability","seniority","need","effort"],"Ethics 4.3.1","Merit, transparency, equal access, and full disclosure before you decide.","Sealed. The candle of Fairness is lit."),
+   function(){reward(3)();}
+  ]},
+ {title:"Respect",badge:"Warden of Dignity",
+  recap:["Respect acknowledges and honors the <b>absolute dignity of every person</b>, with high regard for people, reputation, safety and entrusted resources.","It engenders <b>trust, confidence and performance excellence</b> by fostering mutual cooperation, where diverse views are valued.","Stay professional <b>even when it is not reciprocated</b>; treat others with dignity; show compassion and sensitivity.","<b>Negotiate in good faith</b>; do not use expertise or position to <b>improperly influence</b> others; never act abusively; respect others' property rights."],
+  steps:[
+   pretest("A stakeholder is rude to a practitioner in a workshop. <b>What does the Duty of Respect expect of the practitioner?</b>",["To conduct herself professionally, even when it is not reciprocated","To end the workshop at once and report the stakeholder to the sponsor","To answer firmly in kind, so the stakeholder knows the limits","To exclude the stakeholder from the remaining workshops"],0,"Respect includes conducting ourselves in a professional manner, even when it is not reciprocated (Code of Ethics 4.4.2)."),
+   reveal("What respect asks. Tap each card.",[
+     {t:"Dignity",q:"Of whom?",d:"Every person. Respect means a high regard for ourselves, other people, reputation, the safety of others, and the financial and other resources entrusted to us.",r:"Ethics 4.4"},
+     {t:"Why it matters",q:"What does it build?",d:"Trust, confidence and performance excellence, through mutual cooperation and an environment where diverse perspectives are encouraged and valued.",r:"Ethics 4.4"},
+     {t:"Compassion",q:"Toward what?",d:"Others' feelings and needs: we seek to ensure they experience compassion and sensitivity from us.",r:"Ethics 4.4.4"},
+     {t:"Influence",q:"Where is the line?",d:"Refrain from using our expertise or position to improperly influence the decisions or actions of others.",r:"Ethics 4.4.6"},
+     {t:"Good faith",q:"In negotiation?",d:"Negotiate in good faith, respect the property rights of others, and refuse to act in an abusive manner.",r:"Ethics 4.4.5, 4.4.7, 4.4.8"}],
+     "Check yourself."),
+   sort("Respect or Honesty?",["Respect","Honesty"],[
+     {t:"Negotiating in good faith",b:"Respect",e:"4.4.5."},
+     {t:"Establishing relationships based on mutual trust",b:"Honesty",e:"4.1.4."},
+     {t:"Refusing to act in an abusive manner toward others",b:"Respect",e:"4.4.7."},
+     {t:"Demonstrating our consistent trustworthiness",b:"Honesty",e:"4.1.8."},
+     {t:"Avoiding behaviors understood to be disrespectful or discriminatory",b:"Respect",e:"4.4.1."}],
+     "Trust is built by honesty; dignity is kept by respect."),
+   quick("Two checks.",[
+     {p:"A senior practitioner tells a junior colleague that disagreeing with her recommendation would be 'a career-limiting move'. Which Respect tenet does this breach?",o:["Refraining from using our expertise or position to improperly influence others","Treating all people equitably, based on their merit and their ability alone","Accepting only those assignments consistent with our qualifications","Providing accurate and truthful information in a timely manner"],e:"Respect includes refraining from using our expertise or position to improperly influence the decisions or actions of others (Code of Ethics 4.4.6)."},
+     {p:"According to the Code, what does an environment of respect engender?",o:["Trust, confidence and performance excellence","Compliance, discipline and clear accountability","Speed, efficiency and lower change costs","Loyalty to the sponsor and the change team"],e:"An environment of respect engenders trust, confidence and performance excellence by fostering mutual cooperation (Code of Ethics 4.4)."}],
+     "Excellent."),
+   fill("Complete the Code's wording from memory.","Respect is how we acknowledge and honor the absolute","of every person.","dignity",["dignity","value","rights","potential"],"Ethics 4.4","Dignity for everyone, professional even when it is not returned, and no pulling rank.","Sealed. The candle of Respect is lit."),
+   function(){reward(4)();}
+  ]},
+ {title:"Advance the discipline",badge:"Keeper of the Oaths",
+  recap:["Advancing the discipline and supporting practitioners is <b>at the core of ACMP's formation</b>: a community that strives to deliver best practice and added value, making change management a <b>recognizable, respected profession</b>.","Do not violate <b>intellectual property agreements</b> with clients or companies.","Advocate for the profession by engaging only in activities that <b>enhance its credibility</b>.","Nurture an environment where <b>diversity of perspectives</b> is encouraged and differences are discussed <b>civilly and respectfully</b>.","Complaints go through the <b>Ethics Complaint Form</b> to the <b>Ethics Review Committee</b>, appointed by the ACMP Board; findings go to the Complainant, Respondent and Board."],
+  steps:[
+   pretest("<b>Who reviews and adjudicates ethical complaints?</b>",["The Ethics Review Committee, appointed by the ACMP Board","The ACMP Board of Directors, voting together as a whole","The complainant's and respondent's employers, jointly","An independent panel chosen by the two parties"],0,"The ACMP Board of Directors has appointed an Ethics Review Committee to review complaints; complaints are submitted through the Ethics Complaint Form and reviewed and adjudicated by the Committee (Code of Ethics 5)."),
+   reveal("The fifth duty, and enforcement. Tap each card.",[
+     {t:"Why it matters",q:"What does it build?",d:"A community that consistently strives to deliver best practice and added value, advancing change management into a recognizable, respected profession.",r:"Ethics 4.5"},
+     {t:"Intellectual property",q:"What must we not violate?",d:"Agreements of intellectual property rights with the clients or companies the practitioner is associated with.",r:"Ethics 4.5.1"},
+     {t:"Credibility",q:"How do we advocate?",d:"By engaging only in activities that enhance the profession's credibility.",r:"Ethics 4.5.2"},
+     {t:"Civil debate",q:"What environment?",d:"One where diversity of perspectives is encouraged and differences of opinion can be discussed in a civil and respectful manner.",r:"Ethics 4.5.3"},
+     {t:"Complaints",q:"How are they handled?",d:"Submitted through the Ethics Complaint Form, reviewed and adjudicated by the Ethics Review Committee, with findings communicated to the Complainant, Respondent and ACMP Board. Violations may result in corrective actions by ACMP.",r:"Ethics 5"}],
+     "Now all five duties together."),
+   match("Match each tenet to its <b>duty</b>.",[
+     {t:"Honesty",d:"Enabling an environment in which others feel safe to tell the truth"},
+     {t:"Responsibility",d:"Taking ownership of our errors or omissions and correcting them promptly"},
+     {t:"Fairness",d:"Making opportunities equally available to all qualified candidates"},
+     {t:"Respect",d:"Conducting ourselves professionally even when it is not reciprocated"},
+     {t:"Advancing the Discipline",d:"Engaging only in activities that enhance the profession's credibility"}],
+     "Five duties, one oath."),
+   quick("Two checks.",[
+     {p:"A practitioner reuses a former client's proprietary change toolkit, covered by an IP agreement, in a conference talk. Which duty does this breach most directly?",o:["Advancing the Discipline and Supporting Practitioners","Fairness, since other speakers cannot use the toolkit","Respect, since the talk offends the former client","Honesty, since the audience may think the toolkit is hers"],e:"Advancing the discipline includes acting without violating agreements of intellectual property rights with clients or companies (Code of Ethics 4.5.1)."},
+     {p:"Who receives the findings of an ethics complaint?",o:["The Complainant, the Respondent and the ACMP Board","The Complainant only, since they raised the complaint","All ACMP members, through the association's newsletter","The Respondent's employer and the certification body"],e:"Findings/responses are communicated to the Complainant, Respondent and the ACMP Board of Directors (Code of Ethics 5)."}],
+     "The oaths are kept. Final word."),
+   fill("Complete the Code's wording from memory.","Advocating for the profession by engaging only in activities that enhance its","&#8203;.","credibility",["credibility","visibility","membership","revenue"],"Ethics 4.5.2","Respect others' IP, protect the profession's name, keep debate civil, and know where complaints go.","Sealed. Five candles burn. The Oathbreaker waits."),
+   function(){reward(5)();}
+  ]}
+];
+
 var LV=[
  {lessons:LESSONS1,done:"ccmpQuestDoneV2",best:"ccmpQuestBestL1",page:"boss.html",sub:"CCMP Quest &middot; Level 1",img:"ashveil.jpg",alt:"Ashveil, a battle-scarred dragon with torn wings, under a stormy ember sky",h1:"Ashveil, Warden of Definitions",p:"Standard for Change Management &sect;1&ndash;4: scope, terms, roles and core concepts",boss:"Ashveil",face:"Face Ashveil"},
  {lessons:LESSONS2,done:"ccmpQuestDoneL2",best:"ccmpQuestBestL2",page:"seer.html",sub:"CCMP Quest &middot; Level 2",img:"seer.jpg",alt:"The Seer, a hooded figure with one great eye, under a pale moon",h1:"The Seer, Keeper of Readiness",p:"Standard for Change Management &sect;5.1: evaluate change impact and organizational readiness",boss:"the Seer",face:"Face the Seer"},
  {lessons:LESSONS3,done:"ccmpQuestDoneL3",best:"ccmpQuestBestL3",page:"tactician.html",sub:"CCMP Quest &middot; Level 3",img:"tactician.jpg",alt:"The Grand Tactician, a heavily armoured warlord in a closed crowned helm, at his war-table among eight banners",h1:"The Grand Tactician, Lord of the Campaign",p:"Standard for Change Management &sect;5.2: formulate the change management strategy",boss:"the Grand Tactician",bossName:"The Grand Tactician",face:"Face the Grand Tactician"},
  {lessons:LESSONS4,done:"ccmpQuestDoneL4",best:"ccmpQuestBestL4",page:"architect.html",sub:"CCMP Quest &middot; Level 4",img:"architect.jpg",alt:"The Architect, a hooded builder-lich at a stone drafting altar among eight half-built pillars",h1:"The Architect, Master of the Plan",p:"Standard for Change Management &sect;5.3: develop the change management plan",boss:"the Architect",bossName:"The Architect",face:"Face the Architect"},
  {lessons:LESSONS5,done:"ccmpQuestDoneL5",best:"ccmpQuestBestL5",page:"warden.html",sub:"CCMP Quest &middot; Level 5",img:"warden.jpg",alt:"The Clockwork Warden, an iron automaton with a blackened clock dial for a face, among eight turning wall gears",h1:"The Clockwork Warden, Keeper of the Schedule",p:"Standard for Change Management &sect;5.4: execute the change management plan",boss:"the Clockwork Warden",bossName:"The Clockwork Warden",face:"Face the Warden"},
- {lessons:LESSONS6,done:"ccmpQuestDoneL6",best:"ccmpQuestBestL6",page:"ferryman.html",sub:"CCMP Quest &middot; Level 6",img:"ferryman.jpg",alt:"The Ferryman, a hooded skeletal boatman with coins on his eyes, poling a boat on a black river between eight lit lanterns",h1:"The Ferryman, Keeper of the Last Crossing",p:"Standard for Change Management &sect;5.5: close the change management effort",boss:"the Ferryman",bossName:"The Ferryman",face:"Face the Ferryman"}];
+ {lessons:LESSONS6,done:"ccmpQuestDoneL6",best:"ccmpQuestBestL6",page:"ferryman.html",sub:"CCMP Quest &middot; Level 6",img:"ferryman.jpg",alt:"The Ferryman, a hooded skeletal boatman with coins on his eyes, poling a boat on a black river between eight lit lanterns",h1:"The Ferryman, Keeper of the Last Crossing",p:"Standard for Change Management &sect;5.5: close the change management effort",boss:"the Ferryman",bossName:"The Ferryman",face:"Face the Ferryman"},
+ {lessons:LESSONS7,done:"ccmpQuestDoneL7",best:"ccmpQuestBestL7",page:"oathbreaker.html",sub:"CCMP Quest &middot; Level 7",img:"oathbreaker.jpg",alt:"The Oathbreaker, a fallen judge-knight in a cracked iron mask, behind an altar of five oath-candles in a ruined tribunal",h1:"The Oathbreaker, Fallen Judge",p:"ACMP Code of Ethics: the five duties of professional conduct",boss:"the Oathbreaker",bossName:"The Oathbreaker",face:"Face the Oathbreaker"}];
 var CUR=0;
 function setLevel(k,quiet){
   CUR=k;var L=LV[k];LESSONS=L.lessons;LS_DONE=L.done;LS_BEST=L.best;
