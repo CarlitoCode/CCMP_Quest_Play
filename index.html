@@ -328,7 +328,7 @@ h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:.01em;color:#f6f2f
 <section id="title">
   <button class="sndbtn sndhub" type="button" aria-label="Sound settings"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" fill="currentColor"/><path class="w1" d="M15.2 9.2a4 4 0 0 1 0 5.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="w2" d="M17.6 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="x" d="M15.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
   <div class="sub">CCMP Quest &middot; Level 1</div>
-  <div class="lvtabs" id="lvtabs" role="group" aria-label="Choose a level"><button type="button" data-lv="0">Level 1 &middot; Ashveil</button><button type="button" data-lv="1">Level 2 &middot; The Seer</button><button type="button" data-lv="2">Level 3 &middot; The Tactician</button><button type="button" data-lv="3">Level 4 &middot; The Architect</button></div>
+  <div class="lvtabs" id="lvtabs" role="group" aria-label="Choose a level"><button type="button" data-lv="0">Level 1 &middot; Ashveil</button><button type="button" data-lv="1">Level 2 &middot; The Seer</button><button type="button" data-lv="2">Level 3 &middot; The Tactician</button><button type="button" data-lv="3">Level 4 &middot; The Architect</button><button type="button" data-lv="4">Level 5 &middot; The Warden</button></div>
   <div class="bannerframe"><img src="ashveil.jpg" width="1100" height="500" alt="Ashveil, a battle-scarred dragon with torn wings, under a stormy ember sky"></div>
   <h1>Ashveil, Warden of Definitions</h1>
   <p class="small">Standard for Change Management &sect;1&ndash;4: scope, terms, roles and core concepts</p>
@@ -2721,11 +2721,177 @@ var LESSONS4=[
   ]}
 ];
 
+/* =========================================================
+   LEVEL 5 LESSONS: §5.4 Execute the Change Management Plan
+   (wording follows the Standard, 2nd ed.)
+   ========================================================= */
+var LESSONS5=[
+ {title:"Run the plan",badge:"Timekeeper",
+  recap:["Execute the Change Management Plan covers performing the change activities by <b>monitoring, measuring and controlling delivery against baseline plans</b>.","It manages <b>people</b> (stakeholders and sponsors) and other resources while developing competencies through <b>learning, development and knowledge transfer</b>.","It involves aligning strategic objectives, <b>identifying and mitigating risk</b>, and modifying the plan as needed.","&sect;5.4.1 makes sure all resources, strategies, timelines, communications and learnings <b>combine</b> to carry out the plan's purpose."],
+  steps:[
+   pretest("The plans are approved and delivery starts. <b>What does executing the Change Management Plan mainly involve?</b>",["Monitoring, measuring and controlling delivery against the baseline plans","Reassessing the case for change and the vision before any activity starts","Rewriting each component plan so that it matches the latest project schedule","Handing the change activities to line managers to deliver on their own"],0,"Execute the Change Management Plan addresses the implementation processes for performing the change activities by monitoring, measuring and controlling delivery against baseline plans (&sect;5.4)."),
+   reveal("What execution covers. Tap each card.",[
+     {t:"Purpose",q:"What is it for?",d:"To address the implementation processes for performing the change activities by monitoring, measuring and controlling delivery against baseline plans.",r:"5.4"},
+     {t:"Controls",q:"Where are they defined?",d:"The Change Management Plan defines how internal controls will be applied.",r:"5.4"},
+     {t:"People",q:"Who is managed?",d:"People (stakeholders and sponsors) and other resources, while employee competencies are developed through learning, development and knowledge transfer.",r:"5.4"},
+     {t:"Adjusting",q:"Is the plan fixed?",d:"No. Execution involves aligning strategic objectives, identifying and mitigating risk, and modifying the plan as needed.",r:"5.4"},
+     {t:"Execute, Manage, and Monitor",q:"What does &sect;5.4.1 ensure?",d:"That all resources, strategies, timelines, communications and learnings combine to carry out the intended purpose of the plan, applying what the assessments and analyses found to the tasks at hand.",r:"5.4.1"}],
+     "Eight component plans now go into action."),
+   match("Match each <b>Execute</b> process to its purpose.",[
+     {t:"Execute the Resource Plan",d:"Allocate, manage and optimize the financial, human, information and physical resources"},
+     {t:"Execute the Readiness Plan",d:"Ensure the organization is prepared to implement the intended changes effectively"},
+     {t:"Execute the Sustainability Plan",d:"Trigger the activities that cultivate a culture to sustain the change"},
+     {t:"Execute the Measurement and Benefit Realization Plan",d:"Track and quantify the outcomes and value generated by the change"}],
+     "Four of eight. Each gets its turn in the lessons ahead."),
+   quick("Two checks.",[
+     {p:"During delivery, a change practitioner compares the activities completed each week with the approved plan and acts on the gaps. Which part of the Standard does this reflect?",o:["Execute the Change Management Plan","Develop the Change Management Plan","Formulate the Change Management Strategy","Close the Change Management Effort"],e:"Execution is about monitoring, measuring and controlling delivery against baseline plans (&sect;5.4)."},
+     {p:"What is the purpose of Execute, Manage, and Monitor Implementation of the Comprehensive Change Management Plan?",o:["To ensure all resources, strategies, timelines, communications and learnings combine to carry out the plan's intended purpose","To check the resources, strategies and timelines against the original business case before any change activity is approved","To document the actions, timelines and resources that the change management effort will need from start to finish","To decide which of the resources, strategies and communications the plan will drop in order to protect the project's timeline"],e:"&sect;5.4.1 ensures that all resources, strategies, timelines, communications and learnings combine to carry out the intended purpose of the Change Management Plan."}],
+     "Good. One line to lock it in."),
+   fill("Complete the Standard's wording from memory.","Execution performs the change activities by monitoring, measuring, and controlling delivery against","plans.","baseline",["baseline","approved","sponsor","project"],"5.4","Execution is control: measure against the baseline, manage the people, adjust as needed.","Sealed. The first gear turns."),
+   function(){reward(0)();}
+  ]},
+ {title:"Resources in motion",badge:"Quartermaster",
+  recap:["Execute the Resource Plan allocates, manages and optimizes the <b>financial, human, information and physical</b> resources.","Financial: the budget is <b>controlled</b>; changes go through a controlled request process and are approved by appropriate stakeholders. Spending is reported regularly to senior stakeholders.","Human: procedures identify <b>shortages</b> and facilitate reallocation; people are recruited, selected, oriented and integrated with the change team.","Information: decide who may create, review, update or delete records. Physical: suitable facilities, equipment and supplies, acquired through a documented control process.","Outputs: Financial, Human, Information and Physical <b>Resources Reports</b>."],
+  steps:[
+   pretest("Early in execution, new information shows the change budget is too low for training. <b>What does the Standard expect?</b>",["Adjust it through a controlled request process approved by appropriate stakeholders","Move money over from another spending category straight away and report it at project close","Keep to the planned budget and cut the training to fit what is left","Ask the sponsor to fund the gap from their own department's budget"],0,"The budget may need an increase, decrease or reallocation, executed through a controlled request process and approved by appropriate stakeholders (&sect;5.4.1.1)."),
+   reveal("The four kinds of resource, in action. Tap each card.",[
+     {t:"Financial",q:"How is the money handled?",d:"The planned budget is controlled so that accountable spending can take place. The spending process is documented and understood, controls cover the type and amount of spending, and regular reports of spending against budget go to senior stakeholders for transparency.",r:"5.4.1.1"},
+     {t:"Human",q:"What can go wrong?",d:"Benefits can be delayed, diminished or never realized if the right people are not available. Conflicts come from competing priorities, coinciding tasks or unavoidable circumstances, so procedures should identify shortages and facilitate reallocation.",r:"5.4.1.1"},
+     {t:"Information",q:"Who sees what?",d:"Processes authorize which stakeholder groups can create, review, update or delete records. It is acceptable that confidential records are not accessible to impacted stakeholders. IT/IS and Legal/Records Retention can help.",r:"5.4.1.1"},
+     {t:"Physical",q:"What does it cover?",d:"Suitable facilities, equipment and supplies, the purchasing relationship with suppliers, records of materials, and monitoring suppliers' performance. Acquired through an agreed-upon, documented control process.",r:"5.4.1.1"}],
+     "Now sort them."),
+   sort("Which kind of resource management is this?",["Financial","Human","Information","Physical"],[
+     {t:"Reporting spending against budget to senior stakeholders",b:"Financial",e:"Regular spending reports give transparency."},
+     {t:"Reallocating people when two projects need the same trainer",b:"Human",e:"Procedures identify shortages and facilitate reallocation."},
+     {t:"Setting who may edit or delete the change records",b:"Information",e:"Authorize which groups can create, review, update or delete records."},
+     {t:"Negotiating with a supplier for training-room equipment",b:"Physical",e:"Managing the purchasing relationship is physical resources management."},
+     {t:"Onboarding contractors and integrating them with the change team",b:"Human",e:"Recruited, selected, oriented and integrated with the change team."}],
+     "Four kinds, one plan."),
+   quick("Two checks.",[
+     {p:"Impacted employees ask for access to the confidential workforce analysis behind the change. What does the Standard say?",o:["It is acceptable that confidential records are not accessible to impacted stakeholders","Every impacted stakeholder should be able to view all records about the change","Confidential records should be summarized and published to impacted stakeholders","Access should be decided by the sponsor case by case, as each new request comes in from staff"],e:"It is expected and acceptable that confidential and other records would not be accessible to stakeholders impacted by a change (&sect;5.4.1.1)."},
+     {p:"Which is an output of Execute the Resource Plan?",o:["Physical Resources Report","Resource Plan","Human Resources Strategy","Resource Allocation Strategy"],e:"Outputs: Financial, Human, Information and Physical Resources Reports. The Resource Plan is an input (&sect;5.4.1.1)."}],
+     "Nicely done."),
+   fill("Complete the Standard's wording from memory.","Regular reports of spending against budget should be prepared for senior stakeholders to ensure","&#8203;.","transparency",["transparency","approval","savings","compliance"],"5.4.1.1","Control the budget, staff the gaps, guard the records, supply the rooms.","Sealed. The second gear turns."),
+   function(){reward(1)();}
+  ]},
+ {title:"Messages and sponsors",badge:"Bell-Ringer",
+  recap:["Execute the Communication Plan makes sure stakeholders receive <b>timely, clear and relevant</b> information to foster understanding, engagement and support.","The <b>audience</b> (size, location, level of resistance) is the basis for customizing messages and delivery methods; messages fit the <b>culture</b> and each event's objective.","Run the <b>feedback channels</b> from the Communication Strategy, and include the change network for its frontline view.","Execute the Sponsorship Plan: the change team reviews the sponsorship role with each leader and <b>coaches</b> where needed; the Change Management Lead gives the sponsor <b>regular status updates</b>."],
+  steps:[
+   pretest("A sponsor approved the change but has not been seen with the teams since. <b>What does the Standard say makes sponsorship most successful?</b>",["Leaders who recognize the people side of change and visibly participate","Leaders who approve the budget and leave delivery to the change team","Leaders who send monthly written updates to all impacted employees","Leaders who attend every steering committee and sign off each milestone"],0,"Sponsorship is most successful when leaders recognize the people side of change and visibly participate with stakeholders throughout the project (&sect;5.4.1.3)."),
+   reveal("Communication and sponsorship in action. Tap each card.",[
+     {t:"Tailor the message",q:"What is the basis?",d:"The audience and its characteristics (size of the organization, location of workers, level of change resistance) are the basis for customizing messaging and delivery methods. Messages consider the culture and align with each event's objective.",r:"5.4.1.2"},
+     {t:"Delivery",q:"How and when?",d:"Through the method deemed most effective, at a specific phase so stakeholders get the correct message at the correct time. Communication experts may guide delivery and regularly assess effectiveness.",r:"5.4.1.2"},
+     {t:"Feedback",q:"Which channels?",d:"The feedback channels and mechanisms identified in the Communication Strategy. Include the change network for its insights and frontline perspective.",r:"5.4.1.2"},
+     {t:"Prepare sponsors",q:"Who coaches them?",d:"The Change Management Team reviews the role of sponsorship with each leader and coaches where needed: role, responsibilities, expectations, visible actions, good examples and common mistakes. Sponsors also get prepared communications and guidance.",r:"5.4.1.3"},
+     {t:"Sustain engagement",q:"Who keeps them informed?",d:"The Change Management Lead provides the sponsor with regular updates on the change initiative's status.",r:"5.4.1.3"}],
+     "Now match the outputs."),
+   match("Match each process to one of its <b>outputs</b>.",[
+     {t:"Execute the Communication Plan",d:"Communication Activities"},
+     {t:"Execute the Sponsorship Plan",d:"Sponsor Competency Building Activities"},
+     {t:"Execute the Stakeholder Engagement Plan",d:"Resistance Management Activities"},
+     {t:"Execute the Readiness Plan",d:"Readiness Report"}],
+     "Outputs are activities and reports: proof the plan is running."),
+   quick("Two checks.",[
+     {p:"What should coaching for a new sponsor include, according to the Standard?",o:["Their role and expectations, visible supporting actions, good examples and common sponsor mistakes","Their budget and approvals, the project's stage gates, and a timetable for their written status reports","The change history of the organization, the vendor contracts and the risk register","The training curriculum, the learning objectives and the evaluation plan for end users"],e:"Coaching addresses the sponsor's role, responsibilities and expectations, identifiable actions that visibly support change, examples of good sponsorship and common sponsor mistakes (&sect;5.4.1.3)."},
+     {p:"Who should give the sponsor regular updates on the change initiative's status?",o:["The Change Management Lead","The project management office","The change network members","The communications team"],e:"The Change Management Lead should provide the sponsor with regular updates on the change initiative status (&sect;5.4.1.3)."}],
+     "Excellent."),
+   fill("Complete the Standard's wording from memory.","It is important to include the","in gathering feedback, for their insights and frontline perspective.","change network",["change network","sponsor","project team","HR function"],"5.4.1.2","Tailor the message to the audience, deliver it at the right phase, listen through the change network, and coach the sponsor.","Sealed. The third gear turns."),
+   function(){reward(2)();}
+  ]},
+ {title:"Resistance and readiness",badge:"Watchman",
+  recap:["Execute the Stakeholder Engagement Plan aims to <b>reduce uncertain consequences and identify the benefits</b> of the change, so stakeholders adopt swiftly with lowered resistance.","Resistance management should <b>engage a number of leaders</b>, and regularly review job roles, performance management, learning needs and organizational development resources.","Those reviews involve <b>regular communication</b> with leaders, the change network and supporting functions.","Execute the Readiness Plan: <b>continuously monitor readiness</b> and take corrective action so the readiness criteria are met and risks are mitigated."],
+  steps:[
+   pretest("<b>What is the purpose of Execute the Stakeholder Engagement Plan?</b>",["To reduce uncertain consequences and identify the benefits of the change","To identify the stakeholders affected and the size of the change's impact","To coach each sponsor on their role and on common sponsor mistakes","To measure adoption and report the benefits achieved to the sponsor"],0,"The purpose of Execute the Stakeholder Engagement Plan is to reduce uncertain consequences and identify the benefits of the change (&sect;5.4.1.4)."),
+   reveal("Engagement, resistance and readiness. Tap each card.",[
+     {t:"Effective engagement",q:"What does it enable?",d:"Stakeholders adopt the change swiftly and with lowered resistance, while understanding the benefits to the organization and to themselves.",r:"5.4.1.4"},
+     {t:"Who manages resistance?",q:"One leader, or many?",d:"Addressing and managing resistance should engage a number of leaders within the organization.",r:"5.4.1.4"},
+     {t:"What gets reviewed?",q:"Regularly, throughout",d:"Key aspects of job roles, performance management, learning needs and organizational development resources, with regular communication with leaders, the change network and supporting functions.",r:"5.4.1.4"},
+     {t:"Readiness",q:"How is it executed?",d:"By continuously monitoring readiness as defined in the Readiness Plan, and taking the corrective actions needed so the readiness criteria are met and risks are mitigated.",r:"5.4.1.5"}],
+     "Check yourself."),
+   sort("Input or output of <b>Execute the Stakeholder Engagement Plan</b>?",["Input","Output"],[
+     {t:"Communication Plan",b:"Input",e:"Input, with the Sponsorship Plan and the Stakeholder Engagement Plan."},
+     {t:"Resistance Management Activities",b:"Output",e:"Output."},
+     {t:"Sponsorship Plan",b:"Input",e:"Input."},
+     {t:"Sponsor Engagement Activities",b:"Output",e:"Output."},
+     {t:"Stakeholder Engagement Activities",b:"Output",e:"Output."}],
+     "Three plans in, three kinds of activity out."),
+   quick("Two checks.",[
+     {p:"Two months before go-live, readiness measures show one region is well behind its criteria. What does Execute the Readiness Plan call for?",o:["Corrective actions so the readiness criteria are met and the risks are mitigated","A new readiness assessment for every region before any further action is taken","Moving the region's go-live into the closing phase of the change effort","Recording the gap in the Readiness Report and continuing with the plan as written"],e:"Execute the Readiness Plan continuously monitors readiness, and necessary corrective actions must be taken to ensure the readiness criteria are met and risks are mitigated (&sect;5.4.1.5)."},
+     {p:"What are the outputs of Execute the Readiness Plan?",o:["Readiness Activities and Readiness Report","Readiness Plan and Readiness Criteria","Readiness Assessment and Readiness Plan","Readiness Report and Readiness Assessment Update"],e:"Input: Readiness Plan. Outputs: Readiness Activities and Readiness Report (&sect;5.4.1.5)."}],
+     "Good. Final word."),
+   fill("Complete the Standard's wording from memory.","Addressing and managing resistance should engage a number of","within the organization.","leaders",["leaders","sponsors","trainers","consultants"],"5.4.1.4","Engage many leaders against resistance, review the people systems regularly, and keep correcting until the readiness criteria are met.","Sealed. The fourth gear turns."),
+   function(){reward(3)();}
+  ]},
+ {title:"Teach, then test",badge:"Tutor of the Tower",
+  recap:["Execute the Learning and Development Plan delivers the <b>training, skill-building and knowledge transfer</b> that equip stakeholders to adapt and thrive.","Learning objectives are <b>clearly stated, measurable, realistic and appropriate</b> for the learner's level, and are the basis for evaluation.","Execution runs in three steps: make sure the <b>materials</b> exist, complete the <b>logistics</b>, then <b>deliver</b> the curriculum.","Evaluate what was learned and used on the job. Activities that do not produce the expected benefits are <b>reevaluated, then modified or removed</b>."],
+  steps:[
+   pretest("<b>What is the first step in executing the Learning and Development Plan?</b>",["Make sure the learning materials supporting the curriculum have been developed","Book the rooms and online meetings for each group's learning activity","Deliver the curriculum to each learning group according to the plan","Measure each learner's knowledge, skills and attitudes before any training"],0,"The first step is to ensure the learning materials supporting the curriculum have been developed (e.g., job aids, user manuals, quick reference guides) (&sect;5.4.1.6)."),
+   order("Put the steps for executing the Learning and Development Plan in order.",["Make sure the learning materials (job aids, user manuals, quick reference guides) are developed","Complete the logistics for each group (booking rooms, setting up online meetings)","Deliver the curriculum to each group according to the plan"],"Materials, logistics, delivery.","Materials first: you cannot book a room for training that does not exist yet."),
+   sort("Is each indicator of learning <b>tangible</b> or <b>intangible</b>?",["Tangible","Intangible"],[
+     {t:"Response time",b:"Tangible",e:"Tangible."},
+     {t:"Quality of decision making",b:"Intangible",e:"Intangible."},
+     {t:"Requests for help",b:"Tangible",e:"Tangible: fewer requests for help is a measurable result."},
+     {t:"Job satisfaction",b:"Intangible",e:"Intangible."},
+     {t:"Sales volume and service levels",b:"Tangible",e:"Tangible."},
+     {t:"Stress rate",b:"Intangible",e:"Intangible."}],
+     "The evaluation should show both."),
+   quick("Two checks.",[
+     {p:"After the first wave of training, one module is not producing the expected benefits. What does the Standard say to do?",o:["Reevaluate it, then modify or remove it","Repeat it for the same group until scores improve","Keep it and add a refresher session next quarter","Replace the trainer and deliver it again as planned"],e:"Learning activities that do not produce the expected benefits should be reevaluated and then modified or removed (&sect;5.4.1.6)."},
+     {p:"Which set of methods does the Standard list for evaluating the effects of learning?",o:["Learner reactions, supervisor observations and performance appraisals","Attendance records, completion rates and trainer feedback forms","Knowledge tests, certification exams and the help desk's ticket volumes","Sponsor reviews, steering committee reports and benefit reports"],e:"A variety of methods can be used, including learner reactions, supervisor observations and performance appraisals (&sect;5.4.1.6)."}],
+     "Well learned."),
+   fill("Complete the Standard's wording from memory.","Learning objectives should be clearly stated, measurable, realistic, and appropriate for the","of the learner.","level",["level","role","schedule","location"],"5.4.1.6","Set measurable objectives, prepare then deliver, and measure use on the job.","Sealed. The fifth gear turns."),
+   function(){reward(4)();}
+  ]},
+ {title:"Count the benefits",badge:"Reckoner",
+  recap:["Execute the Measurement and Benefit Realization Plan <b>tracks and quantifies</b> the outcomes and value generated by the change, and the results go to all sponsors and project leads.","Benefits are tracked <b>against targets and baseline data</b>, aligned with the objectives and the business case.","Progress monitoring tests awareness, tracks stakeholder segments (turnover, absences, tardiness) and informs the <b>committee of stakeholder representatives</b>.","<b>Adoption</b> is the first step: it leads to organizational outcomes, which lead to the benefits in the business case. Involve the <b>impacted business unit</b>."],
+  steps:[
+   pretest("<b>What does the Standard call the first step toward benefits realization?</b>",["Adoption of the planned changes by impacted stakeholders","Approval of the business case by the sponsor and executives","Completion of all training for the impacted stakeholder groups","Delivery of the new system or process by the project team"],0,"Achieving adoption of planned changes by impacted stakeholders is the first step toward benefits realization (&sect;5.4.1.7)."),
+   order("Put the chain of benefits realization in order.",["Impacted stakeholders adopt the planned changes","Organizational outcomes are achieved (for example, improved efficiency)","The intended benefits in the business case are realized (for example, cost savings)"],"Adoption, outcomes, benefits.","No adoption, no outcomes; no outcomes, no benefits."),
+   reveal("Measuring while the change runs. Tap each card.",[
+     {t:"What it shows",q:"Why measure accurately?",d:"Accurate measurements show the level of stakeholder adoption, the degree of preparedness (knowledge and ability) and the success of the change project. They go to all sponsors and project leads.",r:"5.4.1.7"},
+     {t:"Progress monitoring",q:"What does it watch?",d:"Stakeholder awareness (and so the success of communications), the benefits and the wider impact, tracked by stakeholder segment, including staff turnover, absences and tardiness. It gives the committee of stakeholder representatives the information to adjust course.",r:"5.4.1.7"},
+     {t:"Reporting",q:"What should the lead report?",d:"Frequently and honestly: progress in the previous period, impediments being encountered now, and potential barriers to progress.",r:"5.4.1.7"},
+     {t:"Stakeholder feedback",q:"What evidence does it give?",d:"Benefits achieved to date, those still to be achieved, and any that are no longer valid.",r:"5.4.1.7"},
+     {t:"The business unit",q:"Why involve it?",d:"To gain input and agreement on the measurements and results, and to help transfer accountability for measurement beyond the change practitioner's involvement.",r:"5.4.1.7"}],
+     "Two checks."),
+   quick("Two checks.",[
+     {p:"Absences and staff turnover rise sharply in one department after go-live. Under the Standard, how should the change team treat this?",o:["As progress monitoring data, tracked by stakeholder segment","As an HR matter that sits outside the scope of the change effort","As a sign that the benefits case was set too high","As noise until the next formal benefits review"],e:"Monitoring progress lets the team track by stakeholder segment, monitoring staff turnover, absences, tardiness and other factors (&sect;5.4.1.7)."},
+     {p:"Why should the impacted business unit take part in measuring and reporting benefits?",o:["To agree the measures and results, and to help transfer accountability for measurement later","To reduce the reporting workload of the change team during the busiest phase of execution","To let the business unit set its own targets, independent of the business case","To make sure the sponsor receives only results that the business unit has approved"],e:"Involving the impacted business unit gains input and agreement on measurements and results, and facilitates transfer of accountability for measurement beyond the practitioner's involvement (&sect;5.4.1.7)."}],
+     "Excellent. Final word."),
+   fill("Complete the Standard's wording from memory.","Effective monitoring provides the information for the committee of stakeholder","to make decisions to adjust the course of execution.","representatives",["representatives","sponsors","executives","managers"],"5.4.1.7","Measure against the baseline, report honestly, and remember: adoption comes first.","Sealed. The sixth gear turns."),
+   function(){reward(5)();}
+  ]},
+ {title:"Make it stick, and adapt",badge:"Warden of the Clock",
+  recap:["Execute the Sustainability Plan triggers the activities and mechanisms that cultivate a culture to <b>sustain the change</b> and avoid reverting to the prior state.","At a minimum: <b>Communication</b> (including rites of parting and rites of enhancement), Metrics Tracking, Performance Management, Rewards and Recognition, Learning and Development, Sustaining Ownership and Continuous Improvement.","Modify the Change Management Plans as Required: an <b>adaptive approach</b> so outcomes stay aligned with the organization's needs.","Changes to deliverables go through <b>formal procedures</b> aligned with the change control framework, and approved changes are <b>communicated</b> to all relevant stakeholders."],
+  steps:[
+   pretest("<b>What is a rite of parting?</b>",["Saying goodbye to the old ways of doing things","Acknowledging quick wins and continued adoption","Transferring ownership of the change to the business","Releasing the change team at the end of the project"],0,"Rites of parting are saying goodbye to the old ways of doing things; rites of enhancement acknowledge quick wins and continued adoption (&sect;5.4.1.8)."),
+   match("Match each <b>sustainability component</b> to what it provides.",[
+     {t:"Rewards and Recognition",d:"Intrinsic and extrinsic incentives to sustain achieved behaviors and attitudes"},
+     {t:"Sustaining Ownership",d:"Ongoing transfer of experience and knowledge"},
+     {t:"Continuous Improvement",d:"Responding to changing requirements with improvements based on feedback, observations and metrics"},
+     {t:"Learning and Development",d:"Ongoing content for people joining the organization and to refresh skills"}],
+     "Seven components at minimum. These four are easy to mix up."),
+   reveal("Adapting the plan. Tap each card.",[
+     {t:"Purpose",q:"Why modify?",d:"To implement an adaptive approach throughout the change lifecycle so outcomes remain correctly aligned with the organization's needs.",r:"5.4.2"},
+     {t:"What can change",q:"Which adjustments?",d:"Adding, eliminating or realigning change program components to reinforce the change, or to decrease or accelerate it in response to internal or external pressures.",r:"5.4.2"},
+     {t:"Control",q:"How are changes made?",d:"Changes to deliverables are controlled through formal procedures aligned with the organization's change control framework.",r:"5.4.2"},
+     {t:"After approval",q:"Then what?",d:"Once a change to the plans or strategies is approved, the decision is communicated to all relevant stakeholders.",r:"5.4.2"}],
+     "Two checks."),
+   quick("Two checks.",[
+     {p:"A competitor's launch means the change must go live a month early. The change lead wants to cut a planned workshop series. What should happen first?",o:["Take the change through formal procedures aligned with the change control framework","Cut the workshops now and inform the stakeholders affected once go-live is done","Keep the current plan in place, since approved plans should never change in mid-course","Ask the trainers to compress the workshops without changing the plan on record"],e:"Changes to deliverables should be controlled through formal procedures aligned with the organization's change control framework; once approved, the decision is communicated to all relevant stakeholders (&sect;5.4.2)."},
+     {p:"Which is an input to Modify the Change Management Plans as Required?",o:["Project Management Plan","Sustainability Activities","Readiness Report","Lessons Learned"],e:"Inputs: Change Management Plans and Project Management Plan. Output: Change Management Plans (updated) (&sect;5.4.2)."}],
+     "The clock keeps time. Final word."),
+   fill("Complete the Standard's wording from memory.","Sustainability activities cultivate a culture that sustains the change, to avoid reverting to the prior","&#8203;.","current state",["current state","strategy","schedule","budget"],"5.4.1.8","Say goodbye to the old ways, celebrate the wins, keep measuring, and adapt the plan through change control.","Sealed. Every gear turns. The Warden awaits."),
+   function(){reward(6)();}
+  ]}
+];
+
 var LV=[
  {lessons:LESSONS1,done:"ccmpQuestDoneV2",best:"ccmpQuestBestL1",page:"boss.html",sub:"CCMP Quest &middot; Level 1",img:"ashveil.jpg",alt:"Ashveil, a battle-scarred dragon with torn wings, under a stormy ember sky",h1:"Ashveil, Warden of Definitions",p:"Standard for Change Management &sect;1&ndash;4: scope, terms, roles and core concepts",boss:"Ashveil",face:"Face Ashveil"},
  {lessons:LESSONS2,done:"ccmpQuestDoneL2",best:"ccmpQuestBestL2",page:"seer.html",sub:"CCMP Quest &middot; Level 2",img:"seer.jpg",alt:"The Seer, a hooded figure with one great eye, under a pale moon",h1:"The Seer, Keeper of Readiness",p:"Standard for Change Management &sect;5.1: evaluate change impact and organizational readiness",boss:"the Seer",face:"Face the Seer"},
  {lessons:LESSONS3,done:"ccmpQuestDoneL3",best:"ccmpQuestBestL3",page:"tactician.html",sub:"CCMP Quest &middot; Level 3",img:"tactician.jpg",alt:"The Grand Tactician, a heavily armoured warlord in a closed crowned helm, at his war-table among eight banners",h1:"The Grand Tactician, Lord of the Campaign",p:"Standard for Change Management &sect;5.2: formulate the change management strategy",boss:"the Grand Tactician",bossName:"The Grand Tactician",face:"Face the Grand Tactician"},
- {lessons:LESSONS4,done:"ccmpQuestDoneL4",best:"ccmpQuestBestL4",page:"architect.html",sub:"CCMP Quest &middot; Level 4",img:"architect.jpg",alt:"The Architect, a hooded builder-lich at a stone drafting altar among eight half-built pillars",h1:"The Architect, Master of the Plan",p:"Standard for Change Management &sect;5.3: develop the change management plan",boss:"the Architect",bossName:"The Architect",face:"Face the Architect"}];
+ {lessons:LESSONS4,done:"ccmpQuestDoneL4",best:"ccmpQuestBestL4",page:"architect.html",sub:"CCMP Quest &middot; Level 4",img:"architect.jpg",alt:"The Architect, a hooded builder-lich at a stone drafting altar among eight half-built pillars",h1:"The Architect, Master of the Plan",p:"Standard for Change Management &sect;5.3: develop the change management plan",boss:"the Architect",bossName:"The Architect",face:"Face the Architect"},
+ {lessons:LESSONS5,done:"ccmpQuestDoneL5",best:"ccmpQuestBestL5",page:"warden.html",sub:"CCMP Quest &middot; Level 5",img:"warden.jpg",alt:"The Clockwork Warden, an iron automaton with a blackened clock dial for a face, among eight turning wall gears",h1:"The Clockwork Warden, Keeper of the Schedule",p:"Standard for Change Management &sect;5.4: execute the change management plan",boss:"the Clockwork Warden",bossName:"The Clockwork Warden",face:"Face the Warden"}];
 var CUR=0;
 function setLevel(k,quiet){
   CUR=k;var L=LV[k];LESSONS=L.lessons;LS_DONE=L.done;LS_BEST=L.best;
