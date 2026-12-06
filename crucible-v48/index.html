@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CCMP Quest · The marble Titan: 10 options (mockup v48)</title>
+<meta name="theme-color" content="#07070a">
+<style>
+:root{--gold:#e6bd62;--ink:#efe8f6;--mute:#a99cbc;--line:#4a4030}
+*{box-sizing:border-box}html,body{margin:0;background:#07070a;color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+.wrap{max-width:1200px;margin:0 auto}
+.pick{position:sticky;top:0;z-index:20;background:rgba(7,7,10,.96);backdrop-filter:blur(6px);border-bottom:1px solid #221e1a;padding:8px 10px}
+.pick h1{font:400 .72rem Georgia,serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin:0 0 6px;text-align:center}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1px solid #3a3530;background:#141218;border-radius:999px;padding:5px 11px;font-size:.8rem;color:#d8cfe6;white-space:nowrap}
+.chips button b{color:var(--gold);margin-right:4px}.chips button.on{border-color:var(--gold);background:#2a2210;color:#fff}
+/* the fight's stage: 720×320 */
+.stage{position:relative;width:100%;aspect-ratio:720/320;overflow:hidden;background:#07070a}
+.stage img{position:absolute;inset:0;width:100%;height:100%;display:block;animation:breathe 6s ease-in-out infinite;transform-origin:50% 92%}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.008) translateY(-.3%)}}
+.stage .glow{position:absolute;width:12%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,220,150,.55),rgba(255,140,50,.18) 45%,rgba(255,90,20,0) 70%);mix-blend-mode:screen;animation:pulse 2.6s ease-in-out infinite;pointer-events:none}
+@keyframes pulse{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(.9)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}}
+.mote{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffd08a;opacity:0;animation:rise var(--t) linear var(--d) infinite;pointer-events:none}
+@keyframes rise{0%{opacity:0;transform:translate(0,0)}15%{opacity:.85}100%{opacity:0;transform:translate(var(--x),-120px)}}
+.hudT{position:absolute;left:0;right:0;top:0;padding:.5em .8em 1.4em;background:linear-gradient(rgba(7,7,10,.85),rgba(7,7,10,0));display:flex;gap:.6em;align-items:center;font:400 .9em Georgia,serif;color:#f1e7cf;z-index:2;pointer-events:none}
+.hudT i{font-style:italic;font-size:.8em;color:var(--mute)}
+.hudT .hp{position:absolute;left:.8em;right:.8em;bottom:.5em;height:.45em;border-radius:3px;background:repeating-linear-gradient(90deg,#6a2028 0 9px,#2a0e12 9px 11px);box-shadow:inset 0 0 0 1px rgba(201,162,74,.3)}
+.ctl{display:flex;gap:6px;padding:8px 10px;border-bottom:1px solid #221e1a;background:#0d0c11}
+.ctl button{flex:1;border:1px solid #3a3530;background:#16141c;border-radius:8px;padding:8px 10px;font-weight:600;font-size:.85rem;color:#e6dcc6}
+.about{padding:12px 14px 30px}
+.about h2{font:400 1.3rem Georgia,serif;margin:0;color:#f1e7cf}
+.about .ttl{font:400 .7rem Georgia,serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-top:2px}
+.about q{display:block;font:italic .95rem Georgia,serif;color:#d9cfe6;margin:.5em 0}
+.about ul{margin:.3em 0 0;padding-left:1.1em;color:#cfc6dc;font-size:.9rem}.about li{margin:.2em 0}.about li b{color:#efe3c4;font-weight:600}
+.note{margin:0 14px 30px;font-size:.78rem;color:#7d7488;line-height:1.5}
+</style></head><body>
+<div class="pick"><h1>The marble Titan · 10 options</h1><div class="chips" id="chips"></div></div>
+<div class="wrap">
+  <div class="stage" id="stage"><img id="img" alt=""><div class="glow" id="glow"></div>
+    <div class="hudT">✦ <span id="nm"></span><i>Phase 1 · The Seven Chains</i><span class="hp"></span></div></div>
+  <div class="ctl"><button type="button" id="prev">◂ Previous</button><button type="button" id="next">Next ▸</button></div>
+  <div class="about" id="about"></div>
+  <p class="note">Mockup: each option is drawn in code and rendered at the fight's full resolution: veined marble, sculpted lighting with a warm bounce from the core and a cool rim light, gold kintsugi, 3D chain links, god-rays and a polished floor. The defeated bosses' seals and the chains are the same in every option. Whichever you choose will be cut into layers for the fight, so each chain glows for its land, phase 2 tears two chains loose, and the Titan crumbles to ash like every other boss.</p>
+</div>
+<script>
+(function(){
+var O=[
+ {n:"The Chained Titan, Remastered",t:"The Original, Carved in Marble",q:"Seven chains. Seven masters. I have outlasted them all.",c:[550,288],w:["<b>Design:</b> the silhouette you chose, rebuilt in white Carrara marble: hunched mass, fists planted on the floor, a horned helm, layered gold-trimmed shoulders and a Greek-key breastplate around the furnace core.","<b>Strength:</b> the sheer bulk of it, and the gold kintsugi seams where it was broken once and mended stronger.","<b>Cunning:</b> a single burning rune eye that watches every answer."]},
+ {n:"Atlas Unbowed",t:"Bearer of the Heavens",q:"I have held up the sky. Your questions weigh nothing.",c:[550,18],w:["<b>Design:</b> the colossus kneels, holding a cracked celestial sphere above his head. The core is a sun blazing through its gold-mended cracks.","<b>Strength:</b> he carries the heavens and is still chained.","<b>Cunning:</b> the plumed helm stays bowed. You never see his eyes until the end."]},
+ {n:"The Smiling Mask",t:"Who Was Never Truly Bound",q:"Do you think these chains hold me? I wear them for you.",c:[550,177],w:["<b>Design:</b> arms folded, a serene marble theatre mask over burning darkness, with a knowing smile.","<b>Cunning:</b> one shackle is already open. A gold key rests between his fingers.","<b>Strength:</b> the broadest frame of the ten, at ease."]},
+ {n:"Prometheus Bound",t:"Thief of the First Fire",q:"I stole fire for you once. Prove it was not wasted.",c:[150,158],w:["<b>Design:</b> pinned spread-armed to the mountain with iron spikes, his plumed head turned toward the stolen fire burning on an altar beside him.","<b>Strength:</b> the rock cracks around his straining arms.","<b>Cunning:</b> the core is outside his body. He hid his heart where you can see it."]},
+ {n:"The Faceless Sentinel",t:"The Unreadable Guard",q:"…",c:[550,256],w:["<b>Design:</b> a featureless helm split by one vertical slit of light, both hands resting on a gold sword planted before him.","<b>Strength:</b> perfect stillness and a fortress of a frame.","<b>Cunning:</b> no face to read. The exam gives nothing away either."]},
+ {n:"The Nero Sovereign",t:"King in Black Marble",q:"I have already planned for every answer you might give.",c:[438,340],w:["<b>Design:</b> black Nero Marquina marble veined with gold, enthroned, crowned, his fist at his chin. He's chained at the throat and ankles.","<b>Cunning:</b> the scheming pose, and the core held casually in his open palm.","<b>Strength:</b> the throne itself is his cage, and he looks comfortable in it."]},
+ {n:"The Hundred-Handed",t:"Hekatoncheir of the Seven Lands",q:"Every hand you bound still reaches for you.",c:[550,177],w:["<b>Design:</b> green serpentine marble with six arms. Each is shackled to one of the six seals, and three eyes burn in the crested helm.","<b>Strength:</b> six arms straining at six chains at once.","<b>Cunning:</b> the third eye sees the question behind the question."]},
+ {n:"Janus, the Two-Faced",t:"Keeper of Both Answers",q:"One of my faces tells the truth. Choose.",c:[550,177],w:["<b>Design:</b> the helm is split down a gold seam: half serene white marble, half scowling black.","<b>Cunning:</b> he holds all six chains himself, gathered in his fists. Who is binding whom?","<b>Strength:</b> the chains run to him, not from him."]},
+ {n:"The Shattered God",t:"Held Together by Its Chains",q:"Break the chains and I break. Can you?",c:[550,190],w:["<b>Design:</b> the colossus is split into floating pieces, with molten light pouring through the gaps. Gold chains wrap his body and hold him together.","<b>Strength:</b> even broken, he stands.","<b>Cunning:</b> the chains aren't his prison. They're what keeps him alive."]},
+ {n:"The Gorgon Titan",t:"Whose Gaze Is the Exam",q:"Look me in the eye and answer.",c:[550,177],w:["<b>Design:</b> green marble with a Gorgon's mask for a face. His serpent hair forms the chains: six marble serpents reach out and bite into the seals.","<b>Cunning:</b> the serpents are his own, so the binding was his idea.","<b>Strength:</b> the widest reach of the ten, and green eyes that burn."]}];
+var I=0,$=function(i){return document.getElementById(i);};
+$("chips").innerHTML=O.map(function(o,i){return '<button type="button" data-i="'+i+'"><b>'+(i+1)+'</b>'+o.n.replace(/^The /,"").replace(", Remastered"," (remastered)")+'</button>';}).join("");
+$("chips").addEventListener("click",function(e){var b=e.target.closest("button");if(b)show(+b.dataset.i);});
+function show(i){I=(i+O.length)%O.length;var o=O[I];$("img").src="titan"+(I+1)+".webp";$("img").alt=o.n;$("nm").textContent=o.n;
+  $("glow").style.left=(o.c[0]/1100*100)+"%";$("glow").style.top=(o.c[1]/489*100)+"%";
+  [].forEach.call($("chips").children,function(c,k){c.classList.toggle("on",k===I);if(k===I)c.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"});});
+  $("about").innerHTML='<h2>'+(I+1)+'. '+o.n+'</h2><div class="ttl">'+o.t+'</div><q>'+o.q+'</q><ul>'+o.w.map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul>';}
+$("prev").onclick=function(){show(I-1);};$("next").onclick=function(){show(I+1);};
+document.addEventListener("keydown",function(e){if(e.key==="ArrowRight")show(I+1);else if(e.key==="ArrowLeft")show(I-1);});
+for(var k=0;k<22;k++){var m=document.createElement("i");m.className="mote";m.style.left=(15+Math.random()*70)+"%";m.style.top=(45+Math.random()*45)+"%";m.style.setProperty("--t",(5+Math.random()*4)+"s");m.style.setProperty("--d",(Math.random()*6)+"s");m.style.setProperty("--x",(Math.random()*40-20)+"px");$("stage").appendChild(m);}
+O.forEach(function(o,i){var p=new Image();p.src="titan"+(i+1)+".webp";});
+show(0);
+})();
+</script></body></html>
