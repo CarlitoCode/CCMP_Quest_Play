@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>(Review v50) CCMP Quest: Level 1 · Ashveil, Warden of Definitions</title>
+<title>(Review v51) CCMP Quest: Level 1 · Ashveil, Warden of Definitions</title>
 <style>
 :root{--bg:#0e1020;--panel:#171a33;--panel2:#1f2347;--ink:#eceefb;--mute:#9aa0c7;--gold:#ffc857;--red:#ff5d73;--green:#4ade9b;--line:#2c3166;--accent:#8b7bff}
 *{box-sizing:border-box}
@@ -3851,12 +3851,12 @@ function doneArr(i){try{var a=JSON.parse(localStorage.getItem(LV[i].done)||"[]")
 function doneN(i){var a=doneArr(i),n=0;for(var k=0;k<nLes(i);k++)if(a[k])n++;return n;}
 function best(i){try{return parseInt(localStorage.getItem(LV[i].best)||"0",10)||0;}catch(e){return 0;}}
 function beat(i){return best(i)>0||rev45prev();}
-function rev45prev(){try{return sessionStorage.getItem("ccmpQuestRev50PreviewAll")==="1";}catch(e){return false;}}
+function rev45prev(){try{return sessionStorage.getItem("ccmpQuestRev51PreviewAll")==="1";}catch(e){return false;}}
 function isOpen(i){return i===0||beat(i-1)||beat(i)||doneN(i)>0;}   // players who already began a later land keep it
 function stateOf(i){return !isOpen(i)?"locked":beat(i)?"cleared":doneN(i)>=nLes(i)?"ready":"open";}
 function current(){for(var i=0;i<7;i++)if(!beat(i))return isOpen(i)?i:-1;return 7;}
 /* ---- the Crucible: sealed until all seven lands are free ---- */
-var CK="ccmpQuestRev50Crucible";
+var CK="ccmpQuestRev51Crucible";
 function crucRec(){try{return JSON.parse(localStorage.getItem(CK)||"null")||{};}catch(e){return {};}}
 function crucRun(){try{var r=JSON.parse(localStorage.getItem(CK+"Run")||"null");return r&&r.items&&r.end>Date.now()?r:null;}catch(e){return null;}}
 function freedCount(){var n=0;for(var i=0;i<7;i++)if(beat(i))n++;return n;}
@@ -3961,7 +3961,7 @@ q("mqMap").addEventListener("click",function(e){if(e.target.closest("#mqEnd")){c
   msfx("ui_open");sheet(i);});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&openI>=0){closeSheet();}});
 /* ---- remember what the player has already seen, so new wins and newly-woken bosses get their moment ---- */
-var SEEN_KEY="ccmpQuestRev50MapSeen";
+var SEEN_KEY="ccmpQuestRev51MapSeen";
 function snapshot(){return {b:A.map(function(a,i){return beat(i)?1:0;}),r:A.map(function(a,i){return stateOf(i)==="ready"?1:0;}),c:crucRec().passed?1:0};}
 function loadSeen(){try{return JSON.parse(localStorage.getItem(SEEN_KEY)||"null");}catch(e){return null;}}
 function saveSeen(){try{localStorage.setItem(SEEN_KEY,JSON.stringify(snapshot()));}catch(e){}}
@@ -4024,7 +4024,7 @@ showMap(m?(+m[1])-1:-1);
 <button type="button" id="mReset">Clear this review's saved data</button>
 <a href="crucible.html" style="display:block;margin:4px 0;padding:7px;border:1px solid #3a3d63;border-radius:8px;color:#ffcf6a;text-decoration:none">Open the Crucible page directly</a>
 <p>Previewing never changes your real progress. Turning it on plays the moment the seventh land falls.</p></div></div><script>
-(function(){var RK="ccmpQuestRev50",b=document.getElementById("revBox"),t=document.getElementById("revBtn");
+(function(){var RK="ccmpQuestRev51",b=document.getElementById("revBox"),t=document.getElementById("revBtn");
 function close(){b.classList.remove("on");t.textContent="Mockup controls ▸";}
 t.onclick=function(e){e.stopPropagation();var on=!b.classList.contains("on");b.classList.toggle("on",on);t.textContent=on?"Mockup controls ▾":"Mockup controls ▸";};
 function prev(){try{return sessionStorage.getItem(RK+"PreviewAll")==="1";}catch(e){return false;}}
