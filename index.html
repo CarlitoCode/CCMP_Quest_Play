@@ -319,9 +319,111 @@ h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:.01em;color:#f6f2f
 .sndpop .tog input{width:18px;height:18px;accent-color:#ffcf6a}
 .sndpop .close{background:none;border:1px solid rgba(255,207,106,.35);color:#ffdf9e;border-radius:999px;padding:5px 12px;font:inherit;font-size:.8rem;cursor:pointer}
 .sndpop .note{font-size:.74rem;color:#a7acd2;margin:8px 0 0;line-height:1.4}
+
+/* ===== journey map ===== */
+#mq{--mq-bg:#0b0c18;--mq-gold:#ffcf6a;--mq-gold2:#c9a24a;--mq-mute:#9aa0c7;--mq-red:#ff6a5a;--mq-serif:Georgia,"Times New Roman",serif;position:relative;min-height:100vh;background:var(--mq-bg);color:#eceefb;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+body.mq-on .wrap{display:none}
+body.mq-on{background:#0b0c18}
+#mq .mq-top{position:sticky;top:0;z-index:20;background:linear-gradient(#0b0c18 70%,rgba(11,12,24,0));padding:12px 14px 18px;text-align:center}
+#mq .mq-sub{font-family:var(--mq-serif);letter-spacing:.3em;font-size:.72rem;color:var(--mq-gold);text-transform:uppercase}
+#mq .mq-top h1{font-family:var(--mq-serif);font-weight:400;font-size:1.35rem;margin:2px 0 6px}
+#mq .mq-chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+#mq .mq-chips span{font-size:.74rem;color:#d9dcf5;background:rgba(31,35,71,.85);border:1px solid #2c3166;border-radius:999px;padding:3px 10px}
+#mq .mq-chips b{color:var(--mq-gold);font-weight:600}
+#mq .mq-snd{position:absolute;top:12px;right:12px;z-index:3}
+#mq .mq-wrap{position:relative;width:min(100vw,560px);margin:0 auto;overflow-x:clip}
+#mq .mq-map{position:relative;width:100%}
+#mq svg.mq-terrain{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media (min-width:600px){#mq svg.mq-terrain{-webkit-mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent)}}
+#mq .mq-leg{fill:none;stroke-linecap:round}
+#mq .mq-leg.base{stroke:#2a2c48;stroke-width:5;stroke-dasharray:2 12}
+#mq .mq-leg.lit{stroke:var(--mq-gold);stroke-width:4;stroke-dasharray:14 10;filter:drop-shadow(0 0 4px rgba(255,207,106,.5))}
+#mq .mq-leg.lit.off{opacity:0}
+#mq .mq-node{position:absolute;transform:translate(-50%,calc(-52px * var(--k,1)));width:calc(10rem * var(--k,1));text-align:center;z-index:2}
+#mq .mq-medal{position:relative;width:calc(104px * var(--k,1));height:calc(104px * var(--k,1));margin:0 auto;border-radius:50%;padding:0;border:0;background:none;display:block;cursor:pointer}
+#mq .mq-img{position:absolute;inset:8%;border-radius:50%;background-size:cover;background-position:center;box-shadow:0 0 0 2px #0b0c18,0 6px 18px rgba(0,0,0,.6);transition:filter .8s}
+#mq .mq-medal svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+#mq .mq-ringbg{fill:none;stroke:rgba(255,255,255,.08);stroke-width:5}
+#mq .mq-ring{fill:none;stroke:var(--mq-gold);stroke-width:5;stroke-linecap:round;transition:stroke-dashoffset 1s ease}
+#mq .mq-badge{position:absolute;right:-2px;top:-2px;width:calc(34px * var(--k,1));height:calc(34px * var(--k,1));border-radius:50%;display:grid;place-items:center;background:#16182e;border:2px solid #3a3d63;font-size:16px;transition:all .5s}
+#mq .mq-lbl{display:inline-block;background:rgba(11,12,24,.82);border-radius:10px;padding:4px 8px 5px;margin-top:4px;box-shadow:0 0 12px 6px rgba(11,12,24,.6)}
+#mq .mq-name{font-family:var(--mq-serif);font-size:calc(.98rem * var(--k,1));text-shadow:0 2px 6px #000;line-height:1.2}
+#mq .mq-meta{font-size:calc(.68rem * var(--k,1));color:var(--mq-mute);margin-top:2px}
+#mq .mq-stat{font-size:calc(.72rem * var(--k,1));margin-top:3px;color:#d9dcf5}
+#mq .mq-node.locked .mq-img{filter:grayscale(1) brightness(.35) blur(1.5px)}
+#mq .mq-node.locked .mq-name,#mq .mq-node.locked .mq-stat,#mq .mq-node.locked .mq-badge{color:#6d7096}
+#mq .mq-node.ready .mq-badge{background:#3a0f12;border-color:var(--mq-red);color:#fff;animation:mqawake 1.6s infinite}
+@keyframes mqawake{0%{box-shadow:0 0 0 0 rgba(255,106,90,.7)}70%{box-shadow:0 0 0 14px rgba(255,106,90,0)}100%{box-shadow:0 0 0 0 rgba(255,106,90,0)}}
+#mq .mq-node.ready .mq-img{box-shadow:0 0 0 2px #0b0c18,0 0 22px 4px rgba(255,90,70,.55)}
+#mq .mq-node.cleared .mq-badge{background:#2b2410;border-color:var(--mq-gold);color:var(--mq-gold)}
+#mq .mq-node.cleared .mq-img{filter:saturate(.75) brightness(.85)}
+#mq .mq-node.current .mq-medal::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(255,207,106,.7);animation:mqbeacon 2.2s infinite}
+@keyframes mqbeacon{0%{transform:scale(.92);opacity:.9}100%{transform:scale(1.25);opacity:0}}
+#mq .mq-fog{position:absolute;transform:translate(-50%,-50%);width:calc(300px * var(--k,1));height:calc(230px * var(--k,1));pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,rgba(12,13,26,.92),rgba(12,13,26,.75) 55%,rgba(12,13,26,0));transition:opacity 1.6s ease;animation:mqdrift 9s ease-in-out infinite alternate}
+@keyframes mqdrift{from{transform:translate(-52%,-50%) scale(1)}to{transform:translate(-48%,-51%) scale(1.06)}}
+#mq .mq-fog.clear{opacity:0}
+#mq .mq-camp{position:absolute;transform:translate(-50%,-50%);text-align:center;width:calc(10rem * var(--k,1))}
+#mq .mq-ico{width:calc(62px * var(--k,1));height:calc(62px * var(--k,1));margin:0 auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#3a2e12,#16140c);border:2px solid var(--mq-gold2);font-size:28px}
+#mq .mq-sealed .mq-ico{background:radial-gradient(circle,#1d1a2e,#0d0c18);border-color:#3a3d63;color:#6d7096}
+/* monitors: the whole journey on one screen */
+body.mq-wide{overflow:hidden;height:100vh}
+html:has(body.mq-wide){font-size:clamp(15px,calc(8px + .45vw),21px)}
+body.mq-wide #mq{height:100vh;min-height:0}
+body.mq-wide #mq .mq-top{position:relative;padding-bottom:6px}
+body.mq-wide #mq svg.mq-terrain{-webkit-mask-image:radial-gradient(ellipse at center,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse at center,#000 62%,transparent 100%)}
+/* the land panel */
+.mq-scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
+.mq-scrim.on{opacity:1;pointer-events:auto}
+.mq-sheet{position:fixed;left:50%;bottom:0;width:min(100vw,560px);max-height:86vh;overflow:auto;transform:translate(-50%,105%);transition:transform .38s cubic-bezier(.2,.8,.2,1);z-index:41;color:#eceefb;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:linear-gradient(#1b1e3b,#121429);border:1px solid #33376a;border-bottom:0;border-radius:18px 18px 0 0;padding:0 0 calc(18px + env(safe-area-inset-bottom))}
+.mq-sheet.on{transform:translate(-50%,0)}
+.mq-sheet .mq-grab{width:44px;height:5px;border-radius:3px;background:#3a3d63;margin:8px auto}
+.mq-sheet .mq-close{position:absolute;top:10px;right:12px;z-index:2;width:34px;height:34px;border-radius:50%;border:1px solid #3a3d63;background:rgba(11,12,24,.75);color:#d9dcf5;font-size:18px;line-height:1}
+.mq-sheet .mq-hero{height:150px;background-size:cover;background-position:center;position:relative}
+.mq-sheet .mq-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(18,20,41,0) 40%,#141630)}
+.mq-sheet .mq-in{padding:0 16px}
+.mq-sheet .mq-area{font-family:Georgia,serif;letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;color:#ffcf6a;margin-top:-6px;position:relative}
+.mq-sheet h2{font-family:Georgia,serif;font-weight:400;font-size:1.3rem;margin:2px 0}
+.mq-sheet .mq-dom{font-size:.8rem;color:#9aa0c7}
+.mq-sheet .mq-wren{display:flex;gap:10px;align-items:flex-start;background:#1f2347;border:1px solid #33376a;border-radius:12px;padding:10px 12px;margin:12px 0;font-size:.95rem;line-height:1.45}
+.mq-sheet .mq-av{width:34px;height:34px;flex:none;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffe3a1,#c98a3a)}
+.mq-sheet .mq-wren small{display:block;font-family:Georgia,serif;letter-spacing:.15em;text-transform:uppercase;color:#ffcf6a;font-size:.66rem}
+.mq-sheet .mq-les{list-style:none;margin:0;padding:0}
+.mq-sheet .mq-les button{display:flex;gap:10px;align-items:center;width:100%;padding:9px 2px;border:0;border-top:1px solid #262a52;background:none;color:#d9dcf5;font-size:.92rem;text-align:left;cursor:pointer}
+.mq-sheet .mq-les button:hover{background:rgba(255,255,255,.03)}
+.mq-sheet .mq-les i{width:26px;height:26px;flex:none;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:.8rem;border:1.5px solid #3a3d63;color:#9aa0c7}
+.mq-sheet .mq-les .done{color:#b8bce0}.mq-sheet .mq-les .done i{background:#ffcf6a;border-color:#ffcf6a;color:#1a1530}
+.mq-sheet .mq-les .next{color:#fff}.mq-sheet .mq-les .next i{border-color:#ffcf6a;color:#ffcf6a}
+.mq-sheet .mq-boss{margin:12px 0;border-radius:14px;padding:12px;display:flex;gap:12px;align-items:center;border:1px solid #33376a;background:#191b36}
+.mq-sheet .mq-boss .mq-bi{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:20px;background:#121429;border:2px solid #3a3d63}
+.mq-sheet .mq-boss b{font-family:Georgia,serif;font-weight:400;font-size:1.02rem;display:block}
+.mq-sheet .mq-boss span{font-size:.8rem;color:#9aa0c7}
+.mq-sheet .mq-boss.ready{border-color:#ff6a5a;background:linear-gradient(90deg,#2a0f14,#191b36)}
+.mq-sheet .mq-boss.ready .mq-bi{border-color:#ff6a5a;animation:mqawake 1.6s infinite}
+.mq-sheet .mq-boss.cleared .mq-bi{border-color:#ffcf6a;color:#ffcf6a}
+.mq-sheet .mq-cta{display:block;width:100%;border:0;border-radius:12px;padding:13px;font-weight:700;font-size:1rem;margin-top:8px;background:#ffcf6a;color:#1a1530;cursor:pointer}
+.mq-sheet .mq-cta.red{background:linear-gradient(#ff7a5e,#d8443a);color:#fff}
+.mq-sheet .mq-cta.ghost{background:none;border:1px solid #3a3d63;color:#d9dcf5;font-weight:600}
+body.mq-wide .mq-sheet{left:auto;right:0;top:0;bottom:0;width:min(460px,40vw);max-height:none;height:100vh;border-radius:18px 0 0 18px;border:1px solid #33376a;border-right:0;transform:translateX(105%)}
+body.mq-wide .mq-sheet.on{transform:translateX(0)}
+body.mq-wide .mq-sheet .mq-grab{display:none}
+body.mq-wide .mq-sheet .mq-hero{height:190px}
+body.mq-wide .mq-scrim.on{background:rgba(0,0,0,.35)}
+.mq-toast{position:fixed;left:50%;top:118px;transform:translate(-50%,-20px);opacity:0;z-index:50;background:#2b2410;border:1px solid #ffcf6a;color:#ffcf6a;border-radius:999px;padding:8px 16px;font-family:Georgia,serif;font-size:.95rem;transition:all .4s;pointer-events:none;text-align:center;max-width:90vw}
+.mq-toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){#mq .mq-fog,#mq .mq-node.current .mq-medal::after,#mq .mq-node.ready .mq-badge,.mq-sheet .mq-boss.ready .mq-bi{animation:none}}
 </style>
 </head>
 <body>
+<section id="mq" class="hidden" aria-label="Journey map">
+  <div class="mq-top" id="mqTop"><button class="sndbtn mq-snd" type="button" aria-label="Sound settings"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" fill="currentColor"/><path class="w1" d="M15.2 9.2a4 4 0 0 1 0 5.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="w2" d="M17.6 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="x" d="M15.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <div class="mq-sub">CCMP Quest</div><h1>The Road to the Crucible</h1>
+    <div class="mq-chips"><span><b id="mqFreed">0</b> of 7 lands freed</span><span><b id="mqLes">0</b> of <i id="mqTot" style="font-style:normal">47</i> lessons</span></div></div>
+  <div class="mq-wrap" id="mqWrap"><div class="mq-map" id="mqMap"></div></div>
+</section>
+<div class="mq-scrim" id="mqScrim"></div>
+<div class="mq-sheet" id="mqSheet" role="dialog" aria-modal="true" aria-label="Land"></div>
+<div class="mq-toast" id="mqToast" role="status" aria-live="polite"></div>
 <div class="wrap">
 
 <!-- TITLE -->
@@ -3718,6 +3820,143 @@ document.addEventListener("click",function(ev){
   S.addEventListener("change",function(){sfx("ui_select");});
   X.addEventListener("change",function(){SND.setVol("mute",X.checked);paint();});
   paint();
+})();
+
+/* ================= the journey map (home screen) ================= */
+(function(){
+var A=[
+ {land:"Cinderfall Ruins",tint:"#ff6a2a",dom:"§1–4 · Terms, roles and core concepts",short:"§1–4 · Terms and roles",wren:"A keep of scorched stone, where the first words of our craft were carved. Ashveil guards them jealously."},
+ {land:"The Veilmere",tint:"#7fb4ff",dom:"§5.1 · Evaluate · 34% of the exam",short:"§5.1 · Evaluate",wren:"A lake of mist that never lifts. Nothing crosses unseen. The Seer reads every face for readiness, and every weakness too."},
+ {land:"The Banner Marches",tint:"#d6463a",dom:"§5.2 · Strategy · 15% of the exam",short:"§5.2 · Strategy",wren:"Old battlefields where torn banners still stand in rows. Here every campaign is won or lost before the first march."},
+ {land:"The Unfinished Spire",tint:"#b9b2a2",dom:"§5.3 · Plan · 21% of the exam",short:"§5.3 · Plan",wren:"A tower that has been rising for a thousand years and is never done. Its builder keeps plans for every stone."},
+ {land:"The Gearwound Keep",tint:"#d39a4a",dom:"§5.4 · Execute · 18% of the exam",short:"§5.4 · Execute",wren:"Iron halls where great gears turn and every bell keeps time. The Warden marks each task the moment it slips."},
+ {land:"The Lanternford",tint:"#4fc2b0",dom:"§5.5 · Close · 7% of the exam",short:"§5.5 · Close",wren:"A black river lit by drifting lanterns. Every effort must end somewhere, and the Ferryman takes his toll at the crossing."},
+ {land:"The Hollow Tribunal",tint:"#b48cff",dom:"Code of Ethics · 4.5% of the exam",short:"Code of Ethics",wren:"A ruined court where five oath-candles still burn. Its judge broke every vow he swore. Our duties are judged here."}];
+var PORT={W:400,H:2380,START:[200,2290],P:[[118,2060],[284,1800],[112,1540],[288,1280],[114,1020],[286,760],[128,500]],END:[262,220]};
+var LAND={W:1600,H:860,START:[96,742],P:[[250,520],[430,270],[610,540],[790,280],[970,550],[1150,290],[1330,540]],END:[1505,300]};
+var W,H,START,P,END,WIDE=false,BUILT=null,openI=-1;
+function q(id){return document.getElementById(id);}
+function bossName(i){var b=LV[i].boss||"";return b.charAt(0).toUpperCase()+b.slice(1);}
+function nLes(i){return LV[i].lessons.length;}
+function doneArr(i){try{var a=JSON.parse(localStorage.getItem(LV[i].done)||"[]");return Array.isArray(a)?a:[];}catch(e){return [];}}
+function doneN(i){var a=doneArr(i),n=0;for(var k=0;k<nLes(i);k++)if(a[k])n++;return n;}
+function best(i){try{return parseInt(localStorage.getItem(LV[i].best)||"0",10)||0;}catch(e){return 0;}}
+function beat(i){return best(i)>0;}
+function isOpen(i){return i===0||beat(i-1)||beat(i)||doneN(i)>0;}   // players who already began a later land keep it
+function stateOf(i){return !isOpen(i)?"locked":beat(i)?"cleared":doneN(i)>=nLes(i)?"ready":"open";}
+function current(){for(var i=0;i<7;i++)if(!beat(i))return isOpen(i)?i:-1;return 7;}
+function nextLesson(i){var a=doneArr(i);for(var k=0;k<nLes(i);k++)if(!a[k])return k;return 0;}
+function chord(){try{SND.uiSet("new");SND.play("unlock");SND.uiSet("q");}catch(e){}}
+function msfx(n){try{SND.play(n);}catch(e){}}
+function pickLayout(){WIDE=window.innerWidth>=900&&window.innerWidth/window.innerHeight>=1.15;var L=WIDE?LAND:PORT;W=L.W;H=L.H;START=L.START;P=L.P;END=L.END;}
+function sizeMap(){var m=q("mqMap"),wr=q("mqWrap");
+  if(WIDE){var top=q("mqTop").offsetHeight,avH=window.innerHeight-top-8,avW=window.innerWidth-24,w=Math.min(avW,avH*W/H),mh=w*H/W;
+    wr.style.width=w+"px";wr.style.marginTop=Math.max(0,(avH-mh)/2)+"px";m.style.height=mh+"px";m.style.paddingBottom="0";m.style.setProperty("--k",Math.max(.86,Math.min(1.4,w/1400)).toFixed(3));}
+  else{wr.style.width="";wr.style.marginTop="";m.style.height="0";m.style.paddingBottom=(H/W*100)+"%";m.style.setProperty("--k",1);}}
+function legPath(a,b){var s=b[0]>a[0]?1:-1;
+  if(WIDE)return "M"+a[0]+" "+a[1]+" C"+(a[0]+120)+" "+a[1]+" "+(b[0]-120)+" "+b[1]+" "+b[0]+" "+b[1];
+  return "M"+a[0]+" "+a[1]+" C"+(a[0]+s*15)+" "+(a[1]-150)+" "+(b[0]-s*165)+" "+(b[1]+6)+" "+b[0]+" "+b[1];}
+var MARKS=[
+ function(x,y){var s="";for(var k=0;k<6;k++)s+='<circle cx="'+(x+80+k*9)+'" cy="'+(y-50+((k*37)%30))+'" r="1.6" fill="#ff8a3a" opacity=".55"/>';return s+'<path d="M'+(x+70)+' '+(y+40)+'l10-26 8 14 9-22 9 34z" fill="#2a1712" stroke="#5a2a18"/>';},
+ function(x,y){var s="";for(var k=0;k<7;k++)s+='<path d="M'+(x-120+k*7)+' '+(y+30)+'q2-20 '+(4-k%3)+'-34" stroke="#5f7fa8" stroke-width="1.2" fill="none" opacity=".5"/>';return s+'<ellipse cx="'+(x-100)+'" cy="'+(y+34)+'" rx="44" ry="7" fill="#22344f" opacity=".6"/>';},
+ function(x,y){var s="";for(var k=0;k<3;k++)s+='<path d="M'+(x+78+k*22)+' '+(y+38)+'v-56l14 6-14 6" stroke="#6a3030" stroke-width="1.6" fill="#4a1c1c"/>';return s;},
+ function(x,y){var s="";for(var k=0;k<3;k++)s+='<rect x="'+(x-125+k*18)+'" y="'+(y-20-k*14)+'" width="9" height="'+(58+k*14)+'" fill="#2c2b30" stroke="#55525c"/>';return s;},
+ function(x,y){return '<circle cx="'+(x+102)+'" cy="'+(y-10)+'" r="20" fill="none" stroke="#7a5a2a" stroke-width="5" stroke-dasharray="5 4"/><circle cx="'+(x+130)+'" cy="'+(y+20)+'" r="12" fill="none" stroke="#7a5a2a" stroke-width="4" stroke-dasharray="4 3"/>';},
+ function(x,y){var s='<path d="M'+(x-170)+' '+(y+44)+'q60-16 120 0t120 0" stroke="#1f5a55" stroke-width="10" fill="none" opacity=".55"/>';for(var k=0;k<4;k++)s+='<circle cx="'+(x-150+k*34)+'" cy="'+(y+30-(k%2)*8)+'" r="3" fill="#ffd27a" opacity=".7"/>';return s;},
+ function(x,y){var s="";for(var k=0;k<5;k++)s+='<rect x="'+(x+76+k*12)+'" y="'+(y+10-(k%2)*6)+'" width="5" height="18" fill="#3a3046"/><circle cx="'+(x+78.5+k*12)+'" cy="'+(y+6-(k%2)*6)+'" r="2.4" fill="#ffcf6a" opacity=".8"/>';return s;}];
+function build(){
+  pickLayout();sizeMap();BUILT=WIDE;var m=q("mqMap");
+  var pts=[START].concat(P).concat([END]),svg='<svg class="mq-terrain" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true"><defs>';
+  A.forEach(function(a,i){svg+='<radialGradient id="mqg'+i+'"><stop offset="0" stop-color="'+a.tint+'" stop-opacity=".38"/><stop offset="1" stop-color="'+a.tint+'" stop-opacity="0"/></radialGradient>';});
+  svg+='<pattern id="mqgrain" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".6" fill="#ffffff" opacity=".035"/></pattern></defs><rect width="'+W+'" height="'+H+'" fill="url(#mqgrain)"/>';
+  A.forEach(function(a,i){svg+='<ellipse id="mqt'+i+'" cx="'+P[i][0]+'" cy="'+P[i][1]+'" rx="190" ry="150" fill="url(#mqg'+i+')"/>';});
+  A.forEach(function(a,i){var up=P[i][1]<450;svg+='<g id="mqk'+i+'">'+(WIDE?MARKS[i](P[i][0]-100,P[i][1]+(up?-150:-170)):MARKS[i](P[i][0],P[i][1]))+'</g>';});
+  for(var i=0;i<pts.length-1;i++){var d=legPath(pts[i],pts[i+1]);svg+='<path class="mq-leg base" d="'+d+'"/><path class="mq-leg lit" id="mqleg'+i+'" d="'+d+'"/>';}
+  svg+='</svg>';
+  function pos(p){return 'left:'+(p[0]/W*100)+'%;top:'+(p[1]/H*100)+'%';}
+  var h=svg+'<div class="mq-camp" style="'+pos(START)+'"><div class="mq-ico">🕯</div><div class="mq-name">Wren\'s Archive</div><div class="mq-meta">Where every journey begins</div></div>';
+  A.forEach(function(a,i){
+    h+='<div class="mq-fog" id="mqfog'+i+'" style="'+pos(P[i])+'"></div>';
+    h+='<div class="mq-node" id="mqn'+i+'" style="'+pos(P[i])+'"><button class="mq-medal" type="button" data-i="'+i+'" aria-label="'+a.land+'"><div class="mq-img" style="background-image:url('+LV[i].img+')"></div>'+
+      '<svg viewBox="0 0 104 104" aria-hidden="true"><circle class="mq-ringbg" cx="52" cy="52" r="48"/><circle class="mq-ring" id="mqr'+i+'" cx="52" cy="52" r="48" stroke-dasharray="301.6" stroke-dashoffset="301.6"/></svg><div class="mq-badge" id="mqb'+i+'"></div></button>'+
+      '<div class="mq-lbl"><div class="mq-name">'+a.land+'</div><div class="mq-meta">'+(i+1)+' · '+a.short+'</div><div class="mq-stat" id="mqs'+i+'"></div></div></div>';});
+  h+='<div class="mq-fog" id="mqfog7" style="'+pos(END)+'"></div><div class="mq-camp mq-sealed" style="'+pos(END)+'"><div class="mq-ico">✦</div><div class="mq-name" style="color:#8f92b8">The Crucible</div><div class="mq-meta">Sealed: the final trial</div></div>';
+  m.innerHTML=h;
+  for(var j=0;j<8;j++){var p=q("mqleg"+j);p._len=p.getTotalLength();}
+}
+function paint(hold){
+  var les=0,tot=0,freed=0,cur=current();
+  A.forEach(function(a,i){
+    var st=i===hold?"locked":stateOf(i),n=nLes(i),d=doneN(i);q("mqn"+i).className="mq-node "+st+(i===cur&&st!=="locked"?" current":"");
+    les+=d;tot+=n;if(beat(i))freed++;
+    q("mqr"+i).style.strokeDashoffset=String(301.6*(1-Math.min(1,d/n)));
+    var b=q("mqb"+i);b.textContent=st==="locked"?"🔒":st==="cleared"?"✓":st==="ready"?"!":"";b.style.visibility=st==="open"?"hidden":"visible";
+    q("mqs"+i).textContent=st==="locked"?"Shrouded":st==="cleared"?"Freed · "+bossName(i)+" defeated":st==="ready"?bossName(i)+" awaits":"Lessons "+d+" of "+n;
+    if(i!==hold)q("mqfog"+i).classList.toggle("clear",st!=="locked");
+    q("mqt"+i).style.opacity=st==="locked"?.25:1;q("mqk"+i).style.opacity=st==="locked"?.25:.9;
+  });
+  if(hold!==7)q("mqfog7").classList.toggle("clear",beat(6));
+  for(var j=0;j<8;j++){var lit=q("mqleg"+j),on=(j===0||beat(j-1))&&j!==hold;if(!lit._anim)lit.classList.toggle("off",!on);}
+  q("mqFreed").textContent=freed;q("mqLes").textContent=les;q("mqTot").textContent=tot;
+}
+function openTrail(j,done){
+  var p=q("mqleg"+(j+1)),len=p._len||600;p._anim=true;p.classList.remove("off");p.style.strokeDasharray=len+" "+len;p.style.strokeDashoffset=String(len);
+  p.getBoundingClientRect();p.style.transition="stroke-dashoffset 1.8s ease-in-out";p.style.strokeDashoffset="0";
+  setTimeout(function(){p.style.transition="";p.style.strokeDasharray="14 10";p.style.strokeDashoffset="0";p._anim=false;var f=q("mqfog"+(j+1));if(f)f.classList.add("clear");chord();if(done)done();},1850);
+}
+function scrollToNode(i,smooth){if(WIDE)return;var t=i>=7?END:(i<0?START:P[i]),m=q("mqMap"),r=m.getBoundingClientRect(),y=window.scrollY+r.top+t[1]/H*r.height-window.innerHeight*.45;window.scrollTo({top:Math.max(0,y),behavior:smooth?"smooth":"auto"});}
+function toast(t){var e=q("mqToast");e.textContent=t;e.classList.add("on");clearTimeout(toast.k);toast.k=setTimeout(function(){e.classList.remove("on");},2800);}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+/* ---- the land panel ---- */
+function sheet(i){openI=i;var a=A[i],st=stateOf(i),s=q("mqSheet"),d=doneArr(i),nx=nextLesson(i),n=nLes(i),dn=doneN(i),B=bossName(i);
+  var h='<div class="mq-grab"></div><button class="mq-close" type="button" data-act="close" aria-label="Back to the map">✕</button><div class="mq-hero" style="background-image:url('+LV[i].img+')"></div><div class="mq-in">';
+  h+='<div class="mq-area">'+a.land+'</div><h2>'+esc(LV[i].h1.replace(/&[a-z]+;/g,""))+'</h2><div class="mq-dom">'+a.dom+'</div>';
+  h+='<div class="mq-wren"><div class="mq-av"></div><div><small>Wren, the Archivist</small>'+(st==="cleared"?"You freed this land. Come back whenever you want to review, or face "+LV[i].boss+" again for a better score.":st==="ready"?"You've learned all I can teach here. "+B+" stirs. Face "+LV[i].boss+" when you're ready.":dn?"Welcome back. Your next lesson is <b>"+esc(LV[i].lessons[nx].title)+"</b>.":a.wren+" Learn with me first; "+LV[i].boss+" won't wake until you have.")+'</div></div>';
+  h+='<div class="mq-les">';LV[i].lessons.forEach(function(l,k){var c=d[k]?"done":(k===nx&&st==="open"?"next":"");h+='<button type="button" class="'+c+'" data-les="'+k+'"><i>'+(d[k]?"✓":k+1)+'</i><span>'+esc(l.title)+'</span></button>';});h+='</div>';
+  var bc=st==="cleared"?"cleared":st==="ready"?"ready":"",bs=best(i);
+  h+='<div class="mq-boss '+bc+'"><div class="mq-bi">'+(st==="cleared"?"✓":st==="ready"?"⚔":"🔒")+'</div><div><b>'+(st==="cleared"?B+" defeated":st==="ready"?B+" awaits":B+" sleeps")+'</b><span>'+(st==="cleared"?"Best score on this device: "+bs+" XP":st==="ready"?"Boss fight · tests every lesson in "+a.land:"Finish all "+n+" lessons to wake "+LV[i].boss+" ("+dn+" of "+n+" done)")+'</span></div></div>';
+  if(st==="ready")h+='<button class="mq-cta red" type="button" data-act="fight">'+esc(LV[i].face)+'</button>';
+  else if(st==="cleared")h+='<button class="mq-cta ghost" type="button" data-act="fight">'+esc(LV[i].face)+' again</button>';
+  else h+='<button class="mq-cta" type="button" data-act="learn">'+(dn?"Continue: Lesson "+(nx+1):"Begin with Wren")+'</button>';
+  h+='</div>';s.innerHTML=h;q("mqScrim").classList.add("on");s.classList.add("on");s.scrollTop=0;try{localStorage.setItem("ccmpQuestLevel",String(i));}catch(e){}}
+function closeSheet(){q("mqSheet").classList.remove("on");q("mqScrim").classList.remove("on");openI=-1;}
+q("mqScrim").addEventListener("click",function(){msfx("ui_back");closeSheet();});
+q("mqSheet").addEventListener("click",function(e){var b=e.target.closest("[data-act],[data-les]");if(!b)return;var i=openI;if(i<0)return;
+  if(b.dataset.act==="close"){msfx("ui_back");closeSheet();return;}
+  if(b.dataset.les!=null){msfx("ui_open");var k=+b.dataset.les;closeSheet();setLevel(i,true);openLesson(k);return;}
+  if(b.dataset.act==="learn"){msfx("ui_open");closeSheet();setLevel(i,true);openLesson(nextLesson(i));return;}
+  if(b.dataset.act==="fight"){msfx("ui_confirm");setLevel(i,true);setTimeout(goBoss,120);}});
+q("mqMap").addEventListener("click",function(e){var b=e.target.closest(".mq-medal");if(!b)return;var i=+b.dataset.i;
+  if(stateOf(i)==="locked"){msfx("ui_back");toast("Shrouded. Defeat "+LV[i-1].boss+" to open the road.");var n=q("mqn"+i);if(n.animate)n.animate([{marginLeft:"0px"},{marginLeft:"6px"},{marginLeft:"-6px"},{marginLeft:"0px"}],{duration:320});return;}
+  msfx("ui_open");sheet(i);});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&openI>=0){closeSheet();}});
+/* ---- remember what the player has already seen, so new wins and newly-woken bosses get their moment ---- */
+var SEEN_KEY="ccmpQuestMapSeen";
+function snapshot(){return {b:A.map(function(a,i){return beat(i)?1:0;}),r:A.map(function(a,i){return stateOf(i)==="ready"?1:0;})};}
+function loadSeen(){try{return JSON.parse(localStorage.getItem(SEEN_KEY)||"null");}catch(e){return null;}}
+function saveSeen(){try{localStorage.setItem(SEEN_KEY,JSON.stringify(snapshot()));}catch(e){}}
+function celebrate(){
+  var seen=loadSeen(),now=snapshot();if(!seen){saveSeen();return false;}
+  var won=-1;for(var i=0;i<7;i++)if(now.b[i]&&!seen.b[i])won=i;
+  var woke=-1;for(var k=0;k<7;k++)if(now.r[k]&&!seen.r[k])woke=k;
+  saveSeen();
+  if(won>=0){var i2=won;paint(i2+1);toast(A[i2].land+" is freed");
+    setTimeout(function(){scrollToNode(i2+1,true);setTimeout(function(){if(i2===6)q("mqfog7").classList.remove("clear");openTrail(i2,function(){paint();toast(i2<6?"The road to "+A[i2+1].land+" is open":"Every land is free. The Crucible stirs…");});},WIDE?0:500);},WIDE?700:1200);return true;}
+  if(woke>=0){setTimeout(function(){chord();toast(bossName(woke)+" stirs…");},500);}
+  return false;
+}
+/* ---- the map is home: every way back to the menu lands here ---- */
+var _views=views;views=function(id){if(id!=="mq"){q("mq").classList.add("hidden");document.body.classList.remove("mq-on","mq-wide");closeSheet();}_views(id);};
+function showMap(openLand){
+  _views("__none__");q("mq").classList.remove("hidden");document.body.classList.add("mq-on");
+  pickLayout();document.body.classList.toggle("mq-wide",WIDE);if(BUILT!==WIDE||!q("mqleg0"))build();else sizeMap();
+  paint();var moved=celebrate();
+  if(!moved)setTimeout(function(){scrollToNode(openLand>=0?openLand:current(),false);if(openLand>=0&&stateOf(openLand)!=="locked")sheet(openLand);},30);
+}
+showTitle=function(){showMap(CUR);};
+window.addEventListener("resize",function(){if(q("mq").classList.contains("hidden"))return;clearTimeout(showMap.rz);showMap.rz=setTimeout(function(){pickLayout();document.body.classList.toggle("mq-wide",WIDE);if(BUILT!==WIDE){build();paint();}else sizeMap();},150);});
+var m=/[?&]lv=(\d)/.exec(location.search);
+showMap(m?(+m[1])-1:-1);
 })();
 })();
 </script>
