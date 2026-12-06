@@ -365,6 +365,15 @@ body.mq-on{background:#0b0c18}
 #mq .mq-camp{position:absolute;transform:translate(-50%,-50%);text-align:center;width:calc(10rem * var(--k,1))}
 #mq .mq-ico{width:calc(62px * var(--k,1));height:calc(62px * var(--k,1));margin:0 auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#3a2e12,#16140c);border:2px solid var(--mq-gold2);font-size:28px}
 #mq .mq-sealed .mq-ico{background:radial-gradient(circle,#1d1a2e,#0d0c18);border-color:#3a3d63;color:#6d7096}
+#mq .mq-end{border:0;background:none;padding:0;color:inherit;font:inherit;cursor:pointer;z-index:2}
+#mq .mq-end .mq-ico{transition:background .8s,border-color .8s,color .8s,box-shadow .8s}
+#mq .mq-end.mq-sealed .mq-name{color:#8f92b8}
+#mq .mq-end.open .mq-ico{background:radial-gradient(circle,#ffd98a 0%,#ff7a2a 38%,#5a1608 80%);border-color:#ffb347;color:#fff6dc;box-shadow:0 0 24px 6px rgba(255,122,42,.55);animation:mqcore 2.4s ease-in-out infinite}
+@keyframes mqcore{50%{box-shadow:0 0 36px 12px rgba(255,122,42,.75);transform:scale(1.06)}}
+#mq .mq-end.open .mq-meta{color:#ffcf6a}
+#mq .mq-end.broken .mq-ico{background:radial-gradient(circle,#3a2e12,#16140c);border-color:var(--mq-gold);color:var(--mq-gold);box-shadow:0 0 16px rgba(255,207,106,.45)}
+.mq-sheet .mq-hero.mq-chero{background:radial-gradient(circle at 50% 62%,#fff6dc 0,#ffd98a 5%,#ff7a2a 13%,#7a1e10 26%,rgba(20,22,48,0) 46%),radial-gradient(ellipse at 50% 100%,#2a1430,#141630 70%)}
+@media (prefers-reduced-motion:reduce){#mq .mq-end.open .mq-ico{animation:none}}
 /* monitors: the whole journey on one screen */
 body.mq-wide{overflow:hidden;height:100vh}
 html:has(body.mq-wide){font-size:clamp(15px,calc(8px + .45vw),21px)}
@@ -3845,6 +3854,24 @@ function beat(i){return best(i)>0;}
 function isOpen(i){return i===0||beat(i-1)||beat(i)||doneN(i)>0;}   // players who already began a later land keep it
 function stateOf(i){return !isOpen(i)?"locked":beat(i)?"cleared":doneN(i)>=nLes(i)?"ready":"open";}
 function current(){for(var i=0;i<7;i++)if(!beat(i))return isOpen(i)?i:-1;return 7;}
+/* ---- the Crucible: sealed until all seven lands are free ---- */
+var CK="ccmpQuestCrucible";
+function crucRec(){try{return JSON.parse(localStorage.getItem(CK)||"null")||{};}catch(e){return {};}}
+function crucRun(){try{var r=JSON.parse(localStorage.getItem(CK+"Run")||"null");return r&&r.items&&r.end>Date.now()?r:null;}catch(e){return null;}}
+function freedCount(){var n=0;for(var i=0;i<7;i++)if(beat(i))n++;return n;}
+function crucState(){return freedCount()<7?"sealed":crucRec().passed?"broken":"open";}
+function paintCruc(hold){var st=hold===7?"sealed":crucState(),e=q("mqEnd"),r=crucRec();if(!e)return;
+  e.className="mq-camp mq-end "+(st==="sealed"?"mq-sealed":st);
+  q("mqEndMeta").textContent=st==="sealed"?"Chained · "+freedCount()+" of 7 chains broken":st==="broken"?"Defeated · best "+r.best+"%":crucRun()?"A trial is in progress":"Unbound · the final trial";}
+function crucSheet(){openI=7;var st=crucState(),r=crucRec(),runs=r.runs||[],last=runs[runs.length-1],run=crucRun(),s=q("mqSheet");
+  var h='<div class="mq-grab"></div><button class="mq-close" type="button" data-act="close" aria-label="Back to the map">✕</button><div class="mq-hero mq-chero"></div><div class="mq-in">';
+  h+='<div class="mq-area">The final trial</div><h2>The Crucible</h2><div class="mq-dom">Every domain, the core concepts and the Code of Ethics · exam conditions</div>';
+  h+='<div class="mq-wren"><div class="mq-av"></div><div><small>Wren, the Archivist</small>'+(run?"Your trial is still running, and so is the clock. Go back in and finish it.":st==="broken"?"You brought the Sentinel down. Come back before exam day to keep it down. The mix changes every time.":runs.length?"Your last attempt scored "+last.p+"%. The pass mark is 75%. Your misses will come back first.":"Each boss you defeated was a jailer, and each held a chain. You've broken all seven. The Faceless Sentinel is awake, and it is coming.")+'</div></div>';
+  h+='<div class="mq-boss '+(st==="broken"?"cleared":"ready")+'"><div class="mq-bi">'+(st==="broken"?"✦":"⚔")+'</div><div><b>'+(st==="broken"?"The Sentinel has fallen":"The Faceless Sentinel is unbound")+'</b><span>'+(runs.length?"Best "+r.best+"% · "+runs.length+" run"+(runs.length>1?"s":""):"30, 75 or 150 questions · 72 seconds each · pass at 75%")+'</span></div></div>';
+  h+='<button class="mq-cta '+(st==="broken"&&!run?"ghost":"red")+'" type="button" data-act="crucible">'+(run?"Resume your trial":st==="broken"?"Enter the Crucible again":"Enter the Crucible")+'</button></div>';
+  s.innerHTML=h;q("mqScrim").classList.add("on");s.classList.add("on");s.scrollTop=0;}
+function crucClick(){if(crucState()==="sealed"){msfx("ui_back");toast("Chained. Defeat all seven bosses to break its chains ("+freedCount()+" of 7).");var e=q("mqEnd");if(e.animate)e.animate([{marginLeft:"0px"},{marginLeft:"6px"},{marginLeft:"-6px"},{marginLeft:"0px"}],{duration:320});return;}
+  msfx("ui_open");crucSheet();}
 function nextLesson(i){var a=doneArr(i);for(var k=0;k<nLes(i);k++)if(!a[k])return k;return 0;}
 function chord(){try{SND.uiSet("new");SND.play("unlock");SND.uiSet("q");}catch(e){}}
 function msfx(n){try{SND.play(n);}catch(e){}}
@@ -3880,7 +3907,7 @@ function build(){
     h+='<div class="mq-node" id="mqn'+i+'" style="'+pos(P[i])+'"><button class="mq-medal" type="button" data-i="'+i+'" aria-label="'+a.land+'"><div class="mq-img" style="background-image:url('+LV[i].img+')"></div>'+
       '<svg viewBox="0 0 104 104" aria-hidden="true"><circle class="mq-ringbg" cx="52" cy="52" r="48"/><circle class="mq-ring" id="mqr'+i+'" cx="52" cy="52" r="48" stroke-dasharray="301.6" stroke-dashoffset="301.6"/></svg><div class="mq-badge" id="mqb'+i+'"></div></button>'+
       '<div class="mq-lbl"><div class="mq-name">'+a.land+'</div><div class="mq-meta">'+(i+1)+' · '+a.short+'</div><div class="mq-stat" id="mqs'+i+'"></div></div></div>';});
-  h+='<div class="mq-fog" id="mqfog7" style="'+pos(END)+'"></div><div class="mq-camp mq-sealed" style="'+pos(END)+'"><div class="mq-ico">✦</div><div class="mq-name" style="color:#8f92b8">The Crucible</div><div class="mq-meta">Sealed: the final trial</div></div>';
+  h+='<div class="mq-fog" id="mqfog7" style="'+pos(END)+'"></div><button type="button" class="mq-camp mq-end mq-sealed" id="mqEnd" style="'+pos(END)+'" aria-label="The Crucible"><div class="mq-ico">✦</div><div class="mq-name">The Crucible</div><div class="mq-meta" id="mqEndMeta">Sealed: the final trial</div></button>';
   m.innerHTML=h;
   for(var j=0;j<8;j++){var p=q("mqleg"+j);p._len=p.getTotalLength();}
 }
@@ -3897,6 +3924,7 @@ function paint(hold){
   });
   if(hold!==7)q("mqfog7").classList.toggle("clear",beat(6));
   for(var j=0;j<8;j++){var lit=q("mqleg"+j),on=(j===0||beat(j-1))&&j!==hold;if(!lit._anim)lit.classList.toggle("off",!on);}
+  paintCruc(hold);
   q("mqFreed").textContent=freed;q("mqLes").textContent=les;q("mqTot").textContent=tot;
 }
 function openTrail(j,done){
@@ -3923,16 +3951,17 @@ function closeSheet(){q("mqSheet").classList.remove("on");q("mqScrim").classList
 q("mqScrim").addEventListener("click",function(){msfx("ui_back");closeSheet();});
 q("mqSheet").addEventListener("click",function(e){var b=e.target.closest("[data-act],[data-les]");if(!b)return;var i=openI;if(i<0)return;
   if(b.dataset.act==="close"){msfx("ui_back");closeSheet();return;}
+  if(b.dataset.act==="crucible"){msfx("ui_confirm");setTimeout(function(){location.href="crucible.html";},120);return;}
   if(b.dataset.les!=null){msfx("ui_open");var k=+b.dataset.les;closeSheet();setLevel(i,true);openLesson(k);return;}
   if(b.dataset.act==="learn"){msfx("ui_open");closeSheet();setLevel(i,true);openLesson(nextLesson(i));return;}
   if(b.dataset.act==="fight"){msfx("ui_confirm");setLevel(i,true);setTimeout(goBoss,120);}});
-q("mqMap").addEventListener("click",function(e){var b=e.target.closest(".mq-medal");if(!b)return;var i=+b.dataset.i;
+q("mqMap").addEventListener("click",function(e){if(e.target.closest("#mqEnd")){crucClick();return;}var b=e.target.closest(".mq-medal");if(!b)return;var i=+b.dataset.i;
   if(stateOf(i)==="locked"){msfx("ui_back");toast("Shrouded. Defeat "+LV[i-1].boss+" to open the road.");var n=q("mqn"+i);if(n.animate)n.animate([{marginLeft:"0px"},{marginLeft:"6px"},{marginLeft:"-6px"},{marginLeft:"0px"}],{duration:320});return;}
   msfx("ui_open");sheet(i);});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&openI>=0){closeSheet();}});
 /* ---- remember what the player has already seen, so new wins and newly-woken bosses get their moment ---- */
 var SEEN_KEY="ccmpQuestMapSeen";
-function snapshot(){return {b:A.map(function(a,i){return beat(i)?1:0;}),r:A.map(function(a,i){return stateOf(i)==="ready"?1:0;})};}
+function snapshot(){return {b:A.map(function(a,i){return beat(i)?1:0;}),r:A.map(function(a,i){return stateOf(i)==="ready"?1:0;}),c:crucRec().passed?1:0};}
 function loadSeen(){try{return JSON.parse(localStorage.getItem(SEEN_KEY)||"null");}catch(e){return null;}}
 function saveSeen(){try{localStorage.setItem(SEEN_KEY,JSON.stringify(snapshot()));}catch(e){}}
 function celebrate(){
@@ -3941,8 +3970,9 @@ function celebrate(){
   var woke=-1;for(var k=0;k<7;k++)if(now.r[k]&&!seen.r[k])woke=k;
   saveSeen();
   if(won>=0){var i2=won;paint(i2+1);toast(A[i2].land+" is freed");
-    setTimeout(function(){scrollToNode(i2+1,true);setTimeout(function(){if(i2===6)q("mqfog7").classList.remove("clear");openTrail(i2,function(){paint();toast(i2<6?"The road to "+A[i2+1].land+" is open":"Every land is free. The Crucible stirs…");});},WIDE?0:500);},WIDE?700:1200);return true;}
+    setTimeout(function(){scrollToNode(i2+1,true);setTimeout(function(){if(i2===6)q("mqfog7").classList.remove("clear");openTrail(i2,function(){paint();toast(i2<6?"The road to "+A[i2+1].land+" is open":"The last chain breaks. Something stirs in the Crucible…");});},WIDE?0:500);},WIDE?700:1200);return true;}
   if(woke>=0){setTimeout(function(){chord();toast(bossName(woke)+" stirs…");},500);}
+  if(now.c&&!seen.c){setTimeout(function(){scrollToNode(7,true);setTimeout(function(){chord();toast("The Sentinel has fallen. You're ready.");},WIDE?0:500);},600);return true;}
   return false;
 }
 /* ---- the map is home: every way back to the menu lands here ---- */

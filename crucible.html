@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CCMP Quest: The Crucible (review v49)</title>
+<title>CCMP Quest: The Crucible</title>
 <style>
 :root{--bg:#0e1020;--panel:#171a33;--panel2:#1f2347;--ink:#eceefb;--mute:#9aa0c7;--gold:#ffc857;--red:#ff5d73;--green:#4ade9b;--line:#2c3166;--accent:#8b7bff}
 *{box-sizing:border-box}
@@ -2977,7 +2977,7 @@ var TS=location.hash==="#fast"?0.08:1; /* test hook: shorter timers */
 function show(id){["intro","game","end"].forEach(function(s){$(s).classList.toggle("hidden",s!==id);});window.scrollTo(0,0);}
 
 /* ================= The Crucible: exam rules on the fight's own screen ================= */
-var REVIEW=true,RK=REVIEW?"ccmpQuestRev49":"ccmpQuest";
+var REVIEW=false,RK=REVIEW?"ccmpQuestRev49":"ccmpQuest";
 function seenKey(id){var p=id.split("|");return p[0]==="T"?"T|"+p[1]:id;}
 function readJ(k,d){try{var v=JSON.parse(localStorage.getItem(k)||"null");return v==null?d:v;}catch(e){return d;}}
 function writeJ(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
@@ -3543,36 +3543,5 @@ paint();
 /* warm the decoder so the first cinematic frame does not hitch */
 document.querySelectorAll(".boss image,.minion image").forEach(function(i){var h=i.getAttribute("href");if(h){var im=new Image();im.decoding="async";im.src=h;if(im.decode)im.decode().catch(function(){});}});})();
 </script>
-<style>html.ffon .review{bottom:auto;top:calc(env(safe-area-inset-top) + 52px);left:auto;right:8px}html.ffon .review .box{position:absolute;right:0;top:30px}</style><style>.review{position:fixed;left:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:80;font:600 12px system-ui,sans-serif}
-.review>button{border:1px solid #ffcf6a;border-radius:999px;background:rgba(14,16,32,.94);color:#ffcf6a;padding:6px 11px;cursor:pointer}
-.review .box{display:none;margin-top:6px;background:rgba(14,16,32,.97);border:1px solid #ffcf6a;border-radius:12px;padding:8px;width:250px}
-.review .box.on{display:block}
-.review .box button{display:block;width:100%;margin:4px 0;border:1px solid #3a3d63;border-radius:8px;background:#1f2347;color:#eceefb;padding:7px;text-align:left;font-weight:600;cursor:pointer}
-.review .box p{margin:4px 2px;color:#9aa0c7;font-weight:400;line-height:1.35}</style>
-<div class="review" id="review"><button type="button" id="revBtn">Mockup controls ▸</button><div class="box" id="revBox"><button type="button" id="mPrev"></button>
-<button type="button" id="mAuto9">Answer the rest (about 90% right)</button>
-<button type="button" id="mAuto6">Answer the rest (about 60% right)</button>
-<button type="button" id="mHalf">Jump to halfway (Phase 2)</button>
-<button type="button" id="mTime">Jump the clock to 20 seconds</button>
-<button type="button" id="mReset">Clear this review's saved data</button>
-<p>Review copy: it reads your real fight progress but saves to its own keys, so your live game is untouched.</p></div></div><script>
-(function(){var RK="ccmpQuestRev49",b=document.getElementById("revBox"),t=document.getElementById("revBtn");
-function close(){b.classList.remove("on");t.textContent="Mockup controls ▸";}
-t.onclick=function(e){e.stopPropagation();var on=!b.classList.contains("on");b.classList.toggle("on",on);t.textContent=on?"Mockup controls ▾":"Mockup controls ▸";};
-function prev(){try{return sessionStorage.getItem(RK+"PreviewAll")==="1";}catch(e){return false;}}
-function setPrev(v){try{if(v)sessionStorage.setItem(RK+"PreviewAll","1");else sessionStorage.removeItem(RK+"PreviewAll");}catch(e){}}
-function clearRev(){try{Object.keys(localStorage).forEach(function(k){if(k.indexOf(RK)===0)localStorage.removeItem(k);});}catch(e){}}
-var mp=document.getElementById("mPrev");function lab(){mp.textContent=(prev()?"✓ ":"")+"Preview as if all seven lands are freed";}lab();
-window.__REV={close:close,prev:prev,setPrev:setPrev,clearRev:clearRev,lab:lab};
-})();
-(function(){var V=window.__REV,C=window.__CR;
-document.getElementById("mPrev").onclick=function(){V.setPrev(!V.prev());V.lab();V.close();if(!C.G||C.G.done)C.paintIntro();};
-function auto(p){var g=C.G;if(!g||g.done)return;V.close();g.items.forEach(function(it){if(it.a<0){var ok=it.opts.findIndex(function(o){return o.ok;});it.a=Math.random()<p?ok:(ok+1)%it.opts.length;}});C.save();C.openReview();}
-document.getElementById("mAuto9").onclick=function(){auto(.9);};
-document.getElementById("mAuto6").onclick=function(){auto(.6);};
-document.getElementById("mHalf").onclick=function(){var g=C.G;V.close();if(!g||g.done||g.half||g.locked)return;g.i=Math.ceil(g.items.length/2)-1;C.go(1);};
-document.getElementById("mTime").onclick=function(){var g=C.G;V.close();if(g&&!g.done){g.end=Date.now()+20000;C.save();C.tick();}};
-document.getElementById("mReset").onclick=function(){V.close();V.clearRev();if(!C.G||C.G.done)C.paintIntro();};
-})();</script>
 </body>
 </html>
