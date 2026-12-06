@@ -12,7 +12,22 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.chips span{font-size:.74rem;color:#d9dcf5;background:rgba(31,35,71,.85);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
 .chips b{color:var(--gold);font-weight:600}
 /* the map */
-.mapwrap{position:relative;width:min(100vw,560px);margin:0 auto}
+.mapwrap{position:relative;width:min(100vw,560px);margin:0 auto;overflow-x:clip}
+html,body{overflow-x:hidden}
+body.wide{overflow:hidden;height:100vh}
+html:has(body.wide){font-size:clamp(15px,calc(8px + .45vw),21px)}
+body.wide .top{position:relative;padding-bottom:6px}
+body.wide .mapwrap{margin:0 auto}
+body.wide .map svg.terrain{-webkit-mask-image:radial-gradient(ellipse at center,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse at center,#000 62%,transparent 100%)}
+body.wide .name{font-size:calc(.98rem * var(--k,1))}body.wide .meta{font-size:calc(.68rem * var(--k,1))}body.wide .stat{font-size:calc(.72rem * var(--k,1))}
+body.wide .badge{width:calc(34px * var(--k,1));height:calc(34px * var(--k,1))}
+body.wide .camp .ico{width:calc(62px * var(--k,1));height:calc(62px * var(--k,1))}
+/* on monitors the area opens as a side panel, so the map stays in view */
+body.wide .sheet{left:auto;right:0;top:0;bottom:0;width:min(460px,40vw);max-height:none;height:100vh;border-radius:18px 0 0 18px;border:1px solid #33376a;border-right:0;transform:translateX(105%)}
+body.wide .sheet.on{transform:translateX(0)}
+body.wide .sheet .grab{display:none}
+body.wide .sheet .hero{height:190px}
+body.wide .scrim.on{background:rgba(0,0,0,.35)}
 .map{position:relative;width:100%}
 .map svg.terrain{position:absolute;inset:0;width:100%;height:100%;display:block}
 @media (min-width:600px){.map svg.terrain{-webkit-mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent)}}
@@ -21,8 +36,8 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .leg.lit{stroke:var(--gold);stroke-width:4;stroke-dasharray:14 10;filter:drop-shadow(0 0 4px rgba(255,207,106,.5))}
 .leg.lit.hide{opacity:0}
 /* nodes */
-.node{position:absolute;transform:translate(-50%,-52px);width:150px;text-align:center;z-index:2}
-.medal{position:relative;width:104px;height:104px;margin:0 auto;border-radius:50%;padding:0;border:0;background:none;display:block}
+.node{position:absolute;transform:translate(-50%,calc(-52px * var(--k,1)));width:calc(10rem * var(--k,1));text-align:center;z-index:2}
+.medal{position:relative;width:calc(104px * var(--k,1));height:calc(104px * var(--k,1));margin:0 auto;border-radius:50%;padding:0;border:0;background:none;display:block}
 .medal .img{position:absolute;inset:8px;border-radius:50%;background-size:cover;background-position:center;box-shadow:0 0 0 2px #0b0c18,0 6px 18px rgba(0,0,0,.6);transition:filter .8s}
 .medal svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 .medal .ring-bg{fill:none;stroke:rgba(255,255,255,.08);stroke-width:5}
@@ -44,12 +59,12 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .node.current .medal::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(255,207,106,.7);animation:beacon 2.2s infinite}
 @keyframes beacon{0%{transform:scale(.92);opacity:.9}100%{transform:scale(1.25);opacity:0}}
 /* fog over locked lands */
-.fog{position:absolute;transform:translate(-50%,-50%);width:300px;height:230px;pointer-events:none;border-radius:50%;
+.fog{position:absolute;transform:translate(-50%,-50%);width:calc(300px * var(--k,1));height:calc(230px * var(--k,1));pointer-events:none;border-radius:50%;
   background:radial-gradient(closest-side,rgba(12,13,26,.92),rgba(12,13,26,.75) 55%,rgba(12,13,26,0));transition:opacity 1.6s ease;animation:drift 9s ease-in-out infinite alternate}
 @keyframes drift{from{transform:translate(-52%,-50%) scale(1)}to{transform:translate(-48%,-51%) scale(1.06)}}
 .fog.clear{opacity:0}
 /* start and the sealed end */
-.camp{position:absolute;transform:translate(-50%,-50%);text-align:center;width:150px}
+.camp{position:absolute;transform:translate(-50%,-50%);text-align:center;width:calc(10rem * var(--k,1))}
 .camp .ico{width:62px;height:62px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#3a2e12,#16140c);border:2px solid var(--gold2);font-size:28px}
 .sealed .ico{background:radial-gradient(circle,#1d1a2e,#0d0c18);border-color:#3a3d63;color:#6d7096}
 /* the area sheet */
@@ -95,7 +110,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.fog,.node.current .medal::after,.node.ready .badge{animation:none}}
 </style></head><body>
-<div class="top">
+<div class="top" id="top">
   <div class="sub">CCMP Quest</div>
   <h1>The Road to the Crucible</h1>
   <div class="chips"><span><b id="cArea">0</b> of 7 lands freed</span><span><b id="cLes">0</b> of <i id="cTot" style="font-style:normal">47</i> lessons</span></div>
@@ -142,7 +157,10 @@ var A=[
   wren:"A ruined court where five oath-candles still burn. Its judge broke every vow he swore. Our duties are judged here.",
   les:["Why a code", "Honesty", "Responsibility", "Fairness", "Respect", "Advance the discipline"]}];
 /* positions on a 400-wide map, bottom (start) to top (sealed end) */
-var H=2380,START=[200,2290],P=[[118,2060],[284,1800],[112,1540],[288,1280],[114,1020],[286,760],[128,500]],END=[262,220];
+var PORT={W:400,H:2380,START:[200,2290],P:[[118,2060],[284,1800],[112,1540],[288,1280],[114,1020],[286,760],[128,500]],END:[262,220]};
+var LAND={W:1600,H:860,START:[96,742],P:[[250,520],[430,270],[610,540],[790,280],[970,550],[1150,290],[1330,540]],END:[1505,300]};
+var LY,W,H,START,P,END,WIDE=false;
+function pickLayout(){WIDE=window.innerWidth>=900&&window.innerWidth/window.innerHeight>=1.15;LY=WIDE?LAND:PORT;W=LY.W;H=LY.H;START=LY.START;P=LY.P;END=LY.END;document.body.classList.toggle("wide",WIDE);}
 
 /* ---------- state ---------- */
 var KEY="ccmpMapMock42",S;
@@ -155,15 +173,20 @@ function stateOf(i){return !open_(i)?"locked":S.beat[i]?"cleared":ready(i)?"read
 function current(){for(var i=0;i<7;i++)if(!S.beat[i])return open_(i)?i:-1;return 7;}
 
 /* ---------- draw ---------- */
-function legPath(a,b,i){var s=b[0]>a[0]?1:-1;   // leave upward, arrive from the side, so the trail never crosses a name
-  return "M"+a[0]+" "+a[1]+" C"+(a[0]+s*15)+" "+(a[1]-150)+" "+(b[0]-s*165)+" "+(b[1]+6)+" "+b[0]+" "+b[1];}
+function sizeMap(){var m=$("map"),wr=m.parentNode;
+  if(WIDE){var top=$("top").offsetHeight,avH=window.innerHeight-top-8,avW=window.innerWidth-24,w=Math.min(avW,avH*W/H);
+    var mh=w*H/W;wr.style.width=w+"px";wr.style.marginTop=Math.max(0,(avH-mh)/2)+"px";m.style.height=mh+"px";m.style.paddingBottom="0";m.style.setProperty("--k",Math.max(.86,Math.min(1.4,w/1400)).toFixed(3));}
+  else{wr.style.width="";wr.style.marginTop="";m.style.height="0";m.style.paddingBottom=(H/W*100)+"%";m.style.setProperty("--k",1);}}
+function legPath(a,b,i){var s=b[0]>a[0]?1:-1;   // never cross a name: names sit under each land
+  if(WIDE)return "M"+a[0]+" "+a[1]+" C"+(a[0]+120)+" "+a[1]+" "+(b[0]-120)+" "+b[1]+" "+b[0]+" "+b[1];   // sideways out, sideways in
+  return "M"+a[0]+" "+a[1]+" C"+(a[0]+s*15)+" "+(a[1]-150)+" "+(b[0]-s*165)+" "+(b[1]+6)+" "+b[0]+" "+b[1];}   // up out, sideways in
 var legs=[];
 function build(){
-  var m=$("map");m.style.height="0";m.style.paddingBottom=(H/400*100)+"%";
-  var pts=[START].concat(P).concat([END]),svg='<svg class="terrain" viewBox="0 0 400 '+H+'" preserveAspectRatio="none" aria-hidden="true"><defs>';
+  var m=$("map");pickLayout();sizeMap();
+  var pts=[START].concat(P).concat([END]),svg='<svg class="terrain" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true"><defs>';
   A.forEach(function(a,i){svg+='<radialGradient id="g'+i+'"><stop offset="0" stop-color="'+a.tint+'" stop-opacity=".38"/><stop offset="1" stop-color="'+a.tint+'" stop-opacity="0"/></radialGradient>';});
   svg+='<pattern id="grain" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".6" fill="#ffffff" opacity=".035"/></pattern></defs>';
-  svg+='<rect width="400" height="'+H+'" fill="url(#grain)"/>';
+  svg+='<rect width="'+W+'" height="'+H+'" fill="url(#grain)"/>';
   A.forEach(function(a,i){svg+='<ellipse class="tint" id="t'+i+'" cx="'+P[i][0]+'" cy="'+P[i][1]+'" rx="190" ry="150" fill="url(#g'+i+')"/>';});
   // little landmarks drawn in ink, one per land
   var L=[ // embers, reeds, banners, pillars, gears, lanterns, candles
@@ -174,11 +197,11 @@ function build(){
     function(x,y){return '<circle cx="'+(x+102)+'" cy="'+(y-10)+'" r="20" fill="none" stroke="#7a5a2a" stroke-width="5" stroke-dasharray="5 4"/><circle cx="'+(x+130)+'" cy="'+(y+20)+'" r="12" fill="none" stroke="#7a5a2a" stroke-width="4" stroke-dasharray="4 3"/>';},
     function(x,y){var s='<path d="M'+(x-170)+' '+(y+44)+'q60-16 120 0t120 0" stroke="#1f5a55" stroke-width="10" fill="none" opacity=".55"/>';for(var k=0;k<4;k++)s+='<circle cx="'+(x-150+k*34)+'" cy="'+(y+30-(k%2)*8)+'" r="3" fill="#ffd27a" opacity=".7"/>';return s;},
     function(x,y){var s="";for(var k=0;k<5;k++)s+='<rect x="'+(x+76+k*12)+'" y="'+(y+10-(k%2)*6)+'" width="5" height="18" fill="#3a3046"/><circle cx="'+(x+78.5+k*12)+'" cy="'+(y+6-(k%2)*6)+'" r="2.4" fill="#ffcf6a" opacity=".8"/>';return s;}];
-  A.forEach(function(a,i){svg+='<g class="mark" id="mk'+i+'">'+L[i](P[i][0],P[i][1])+'</g>';});
+  A.forEach(function(a,i){var up=P[i][1]<450;svg+='<g class="mark" id="mk'+i+'">'+(WIDE?L[i](P[i][0]-100,P[i][1]+(up?-150:-170)):L[i](P[i][0],P[i][1]))+'</g>';});
   for(var i=0;i<pts.length-1;i++){var d=legPath(pts[i],pts[i+1],i);svg+='<path class="leg base" d="'+d+'"/><path class="leg lit" id="leg'+i+'" d="'+d+'"/>';}
   svg+='</svg>';
   var h=svg;
-  function pos(p){return 'left:'+(p[0]/4)+'%;top:'+(p[1]/H*100)+'%';}
+  function pos(p){return 'left:'+(p[0]/W*100)+'%;top:'+(p[1]/H*100)+'%';}
   h+='<div class="camp" style="'+pos(START)+'"><div class="ico">🕯</div><div class="name">Wren\'s Archive</div><div class="meta">Where every journey begins</div></div>';
   A.forEach(function(a,i){
     h+='<div class="fog" id="fog'+i+'" style="'+pos(P[i])+'"></div>';
@@ -213,7 +236,7 @@ function openTrail(j,done){
   setTimeout(function(){p.style.transition="";p.style.strokeDasharray="14 10";p.style.strokeDashoffset="0";p._anim=false;
     var f=$("fog"+(j+1));if(f)f.classList.add("clear");chord();if(done)done();},1850);
 }
-function scrollToNode(i,smooth){var t=i>=7?END:(i<0?START:P[i]),m=$("map"),r=m.getBoundingClientRect(),y=window.scrollY+r.top+t[1]/H*r.height-window.innerHeight*.45;
+function scrollToNode(i,smooth){if(WIDE)return;var t=i>=7?END:(i<0?START:P[i]),m=$("map"),r=m.getBoundingClientRect(),y=window.scrollY+r.top+t[1]/H*r.height-window.innerHeight*.45;
   window.scrollTo({top:Math.max(0,y),behavior:smooth?"smooth":"auto"});}
 function toast(t){var e=$("toast");e.innerHTML=t;e.classList.add("on");clearTimeout(toast.k);toast.k=setTimeout(function(){e.classList.remove("on");},2600);}
 
@@ -237,7 +260,7 @@ $("sheet").addEventListener("click",function(e){var b=e.target.closest("[data-ac
     if(S.done[i]>=a.n){closeSheet();setTimeout(function(){chord();toast(a.boss.replace(/^the /,"The ")+" stirs…");$("n"+i).classList.add("ready");},350);}
     else sheet(i);}
   else if(b.dataset.act==="fight"){sfx("ui_confirm");closeSheet();setTimeout(function(){S.beat[i]=1;save();paint(true,i+1);sfx("reward");toast(a.land+" is freed");
-      if(i<6)setTimeout(function(){scrollToNode(i+1,true);setTimeout(function(){openTrail(i,function(){paint();toast("The road to "+A[i+1].land+" is open");});},500);},1400);
+      if(i<6)setTimeout(function(){scrollToNode(i+1,true);setTimeout(function(){openTrail(i,function(){paint();toast("The road to "+A[i+1].land+" is open");});},WIDE?0:500);},WIDE?900:1400);
       else setTimeout(function(){scrollToNode(7,true);setTimeout(function(){$("fog7").classList.remove("clear");openTrail(6,function(){toast("Every land is free. The Crucible stirs…");});},500);},1400);},500);}
   else{sfx("ui_confirm");toast("Mockup: this would open the "+(b.dataset.act==="again"?"fight":"lessons"));}
 });
@@ -253,5 +276,7 @@ $("revBox").addEventListener("click",function(e){var b=e.target.closest("[data-p
   if(p==="all"){S.done=[7,7,7,7,7,6,6];S.beat=[1,1,1,1,1,1,1];}
   save();closeSheet();paint();scrollToNode(current(),true);});
 build();paint();setTimeout(function(){scrollToNode(current(),false);},50);
+var rz=null,wasWide=WIDE;window.addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(function(){var w=window.innerWidth>=900&&window.innerWidth/window.innerHeight>=1.15;
+  if(w!==wasWide){wasWide=w;build();paint();scrollToNode(current(),false);}else sizeMap();},150);});
 })();
 </script></body></html>
