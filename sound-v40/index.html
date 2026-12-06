@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CCMP Quest · The Cathedral family (v40)</title>
+<style>
+:root{--bg:#0e1020;--panel:#171a33;--panel2:#1f2347;--line:#2c3166;--ink:#eceefb;--mute:#9aa0c7;--gold:#ffcf6a;--accent:#a99cff;--green:#5fd4a0;--red:#ff7a8a;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+main{max-width:620px;margin:0 auto;padding:0 14px 70px}
+h1{font-family:var(--serif);font-size:1.35rem;margin:18px 0 4px;color:var(--gold)}
+h2{font-family:var(--serif);font-size:1.1rem;margin:28px 0 6px;color:var(--gold)}
+p{margin:6px 0;color:#d6d9f2}.mute{color:var(--mute);font-size:.85rem}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+.bar{position:sticky;top:0;z-index:5;background:rgba(14,16,32,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 14px;margin:0 -14px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{background:none;border:0;padding:6px 11px;color:var(--mute);font-weight:600;font-size:.82rem}
+.seg button.on{background:var(--gold);color:#1a1530}
+.now{font-size:.78rem;color:var(--mute);flex:1;min-width:120px}.now b{color:var(--gold)}
+.stop.on{border-color:var(--gold);color:var(--gold)}
+.stop{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.82rem}
+#meter{display:flex;gap:3px;align-items:flex-end;height:28px}
+#meter i{display:block;width:9px;background:#3a4080;border-radius:2px 2px 0 0;height:2px}#meter i.hz{background:#7a5a2a}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs button{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 4px;font-size:.82rem;color:var(--mute)}
+.tabs button.on{color:var(--gold);border-color:var(--gold)}
+.lc{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0}
+.lc small{display:block;color:var(--mute)}
+.wren{display:flex;gap:10px;align-items:flex-start;background:#1c1f3d;border-radius:12px;padding:10px;min-height:60px}
+.wren .av{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffe3a1,#c98a3a);flex:none}
+.opts button,.act{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:6px 0;font-size:.9rem}
+.opts button.sel{border-color:var(--accent);background:#2a2c63}.opts button.ok{border-color:var(--green);background:#173b34}.opts button.no{border-color:var(--red);background:#3b1a2a}
+.btns{display:flex;gap:8px;margin-top:8px}.btns button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);font-weight:600}
+.btns .pri{background:var(--gold);color:#1a1530;border-color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chips button{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:.82rem}
+.ff{background:linear-gradient(#1a2a6a,#0d1645);border:2px solid #cfd6ff;border-radius:10px;padding:10px 12px;box-shadow:inset 0 0 0 2px #0a0f30;font-family:var(--serif)}
+.ff .msg{min-height:40px;font-size:.95rem}.ff ul{list-style:none;margin:6px 0 0;padding:0}
+.ff li{padding:6px 6px 6px 24px;position:relative;border-radius:6px;font-size:.92rem}
+.ff li.cur::before{content:"\25B6";position:absolute;left:4px;color:var(--gold);font-size:.8rem;top:7px}.ff li.sel{background:rgba(255,207,106,.14)}
+.ff .keys{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.ff .keys button{background:#0a1030;border:1px solid #6d78c9;border-radius:8px;padding:6px 10px;font-size:.82rem;font-family:system-ui,sans-serif}
+.cue{display:grid;grid-template-columns:40px 1fr;gap:2px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.cue .pb{grid-row:span 2;width:40px;height:40px;border-radius:50%;background:var(--panel2);border:1px solid var(--line)}
+.cue .nm span{color:var(--mute);font-size:.82rem}
+.lv{display:grid;grid-template-columns:58px 1fr 54px;gap:2px 6px;font-size:.7rem;color:var(--mute);align-items:center}
+.lv .tr{height:6px;background:#14173a;border-radius:4px;position:relative;overflow:hidden}.lv .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.tier{margin-top:12px;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+/* themes */
+.th{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.th.playing{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.th h3{margin:0;font-family:var(--serif);font-size:1.02rem}.th h3 i{font-style:normal;color:var(--gold);margin-right:6px}
+.th .meta{font-size:.76rem;color:var(--accent);margin:2px 0 4px}.th p{font-size:.88rem;margin:4px 0}
+.th svg{display:block;width:100%;height:46px;margin:6px 0}
+.tb{display:flex;gap:6px}.tb button{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 4px;font-size:.8rem;font-weight:600}
+.tb button.on{background:var(--gold);color:#1a1530;border-color:var(--gold)}
+.tb button.dark.on{background:#7d2a3a;color:#fff;border-color:#c04a5e}
+ul.rules{padding-left:18px;margin:6px 0}ul.rules li{margin:5px 0;color:#d6d9f2;font-size:.9rem}
+.go{display:block;text-align:center;background:var(--gold);color:#1a1530;font-weight:700;border-radius:12px;padding:12px;text-decoration:none;margin:10px 0}
+</style><style>
+.score{display:grid;grid-template-columns:1fr 46px 46px;gap:4px 8px;font-size:.84rem;align-items:center}
+.score b{font-weight:600}.score .h{color:var(--mute);font-size:.72rem;text-align:center}.score .v{text-align:center;border-radius:6px;padding:2px 0;font-weight:700}
+.v1{background:#3b1a2a;color:#ff9fb0}.v2{background:#3a3418;color:#ffd98a}.v3{background:#173b34;color:#7ff0bf}
+.tg{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.tg button{flex:1 1 30%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 6px;font-size:.82rem;font-weight:600}
+.tg button.on{background:var(--gold);color:#1a1530;border-color:var(--gold)}
+table.ev{width:100%;border-collapse:collapse;font-size:.84rem}table.ev td,table.ev th{padding:6px 4px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+table.ev th{color:var(--mute);font-weight:600;font-size:.74rem}table.ev td.s{color:var(--mute)}
+#log{font-size:.84rem;min-height:44px;background:#1c1f3d;border-radius:10px;padding:8px 10px;margin-top:8px}
+.cnt{display:flex;gap:8px;margin-top:8px}.cnt div{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;font-size:.76rem;color:var(--mute)}
+.cnt b{display:block;font-size:1.3rem;color:var(--ink)}
+</style><style>
+.sty{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0}
+.sty.playing{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.sty h3{margin:0;font-family:var(--serif);font-size:1.05rem}.sty h3 i{font-style:normal;color:var(--gold);margin-right:6px}
+.sty .meta{font-size:.76rem;color:var(--accent);margin:2px 0 6px}
+.sty dl{display:grid;grid-template-columns:86px 1fr;gap:3px 8px;font-size:.84rem;margin:6px 0}.sty dt{color:var(--mute)}.sty dd{margin:0}
+.sty .tb{display:flex;gap:6px;margin-top:8px}.sty .tb button{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 4px;font-size:.8rem;font-weight:600}
+.sty .tb button.on{background:var(--gold);color:#1a1530;border-color:var(--gold)}
+.sty .step{font-size:.8rem;color:var(--gold);min-height:1.2em;margin-top:6px}
+</style></head><body><main>
+<div class="bar"><div class="row"><div class="now" id="now">Music: <b>off</b></div><div id="meter"></div><button class="stop" id="stop">■ Stop</button></div></div>
+<h1>The Cathedral family · v40</h1>
+<p>One score, seven bosses. Every boss keeps Cathedral's form note for note: the same 16-bar shape, the same chords and closing cadence, and the same four-note motif and rhythm. Each boss gets its own key, its own voice for the chords and motif, its own heartbeat and its own bell.</p>
+<p class="mute"><b>In the fight</b> plays it the way it would run in a battle: music for the entrance and between questions, silence while a question is up, then the phase change and the win. It lasts about a minute.</p>
+<div id="list"></div>
+<h2>What stays the same</h2>
+<ul class="rules">
+  <li><b>Phase 1, 60 bpm:</b> chords that swell over two bars, a heartbeat every bar, a bell every four bars, and the motif in the second half.</li>
+  <li><b>Phase 2, 100 bpm:</b> 3+3+2 hits locked to the drums, the motif an octave up, the bowed low-string ostinato (the one part every boss shares), and a bell every two bars. It's about 4 dB louder.</li>
+  <li><b>Same balance as Ashveil's.</b> Each boss's voice, heartbeat, bell and strings were measured and matched to Ashveil's approved mix, and every track is levelled to the same loudness.</li>
+  <li><b>New instruments for this round:</b> trumpet, pipe organ (three registrations), a cello and bass section, pizzicato, glass harmonica, tubular chime, a clockwork escapement, a gavel and a struck anvil. All sit in the same dark cathedral reverb.</li>
+</ul>
+<p class="mute" style="margin-top:14px">Nothing here is live. Tell me which variations to keep or change. Then I'll wire them into all seven fights, with the silent-question pacing, the quiet battle-menu sounds and each boss's combat sounds.</p>
+</main>
+<script src="sound.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);};
+SND.uiSet("q");SND.trim({"hit": 1.26, "crit": 1.17, "shield_block": 0.74, "ash_fire": 0.36, "ash_hurt": 0.25, "ash_roar": 0.37, "ash_take_off": 0.86, "ash_land": 1, "wyvern_cry": 0.23, "wyvern_death": 0.24, "minotaur_cry": 0.21, "minotaur_death": 0.24, "sentinel_cry": 0.62, "sentinel_death": 0.55, "ash_thunder": 0.5, "ash_crack": 1.3, "ash_ignite": 0.47, "ash_death": 0.48, "victory": 1, "defeat": 1, "dust": 1, "ash_wing": 1});var GAIN={"cat_ash_1": 0.48, "cat_ash_2": 0.68, "cat_seer_1": 0.564, "cat_seer_2": 0.665, "cat_tact_1": 0.469, "cat_tact_2": 0.613, "cat_arch_1": 0.52, "cat_arch_2": 0.62, "cat_ward_1": 0.539, "cat_ward_2": 0.68, "cat_ferry_1": 0.551, "cat_ferry_2": 0.635, "cat_oath_1": 0.486, "cat_oath_2": 0.599};for(var k in GAIN)SND.tracks[k].gain=GAIN[k];
+var ST=[
+ {id:"ash",n:1,name:"Ashveil",key:"D minor",voice:"Men's choir; women join in phase 2",beat:"War drum",bell:"Cathedral bell",note:"The approved original."},
+ {id:"seer",n:2,name:"The Seer",key:"C minor",voice:"Glass harmonica and soft women's voices on \"oo\"; phase 2 hits are hissed \"s\" syllables",beat:"Frame drum",bell:"High glass chime",note:"Cold and glassy, the quietest of the seven."},
+ {id:"tact",n:3,name:"The Tactician",key:"E minor",voice:"Trumpets: a soft brass chorale, a solo trumpet for the motif; staccato trumpet hits in phase 2",beat:"Timpani",bell:"Struck anvil",note:"Military and precise."},
+ {id:"arch",n:4,name:"The Architect",key:"F minor",voice:"Pipe organ: soft flue stops for the chords, a reed stop for the motif, a bright mixture in phase 2",beat:"Dull stone thud",bell:"Tubular chime",note:"Monumental, stone and stained glass."},
+ {id:"ward",n:5,name:"The Warden",key:"G minor",voice:"Cellos and basses; plucked strings for the phase 2 hits",beat:"Clockwork tick-tock",bell:"Two-note clock chime",note:"The schedule-keeper: the heartbeat literally ticks."},
+ {id:"ferry",n:6,name:"The Ferryman",key:"B-flat minor",voice:"Low horns, dark and soft; men humming under the phase 2 motif",beat:"Deep, muffled drum",bell:"Ship's bell",note:"Slow water and lanterns."},
+ {id:"oath",n:7,name:"The Oathbreaker",key:"E-flat minor",voice:"Everything: choir and organ together, trumpets doubling the motif",beat:"War drum with a judge's gavel",bell:"The deepest bell",note:"The finale: the full Cathedral."}];
+var h="";ST.forEach(function(s){h+='<div class="sty" id="s'+s.id+'"><h3><i>'+s.n+'</i>'+s.name+'</h3><div class="meta">'+s.key+' · '+s.note+'</div><dl><dt>Voice</dt><dd>'+s.voice+'</dd><dt>Heartbeat</dt><dd>'+s.beat+'</dd><dt>Bell</dt><dd>'+s.bell+'</dd></dl><div class="tb"><button data-t="cat_'+s.id+'_1">▶ Phase 1</button><button data-t="cat_'+s.id+'_2">▶ Phase 2</button><button data-f="'+s.id+'">▶ In the fight</button></div><div class="step" id="st'+s.id+'"></div></div>';});
+$("list").innerHTML=h;
+function sfx(n,d){try{SND.play(n,d);}catch(e){}}
+var playing=null,T=[];
+function clearT(){T.forEach(clearTimeout);T=[];[].forEach.call(document.querySelectorAll(".step"),function(x){x.textContent="";});}
+function mark(){[].forEach.call(document.querySelectorAll(".tb button"),function(b){b.classList.toggle("on",(b.dataset.t||("F"+b.dataset.f))===playing);});
+  [].forEach.call(document.querySelectorAll(".sty"),function(c){c.classList.toggle("playing",!!c.querySelector(".tb button.on"));});}
+function nowTxt(t){$("now").innerHTML="Music: <b>"+t+"</b>";}
+function stopAll(){clearT();SND.stopMusic(1);playing=null;mark();nowTxt("off");}
+$("list").addEventListener("click",function(e){var b=e.target.closest(".tb button");if(!b)return;SND.init();
+  var key=b.dataset.t||("F"+b.dataset.f);if(playing===key){stopAll();return;}clearT();
+  if(b.dataset.t){SND.music(b.dataset.t,.8);playing=key;mark();var id=b.dataset.t.split("_")[1],s=ST.filter(function(x){return x.id===id;})[0];nowTxt(s.name+(/_1$/.test(b.dataset.t)?" · phase 1":" · phase 2"));return;}
+  var s=ST.filter(function(x){return x.id===b.dataset.f;})[0],el=$("st"+s.id);playing=key;mark();nowTxt(s.name+" · in the fight");
+  function at(sec,fn){T.push(setTimeout(fn,sec*1000));} function step(t){el.textContent=t;}
+  SND.music("cat_"+s.id+"_1",1.2);step("The boss appears");
+  at(9,function(){SND.musicHold(0,.5);step("Question on screen: silence");});
+  at(16,function(){sfx("ui_confirm");sfx("hit",.05);SND.musicHold(1,.25);step("A right answer: the strike plays out");});
+  at(22,function(){SND.musicHold(0,.5);step("Question on screen: silence");});
+  at(28,function(){sfx("heart_lost");SND.musicHold(1,.25);step("A miss: a heart lost");});
+  at(34,function(){SND.stopMusic(1.4);step("Phase break: the cutscene");});
+  at(38,function(){SND.music("cat_"+s.id+"_2",.4);step("Phase 2 begins");});
+  at(47,function(){SND.musicHold(0,.5);step("Question on screen: silence");});
+  at(53,function(){sfx("crit");SND.musicHold(1,.25);step("A fast right answer: crit");});
+  at(58,function(){SND.stopMusic(1.2);sfx("victory",.6);step("Victory");});
+  at(65,function(){playing=null;mark();nowTxt("off");step("");});
+});
+$("stop").onclick=stopAll;
+var bins=[[40,300],[300,700],[700,1400],[1400,2000],[2000,5000],[5000,12000]],mt=$("meter");
+bins.forEach(function(b,i){var e=document.createElement("i");if(i===4)e.className="hz";mt.appendChild(e);});
+var fb=null;(function tick(){requestAnimationFrame(tick);var an=SND.analyser&&SND.analyser();if(!an)return;if(!fb)fb=new Float32Array(an.frequencyBinCount);an.getFloatFrequencyData(fb);
+ var bw=an.context.sampleRate/2/fb.length;bins.forEach(function(b,i){var m=-140;for(var k=Math.floor(b[0]/bw);k<Math.min(fb.length,b[1]/bw);k++)m=Math.max(m,fb[k]);mt.children[i].style.height=Math.max(2,Math.min(28,(m+100)*.45))+"px";});})();
+})();
+</script></body></html>
