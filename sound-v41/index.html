@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CCMP Quest · All seven fights with sound (v41)</title>
+<style>
+:root{--bg:#0e1020;--panel:#171a33;--panel2:#1f2347;--line:#2c3166;--ink:#eceefb;--mute:#9aa0c7;--gold:#ffcf6a;--accent:#a99cff;--green:#5fd4a0;--red:#ff7a8a;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+main{max-width:620px;margin:0 auto;padding:0 14px 70px}
+h1{font-family:var(--serif);font-size:1.35rem;margin:18px 0 4px;color:var(--gold)}
+h2{font-family:var(--serif);font-size:1.1rem;margin:28px 0 6px;color:var(--gold)}
+p{margin:6px 0;color:#d6d9f2}.mute{color:var(--mute);font-size:.85rem}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+.bar{position:sticky;top:0;z-index:5;background:rgba(14,16,32,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 14px;margin:0 -14px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{background:none;border:0;padding:6px 11px;color:var(--mute);font-weight:600;font-size:.82rem}
+.seg button.on{background:var(--gold);color:#1a1530}
+.now{font-size:.78rem;color:var(--mute);flex:1;min-width:120px}.now b{color:var(--gold)}
+.stop.on{border-color:var(--gold);color:var(--gold)}
+.stop{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.82rem}
+#meter{display:flex;gap:3px;align-items:flex-end;height:28px}
+#meter i{display:block;width:9px;background:#3a4080;border-radius:2px 2px 0 0;height:2px}#meter i.hz{background:#7a5a2a}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs button{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 4px;font-size:.82rem;color:var(--mute)}
+.tabs button.on{color:var(--gold);border-color:var(--gold)}
+.lc{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0}
+.lc small{display:block;color:var(--mute)}
+.wren{display:flex;gap:10px;align-items:flex-start;background:#1c1f3d;border-radius:12px;padding:10px;min-height:60px}
+.wren .av{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffe3a1,#c98a3a);flex:none}
+.opts button,.act{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:6px 0;font-size:.9rem}
+.opts button.sel{border-color:var(--accent);background:#2a2c63}.opts button.ok{border-color:var(--green);background:#173b34}.opts button.no{border-color:var(--red);background:#3b1a2a}
+.btns{display:flex;gap:8px;margin-top:8px}.btns button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);font-weight:600}
+.btns .pri{background:var(--gold);color:#1a1530;border-color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chips button{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:.82rem}
+.ff{background:linear-gradient(#1a2a6a,#0d1645);border:2px solid #cfd6ff;border-radius:10px;padding:10px 12px;box-shadow:inset 0 0 0 2px #0a0f30;font-family:var(--serif)}
+.ff .msg{min-height:40px;font-size:.95rem}.ff ul{list-style:none;margin:6px 0 0;padding:0}
+.ff li{padding:6px 6px 6px 24px;position:relative;border-radius:6px;font-size:.92rem}
+.ff li.cur::before{content:"\25B6";position:absolute;left:4px;color:var(--gold);font-size:.8rem;top:7px}.ff li.sel{background:rgba(255,207,106,.14)}
+.ff .keys{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.ff .keys button{background:#0a1030;border:1px solid #6d78c9;border-radius:8px;padding:6px 10px;font-size:.82rem;font-family:system-ui,sans-serif}
+.cue{display:grid;grid-template-columns:40px 1fr;gap:2px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.cue .pb{grid-row:span 2;width:40px;height:40px;border-radius:50%;background:var(--panel2);border:1px solid var(--line)}
+.cue .nm span{color:var(--mute);font-size:.82rem}
+.lv{display:grid;grid-template-columns:58px 1fr 54px;gap:2px 6px;font-size:.7rem;color:var(--mute);align-items:center}
+.lv .tr{height:6px;background:#14173a;border-radius:4px;position:relative;overflow:hidden}.lv .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.tier{margin-top:12px;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+/* themes */
+.th{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.th.playing{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.th h3{margin:0;font-family:var(--serif);font-size:1.02rem}.th h3 i{font-style:normal;color:var(--gold);margin-right:6px}
+.th .meta{font-size:.76rem;color:var(--accent);margin:2px 0 4px}.th p{font-size:.88rem;margin:4px 0}
+.th svg{display:block;width:100%;height:46px;margin:6px 0}
+.tb{display:flex;gap:6px}.tb button{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 4px;font-size:.8rem;font-weight:600}
+.tb button.on{background:var(--gold);color:#1a1530;border-color:var(--gold)}
+.tb button.dark.on{background:#7d2a3a;color:#fff;border-color:#c04a5e}
+ul.rules{padding-left:18px;margin:6px 0}ul.rules li{margin:5px 0;color:#d6d9f2;font-size:.9rem}
+.go{display:block;text-align:center;background:var(--gold);color:#1a1530;font-weight:700;border-radius:12px;padding:12px;text-decoration:none;margin:10px 0}
+</style><style>
+.score{display:grid;grid-template-columns:1fr 46px 46px;gap:4px 8px;font-size:.84rem;align-items:center}
+.score b{font-weight:600}.score .h{color:var(--mute);font-size:.72rem;text-align:center}.score .v{text-align:center;border-radius:6px;padding:2px 0;font-weight:700}
+.v1{background:#3b1a2a;color:#ff9fb0}.v2{background:#3a3418;color:#ffd98a}.v3{background:#173b34;color:#7ff0bf}
+.tg{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.tg button{flex:1 1 30%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 6px;font-size:.82rem;font-weight:600}
+.tg button.on{background:var(--gold);color:#1a1530;border-color:var(--gold)}
+table.ev{width:100%;border-collapse:collapse;font-size:.84rem}table.ev td,table.ev th{padding:6px 4px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+table.ev th{color:var(--mute);font-weight:600;font-size:.74rem}table.ev td.s{color:var(--mute)}
+#log{font-size:.84rem;min-height:44px;background:#1c1f3d;border-radius:10px;padding:8px 10px;margin-top:8px}
+.cnt{display:flex;gap:8px;margin-top:8px}.cnt div{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;font-size:.76rem;color:var(--mute)}
+.cnt b{display:block;font-size:1.3rem;color:var(--ink)}
+</style></head><body><main>
+<h1>All seven fights with sound · v41</h1>
+<p>Every boss now fights to Ashveil's Cathedral score, with the music falling silent while a question is on screen.</p>
+<div class="card">
+  <a class="go" href="boss.html">1 · Ashveil</a>
+  <a class="go" href="seer.html">2 · The Seer</a>
+  <a class="go" href="tactician.html">3 · The Tactician</a>
+  <a class="go" href="architect.html">4 · The Architect</a>
+  <a class="go" href="warden.html">5 · The Warden</a>
+  <a class="go" href="ferryman.html">6 · The Ferryman</a>
+  <a class="go" href="oathbreaker.html">7 · The Oathbreaker</a>
+</div>
+<p class="mute">Progress here is kept apart from your real save. The ♪ button in the fight bar has Music, Sound effects and Mute.</p>
+<h2>How a fight sounds</h2>
+<table class="ev">
+  <tr><th>Moment</th><th>Sound</th></tr>
+  <tr><td>Briefing and results</td><td class="s">Silent</td></tr>
+  <tr><td>Entrance and between questions</td><td>Cathedral, phase 1</td></tr>
+  <tr><td>Question on screen</td><td>The music fades out completely; only the quiet menu sounds</td></tr>
+  <tr><td>Your answer</td><td>Hit, crit, shield or heart lost, and the music returns</td></tr>
+  <tr><td>Phase break</td><td>The music stops, the cutscene has its own sounds, then Cathedral phase 2</td></tr>
+  <tr><td>Victory / defeat</td><td>The boss's fall and the dust, then the resolve / the toll</td></tr>
+</table>
+<h2>Creature sounds</h2>
+<ul class="rules">
+  <li><b>Ashveil and the Seer</b> keep their own voices: Ashveil's roar, fire and wings; the Seer's hex, whispers and veil; and their minions' cries.</li>
+  <li><b>The other five</b> use a shared set for now: a dark arrival when a minion appears, a strike when it attacks, a dissolve when it falls, and a choral finisher when the boss dies. Their cutscenes are scored from the existing library (earth cracks, a rising summon, a choral blast). Each can get its own voices later.</li>
+  <li><b>All levelled to one standard,</b> with everyday cries just below a hit and the big moments a few dB above.</li>
+</ul>
+<p class="mute">Setting Music to Off gives exam conditions: silence apart from the result sounds. Nothing here is live.</p>
+</main></body></html>
