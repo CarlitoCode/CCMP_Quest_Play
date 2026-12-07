@@ -2153,9 +2153,9 @@ function reveal(sayH,cards,doneSay){
     });
   };
 }
-function match(sayH,pairs,doneSay){
+function match(sayH,pairs,doneSay,ask){
   var sid=++WSEQ,K=function(i){return "m"+sid+"-"+i;};
-  var mk=function(i){return {h:"Which one describes this?",p:"<b>"+wEsc(pairs[i].t)+"</b>",o:wOpts(pairs[i].d,pairs.map(function(p){return p.d;})),e:"<b>"+wEsc(pairs[i].t)+"</b>: "+wEsc(pairs[i].d)};};
+  var mk=function(i){return {h:ask||"Which one describes this?",p:"<b>"+wEsc(pairs[i].t)+"</b>",o:wOpts(pairs[i].d,pairs.map(function(p){return p.d;})),e:"<b>"+wEsc(pairs[i].t)+"</b>: "+wEsc(pairs[i].d)+(pairs[i].r?" (§"+pairs[i].r+")":"")};};
   var f=function(){
     say(sayH);ST.innerHTML='<div class="cols"><div class="col" id="mt"></div><div class="col" id="md"></div></div><div class="small" id="mm" style="margin-top:10px"></div>';
     var sel=null,matched=0,tb=[],db=[];
@@ -3044,11 +3044,11 @@ var LESSONS2=[
      {t:"Asking IT to give every warehouse worker email first",ok:false,fb:"Fixing the tool isn't the assessment's job. It defines the group's specific communication needs (§5.1.14)."}],
      "Now tie the four assessments together."),
    match("Tap an <b>assessment</b>, then what it is used for.",[
-     {t:"Organizational Change Readiness Assessment",d:"Developing action plans if major weaknesses are found"},
-     {t:"Communication Needs Assessment",d:"Developing the Communication Strategy"},
-     {t:"Learning Needs Assessment",d:"Developing the Learning and Development Strategy"},
-     {t:"Change Risks Assessment",d:"Feeding the readiness and communication needs assessments"}],
-     "Sealed. Every eye is open now. The Seer awaits."),
+     {t:"Organizational Change Readiness Assessment",d:"Developing action plans if major weaknesses are found",r:"5.1.13"},
+     {t:"Communication Needs Assessment",d:"Defining each group's specific communication needs",r:"5.1.14"},
+     {t:"Learning Needs Assessment",d:"Developing the Learning and Development Strategy",r:"5.1.15"},
+     {t:"Change Risks Assessment",d:"Feeding the readiness and communication needs assessments",r:"5.1.13, 5.1.14 inputs"}],
+     "Sealed. Every eye is open now. The Seer awaits.","What is this assessment used for?"),
    function(){reward(7)();}
   ]}
 ];
